@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orma — proposte icona</title>
+<style>
+  :root { --fg:#fff; --bg:#000; --grey:#8c8c8c; --line:#2a2a2a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font: 16px/1.4 "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; }
+  header { padding:40px 48px 8px; }
+  h1 { font-size:56px; font-weight:900; letter-spacing:.5px; margin:0; text-transform:uppercase; }
+  h2 { font-size:14px; letter-spacing:2px; color:var(--grey); font-weight:600;
+       text-transform:uppercase; margin:48px 48px 16px; }
+  p.lead { color:var(--grey); margin:8px 0 0; max-width:720px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+          gap:24px; padding:0 48px; }
+  .card { border:1px solid var(--line); padding:20px; }
+  .card .big { width:100%; aspect-ratio:1; display:block; border-radius:22%; }
+  .card .num { font-size:44px; font-weight:900; line-height:1; margin-top:16px; }
+  .card .name { font-size:22px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+  .card .desc { color:var(--grey); font-size:15px; margin-top:4px; }
+  .sizes { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin-top:16px; }
+  .sizes img { display:block; border-radius:22%; outline:1px solid var(--line); }
+
+  .phones { display:flex; flex-wrap:wrap; gap:40px; padding:0 48px 64px; }
+  .phone { width:300px; border-radius:44px; padding:14px; background:#1a1a1a; }
+  .screen { border-radius:32px; height:560px; padding:56px 22px 22px; position:relative; overflow:hidden; }
+  .screen.dark  { background: radial-gradient(circle at 30% 20%, #2b2b2b, #0a0a0a 70%); }
+  .screen.light { background: linear-gradient(160deg, #e9e6e0, #b9c2c9); }
+  .screen .os { position:absolute; top:16px; left:0; right:0; text-align:center;
+                font-size:12px; letter-spacing:2px; color:#bbb; text-transform:uppercase; }
+  .screen.light .os { color:#444; }
+  .apps { display:grid; grid-template-columns:repeat(4, 1fr); row-gap:20px; justify-items:center; }
+  .app { width:56px; text-align:center; }
+  .app img { width:56px; height:56px; display:block; }
+  .app .ph { width:56px; height:56px; background:rgba(255,255,255,.12); }
+  .screen.light .app .ph { background:rgba(0,0,0,.12); }
+  .app span { display:block; font-family: -apple-system, Roboto, sans-serif; font-size:11px;
+              margin-top:5px; color:#fff; white-space:nowrap; }
+  .screen.light .app span { color:#111; }
+  .ios .app img, .ios .app .ph { border-radius:13px; }      /* squircle iOS */
+  .android .app img, .android .app .ph { border-radius:50%; } /* adattiva Android (cerchio) */
+  .safe { position:relative; display:inline-block; }
+  .safe::after { content:""; position:absolute; inset:17%; border-radius:50%;
+                 border:1px dashed rgba(255,255,255,.35); }
+  footer { color:var(--grey); padding:0 48px 48px; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Orma · icona</h1>
+  <p class="lead">Piedi tozzi e giocosi (10–12), poi le varianti GNOME (6–9) e le cinque proposte iniziali, simbolo bianco su nero. Sotto ogni proposta: 88, 60, 40 e 29 px
+  (la dimensione reale in home e nelle impostazioni). Più in basso: come appaiono su un telefono,
+  con maschera iOS (angoli arrotondati) e Android (cerchio adattivo), su sfondo scuro e chiaro.</p>
+</header>
+
+<h2>Proposte</h2>
+<div class="grid" id="cards"></div>
+
+<h2>Sul telefono</h2>
+<div class="phones" id="phones"></div>
+
+<h2>Zona sicura Android (cerchio tratteggiato = area mai tagliata dalle maschere)</h2>
+<div class="grid" id="safe" style="padding-bottom:48px"></div>
+
+<footer>Rispondi con il numero della proposta (eventualmente con modifiche: “3, ma con il punto più grande”).</footer>
+
+<script>
+const icons = [
+  { f:'10-piede-tozzo.svg',   n:'Piede tozzo',   d:'Pianta larga con l’arco interno, dita tonde ben staccate.' },
+  { f:'11-piede-fagiolo.svg', n:'Piede fagiolo', d:'Come il 10, ma con le dita a fagiolo che si aprono a ventaglio: più giocoso.' },
+  { f:'12-piede-salto.svg',   n:'Piede in salto',d:'Più inclinato e con l’alluce più grande: dà l’idea della spinta.' },
+  { f:'6-piede-gnome.svg',     n:'Piede · GNOME',    d:'Forme piene e morbide, con lo “spessore” grigio sotto come le icone GNOME.' },
+  { f:'7-piede-piatto.svg',    n:'Piede · piatto',   d:'Il piede nero su un disco bianco in rilievo: la base tipica delle app GNOME.' },
+  { f:'8-percorso-gnome.svg',  n:'Percorso · GNOME', d:'La traccia come un nastro in rilievo, partenza piena e arrivo ad anello.' },
+  { f:'9-percorso-piatto.svg', n:'Percorso · piatto',d:'La traccia nera sul disco bianco in rilievo.' },
+  { f:'1-impronta.svg', n:'Impronta', d:'Suola di scarpa da corsa con il battistrada: l’orma lasciata correndo.' },
+  { f:'2-passi.svg',    n:'Passi',    d:'Due orme alternate in diagonale: il movimento, passo dopo passo.' },
+  { f:'3-giro.svg',     n:'Giro',     d:'Una “O” disegnata come un giro GPS, con il punto di posizione nella pausa.' },
+  { f:'4-percorso.svg', n:'Percorso', d:'La traccia: partenza piena, arrivo ad anello, curva fluida in mezzo.' },
+  { f:'5-piede.svg',    n:'Piede',    d:'L’orma classica del piede nudo: la più letterale.' },
+];
+const cards = document.getElementById('cards');
+icons.forEach((ic, i) => {
+  cards.insertAdjacentHTML('beforeend', `
+    <div class="card">
+      <img class="big" src="icons/${ic.f}" alt="${ic.n}">
+      <div class="num">${ic.f.split('-')[0]}</div>
+      <div class="name">${ic.n}</div>
+      <div class="desc">${ic.d}</div>
+      <div class="sizes">
+        ${[88, 60, 40, 29].map(s => `<img src="icons/${ic.f}" width="${s}" height="${s}" alt="">`).join('')}
+      </div>
+    </div>`);
+});
+
+const phones = document.getElementById('phones');
+const placeholders = n => Array.from({ length: n }, () => '<div class="app"><div class="ph"></div><span>&nbsp;</span></div>').join('');
+[['ios', 'dark', 'iOS · scuro'], ['android', 'dark', 'Android · scuro'],
+ ['ios', 'light', 'iOS · chiaro'], ['android', 'light', 'Android · chiaro']].forEach(([os, bg, label]) => {
+  const apps = icons.map((ic, i) =>
+    `<div class="app"><img src="icons/${ic.f}" alt=""><span>Orma ${ic.f.split('-')[0]}</span></div>`).join('');
+  phones.insertAdjacentHTML('beforeend', `
+    <div class="phone ${os}">
+      <div class="screen ${bg}">
+        <div class="os">${label}</div>
+        <div class="apps">${placeholders(3)}${apps}${placeholders(1)}</div>
+      </div>
+    </div>`);
+});
+
+const safe = document.getElementById('safe');
+icons.forEach((ic, i) => {
+  safe.insertAdjacentHTML('beforeend',
+    `<div><span class="safe"><img src="icons/${ic.f}" width="180" height="180" alt=""></span>
+     <div class="name" style="font-weight:800;margin-top:8px">${ic.f.split('-')[0]} · ${ic.n}</div></div>`);
+});
+</script>
+</body>
+</html>

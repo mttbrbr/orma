@@ -1,0 +1,482 @@
+{
+  "@@locale": "en",
+  "appTitle": "Orma",
+  "start": "START",
+  "history": "HISTORY",
+  "settings": "SETTINGS",
+  "time": "TIME",
+  "distance": "DISTANCE",
+  "pace": "PACE",
+  "speed": "SPEED",
+  "paceUnit": "min/km",
+  "speedUnit": "km/h",
+  "distanceUnit": "km",
+  "notificationTitle": "Orma · run in progress",
+  "notificationText": "GPS keeps recording with the screen off.",
+  "notificationChannel": "Run recording",
+  "voiceKm": "{count, plural, =1{1 kilometer} other{{count} kilometers}}",
+  "voiceHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "voiceMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "voiceSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "voiceAnd": " ",
+  "voicePace": "{duration} per kilometer",
+  "voiceSplit": "{distance}. Time: {time}. Last kilometer pace: {pace}.",
+  "statusRunning": "RUNNING",
+  "statusPaused": "PAUSED",
+  "statusAutoPaused": "AUTO-PAUSED",
+  "holdToPause": "HOLD TO PAUSE",
+  "holdToStop": "HOLD TO STOP",
+  "pauseAction": "PAUSE",
+  "resume": "RESUME",
+  "stop": "STOP",
+  "gpsSearching": "SEARCHING GPS…",
+  "gpsAccuracy": "GPS ±{meters} m",
+  "gpsWeak": "WEAK GPS",
+  "gpsOff": "LOCATION OFF",
+  "permissionDenied": "LOCATION PERMISSION DENIED",
+  "openSettings": "OPEN SETTINGS",
+  "glance": "GLANCE",
+  "map": "MAP",
+  "recenter": "CENTER",
+  "kmLabel": "KM {km}",
+  "backBlocked": "Hold STOP to end the run.",
+  "recoveryTitle": "Interrupted run",
+  "recoveryBody": "The app was closed during a run ({distance} km, {time}). What do you want to do?",
+  "recoverySave": "SAVE",
+  "recoveryDiscard": "DELETE",
+  "batteryTitle": "Screen off",
+  "batteryBody": "To stop the system from killing GPS with the screen off, allow Orma to ignore battery optimization.",
+  "continueAction": "CONTINUE",
+  "notNow": "NOT NOW",
+  "lastRun": "LAST RUN",
+  "noPointsSaved": "No GPS points recorded: run not saved.",
+  "mapAttribution": "© OpenStreetMap contributors © CARTO",
+  "locationServiceOff": "Location is turned off. Turn it on to record your run.",
+  "locationDeniedForever": "Location permission is denied. Enable it in the app settings.",
+  "locationDenied": "Without location permission Orma cannot record your run.",
+  "historyEmpty": "No runs yet.\nPress START to begin.",
+  "compareAction": "COMPARE ({count})",
+  "selectHint": "Select 2 to 4 runs",
+  "selectMax": "You can compare up to 4 runs.",
+  "cancel": "CANCEL",
+  "delete": "DELETE",
+  "deleteTitle": "Delete this run?",
+  "deleteBody": "The run of {date} will be permanently deleted.",
+  "deleted": "Run deleted.",
+  "avgPace": "AVG PACE",
+  "avgSpeed": "AVG SPEED",
+  "maxSpeed": "MAX SPEED",
+  "movingTime": "TIME",
+  "totalTime": "TOTAL TIME",
+  "splits": "SPLITS",
+  "splitKm": "KM",
+  "speedChart": "SPEED",
+  "startTime": "START",
+  "exportGpx": "EXPORT GPX",
+  "exportCsv": "EXPORT CSV",
+  "runNotFound": "Run not found.",
+  "noRoute": "No route recorded.",
+  "compareTitle": "COMPARE",
+  "summary": "SUMMARY",
+  "language": "LANGUAGE",
+  "languageSystem": "SYSTEM",
+  "voiceAlerts": "VOICE ALERTS",
+  "voiceAlertsHint": "Distance, time and pace at regular intervals; goal, target pace and records.",
+  "voiceTest": "TEST",
+  "autoPause": "AUTO-PAUSE",
+  "autoPauseHint": "Pauses after ~6 s standing still, resumes after ~2 s of movement.",
+  "defaultUnit": "DEFAULT UNIT",
+  "unitPace": "PACE",
+  "unitSpeed": "KM/H",
+  "screenOff": "SCREEN OFF",
+  "batteryOk": "Orma ignores battery optimization.",
+  "batteryNotOk": "Battery optimization may stop GPS with the screen off.",
+  "batteryFix": "EXCLUDE",
+  "about": "ABOUT",
+  "aboutText": "Orma keeps your runs on this phone only: no account, no cloud.",
+  "gpsNeedsPermission": "PRESS START TO ENABLE GPS",
+  "mapSection": "MAP",
+  "cartoKeyLabel": "CARTO API key",
+  "cartoKeyHint": "Free for personal use: carto.com/basemaps/apikey. Without a key the map shows only the route on black.",
+  "cartoKeySaved": "Key saved.",
+  "save": "SAVE",
+  "dataSection": "DATA",
+  "backupHint": "Save a copy of all your runs to a file (Drive, Downloads…). Restoring only adds the runs that are missing: it never deletes anything.",
+  "backupSave": "SAVE BACKUP",
+  "backupRestore": "RESTORE",
+  "backupSaved": "Backup saved.",
+  "backupFailed": "Backup failed.",
+  "restoreInvalid": "This file is not an Orma backup.",
+  "restoreDone": "{count, plural, =0{No new runs in the backup.} =1{1 run added.} other{{count} runs added.}}",
+  "@restoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thisWeek": "THIS WEEK",
+  "lastWeekShort": "LAST WEEK",
+  "runsCount": "{count, plural, =0{NO RUNS} =1{1 RUN} other{{count} RUNS}}",
+  "@runsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastWeeks": "LAST {count} WEEKS",
+  "@lastWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "records": "RECORDS",
+  "recordsEmpty": "No records yet.\nRun at least 1 km.",
+  "longestRun": "LONGEST",
+  "halfMarathon": "HALF",
+  "marathon": "MARATHON",
+  "recordBadge": "RECORD",
+  "voiceRecord": "New record: {distance} in {time}.",
+  "@voiceRecord": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDistanceKm": "{count, plural, =1{1 kilometer} other{{count} kilometers}}",
+  "@voiceDistanceKm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceHalfMarathon": "half marathon",
+  "voiceMarathon": "marathon",
+  "elevationGain": "ASCENT",
+  "elevationLoss": "DESCENT",
+  "elevationChart": "ELEVATION",
+  "metersUnit": "m",
+  "voiceHeartRate": "Heart rate {bpm}.",
+  "@voiceHeartRate": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "heartRate": "HEART RATE",
+  "bpmUnit": "bpm",
+  "avgHeartRate": "AVG HEART RATE",
+  "maxHeartRate": "MAX HEART RATE",
+  "heartRateChart": "HEART RATE",
+  "hrZones": "HEART RATE ZONES",
+  "hrSection": "HEART RATE STRAP",
+  "hrHint": "Bluetooth strap (Polar, Coospo, Garmin…): see your heart rate while running, hear it in the voice alerts and keep it in the saved run.",
+  "hrPair": "PAIR",
+  "hrForget": "FORGET",
+  "hrConnected": "Connected",
+  "hrDisconnected": "Not connected: put it on and wet the electrodes.",
+  "hrSearching": "Looking for straps…",
+  "hrNoneFound": "No strap found. Put it on (it wakes up on skin contact) and try again.",
+  "hrRetry": "RETRY",
+  "hrPermissionDenied": "Bluetooth permission (nearby devices) is required.",
+  "maxHrLabel": "Max heart rate (bpm)",
+  "maxHrHint": "Used for heart rate zones. If unsure keep 190 or use 220 minus your age.",
+  "sameRouteTitle": "SAME ROUTE · {count} TIMES",
+  "@sameRouteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareShort": "COMPARE",
+  "thisRun": "THIS RUN",
+  "fastest": "FASTEST",
+  "slowerThanBest": "{time} slower than your best.",
+  "@slowerThanBest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moreRuns": "+ {count} MORE",
+  "@moreRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceDistanceAlert": "{distance}. Time: {time}. Last stretch pace: {pace}.",
+  "@voiceDistanceAlert": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTimeAlert": "{time}. Distance: {distance}. Average pace: {pace}.",
+  "@voiceTimeAlert": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDistanceKmHalf": "{count, plural, =0{half a kilometer} =1{1 and a half kilometers} other{{count} and a half kilometers}}",
+  "@voiceDistanceKmHalf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceGoalHalfway": "You're halfway to your goal.",
+  "voiceGoalReached": "Goal reached!",
+  "voiceTooSlow": "Speed up: pace {pace}.",
+  "@voiceTooSlow": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTooFast": "Slow down: pace {pace}.",
+  "@voiceTooFast": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "planAdd": "+ GOAL",
+  "goal": "GOAL",
+  "goalNone": "NONE",
+  "targetPace": "TARGET PACE",
+  "targetPaceHint": "Voice and vibration when you leave the range for more than 20 s.",
+  "paceFrom": "FROM",
+  "paceTo": "TO",
+  "done": "DONE",
+  "voiceIntervalLabel": "EVERY",
+  "goalReachedShort": "GOAL REACHED",
+  "voiceLapDone": "Time: {time}. Pace: {pace}.",
+  "@voiceLapDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWarmup": "Warm-up: {what}.",
+  "@voiceWarmup": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWork": "Interval {index} of {total}: {what}. Go!",
+  "@voiceWork": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRecovery": "Recovery: {what}.",
+  "@voiceRecovery": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCooldown": "Cool-down: {what}.",
+  "@voiceCooldown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWorkoutDone": "Intervals done. Great work!",
+  "voiceMeters": "{count} meters",
+  "@voiceMeters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseWarmup": "WARM-UP",
+  "phaseWork": "INTERVAL",
+  "phaseRecovery": "RECOVERY",
+  "phaseCooldown": "COOL-DOWN",
+  "phaseDone": "INTERVALS DONE",
+  "intervals": "INTERVALS",
+  "intervalsHint": "Warm-up, intervals with recovery, cool-down. Voice and vibration at every change.",
+  "repeatsLabel": "REPEATS",
+  "workLabel": "WORK",
+  "recoveryLabel": "RECOVERY",
+  "warmupLabel": "WARM-UP",
+  "cooldownLabel": "COOL-DOWN",
+  "lapsTitle": "INTERVALS",
+  "intervalsSummary": "{count} × {work} / {recovery}",
+  "@intervalsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "work": {
+        "type": "String"
+      },
+      "recovery": {
+        "type": "String"
+      }
+    }
+  },
+  "journal": "JOURNAL",
+  "effort": "EFFORT",
+  "noteHint": "How did it go? (note)",
+  "shoes": "SHOES",
+  "shoeNone": "None",
+  "shoeWorn": "REPLACE",
+  "shoeDefault": "DEFAULT",
+  "shoeRetired": "RETIRED",
+  "shoeAdd": "ADD SHOES",
+  "shoeEdit": "SHOES",
+  "shoeName": "Name (e.g. Pegasus 41)",
+  "shoeLimit": "Replace after (km)",
+  "shoeStartKm": "Km already done",
+  "shoesEmpty": "Add your shoes with +.\nOrma counts the km of each pair and tells you when to replace them.",
+  "shoesHint": "Count the km of your shoes and know when to replace them.",
+  "shoesCount": "{count, plural, =1{1 pair} other{{count} pairs}}",
+  "@shoesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoesWornCount": "{count, plural, =1{1 pair to replace} other{{count} pairs to replace}}",
+  "@shoesWornCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rpeEasy": "Easy",
+  "rpeModerate": "Moderate",
+  "rpeHard": "Hard",
+  "rpeVeryHard": "Very hard",
+  "rpeMax": "All out",
+  "share": "SHARE",
+  "shareImage": "IMAGE",
+  "importRuns": "IMPORT RUNS",
+  "importHint": "GPX, TCX or FIT from Strava, Garmin, Coros… You can pick several files.",
+  "importRunning": "Importing…",
+  "importDone": "{count, plural, =0{No runs imported} =1{1 run imported} other{{count} runs imported}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDuplicates": "{count, plural, =1{1 already there} other{{count} already there}}",
+  "@importDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "{count, plural, =1{1 file not read} other{{count} files not read}}",
+  "@importFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetStart": "RUN",
+  "nocoSection": "SYNC",
+  "nocoHint": "Copy your runs to your NocoDB.",
+  "nocoIntro": "Orma sends every run to a table in your NocoDB: one row per run, with summary, splits, note, shoes and track (polyline). Runs stay on the phone too; editing a run updates its row.",
+  "nocoUrl": "NocoDB address",
+  "nocoToken": "API token",
+  "nocoTokenHint": "In NocoDB: Account settings → Tokens → Create token. It is stored securely on the phone.",
+  "nocoCheck": "CHECK",
+  "nocoChecking": "CHECKING…",
+  "nocoChooseBase": "BASE",
+  "nocoNoBases": "No bases visible with this token.",
+  "nocoTable": "Table",
+  "nocoTableHint": "If missing, Orma creates it with the right columns. If present, it only adds missing columns.",
+  "nocoSave": "CONNECT AND SYNC",
+  "nocoServer": "SERVER",
+  "nocoBaseTable": "BASE / TABLE",
+  "nocoSyncing": "Syncing…",
+  "nocoNeverSynced": "Not synced yet.",
+  "nocoLastSync": "Last sync: {time}, {date}",
+  "@nocoLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nocoConnectedTo": "Connected to {base}",
+  "@nocoConnectedTo": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "nocoSyncNow": "SYNC NOW",
+  "nocoAuto": "AUTOMATIC",
+  "nocoAutoHint": "After every run or edit, when online.",
+  "nocoChange": "CHANGE",
+  "nocoDisconnect": "DISCONNECT",
+  "nocoDisconnectHint": "Disconnecting deletes the token from the phone. Runs stay both here and on NocoDB.",
+  "nocoUnreachable": "Can't reach NocoDB: check the address and network.",
+  "nocoUnauthorized": "Invalid token or missing permissions.",
+  "nocoNotFound": "Base or table not found on NocoDB.",
+  "nocoServerError": "NocoDB returned an error.",
+  "nocoInsecure": "http address: the token travels unencrypted. Only fine on your home network."
+}

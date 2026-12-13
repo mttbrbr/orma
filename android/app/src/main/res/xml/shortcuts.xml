@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_run"
+        android:shortcutId="start_run"
+        android:shortcutShortLabel="@string/shortcut_start_run">
+        <intent
+            android:action="it.mttbrbr.orma.START_RUN"
+            android:targetClass="it.mttbrbr.orma.MainActivity"
+            android:targetPackage="it.mttbrbr.orma" />
+    </shortcut>
+</shortcuts>

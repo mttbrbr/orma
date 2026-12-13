@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Orma";
+"NSLocationWhenInUseUsageDescription" = "Orma uses your location to record route, distance and pace of your runs, even with the screen off.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Orma uses your location to keep recording your run when the screen is off.";
+"NSBluetoothAlwaysUsageDescription" = "Orma connects to your heart rate strap to show and save your heart rate during runs.";

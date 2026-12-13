@@ -1,0 +1,127 @@
+# Orma
+
+App di corsa minimal, per uso personale (Android e iOS, niente store).
+Registra percorso, velocità e tempo col GPS. Niente account, niente social, niente cloud.
+
+## Comandi
+
+Flutter non è nel `PATH`: usa il percorso completo oppure aggiungi
+`export PATH=$HOME/development/flutter/bin:$PATH` a `~/.zshrc`.
+
+```sh
+flutter pub get
+flutter gen-l10n            # rigenera le traduzioni dopo aver modificato lib/l10n/*.arb
+flutter analyze
+flutter test
+flutter run --release       # installa e avvia sul telefono collegato
+```
+
+## Struttura
+
+```
+lib/
+  main.dart, app.dart        avvio, tema, lingua
+  core/                      tema B/N, animazioni, formattazione, geometria (haversine,
+                             media mobile della velocità, parziali), vibrazioni
+  data/                      modelli, SQLite (sqflite) con migrazioni, impostazioni,
+                             interfaccia di sync (vuota)
+  services/
+    location/                geolocator (foreground service / background iOS), permessi,
+                             GpsHub (unico proprietario dello stream GPS)
+    recording/               RunSession (logica pura: filtro GPS, auto-pausa, parziali)
+                             e RunRecorder (timer, salvataggio periodico, voce)
+    voice/                   avvisi vocali (flutter_tts)
+    map/                     sorgente delle tile (CARTO dark_nolabels + cache su disco)
+    export/                  GPX e CSV
+  features/                  run (corsa e "colpo d'occhio"), history, compare, settings, export
+  shared/                    mappa, traccia su nero, grafici, pulsante "tieni premuto"
+design/icon_preview.html     proposte di icona
+```
+
+## Non perdere i dati
+
+- **Firma**: Android installa un aggiornamento solo se è firmato con la stessa chiave
+  dell'app già installata; altrimenti bisogna disinstallare e le corse si perdono.
+  La chiave è `~/.config/orma/orma-signing.keystore` (copia della chiave di debug con cui
+  è stata installata la prima versione), indicata in `android/key.properties` (fuori da git).
+  **Tienine una copia fuori da questo PC** e non sostituirla mai.
+  Su un altro PC: copia il keystore e ricrea `android/key.properties`:
+  ```properties
+  storeFile=/percorso/orma-signing.keystore
+  storePassword=android
+  keyAlias=androiddebugkey
+  keyPassword=android
+  ```
+- **Migrazioni**: lo schema si aggiorna con `OrmaDatabase._migrate` senza toccare i dati.
+  Prima di ogni migrazione l'app salva `orma-pre-vN.db` accanto al database.
+- **Backup**: Impostazioni → Dati → *Salva backup* scrive un file `.db` dove vuoi (Drive,
+  Download…). *Ripristina* aggiunge solo le corse mancanti e non cancella mai niente.
+
+## Scelte tecniche
+
+- **Ritmo attuale**: velocità Doppler del GPS, media mobile sugli ultimi ~12 s; i fix con
+  accuratezza > 20 m vengono ignorati. Ritmo medio e parziali vengono dalla distanza filtrata
+  e dal tempo in movimento.
+- **Filtro GPS**: scarta i fix con accuratezza > 20 m, quelli fuori ordine e i salti oltre
+  ~12 m/s (al netto dell'incertezza). Da fermi il "tremolio" non accumula distanza.
+- **Pausa automatica**: in pausa sotto 1,0 m/s per ~6 s, riparte sopra 1,5 m/s dopo ~2 s.
+  I secondi da fermo prima della pausa vengono tolti dal tempo, quelli di ripartenza riaggiunti.
+- **Schermo spento**: Android usa il foreground service di geolocator (notifica + wakelock
+  della CPU), iOS i background location updates. Basta il permesso "Mentre usi l'app".
+- **Recupero**: la corsa viene salvata ogni 10 s. Se il sistema chiude l'app, al riavvio si
+  può riprendere, salvare o eliminare.
+- **Mappa**: dal 1° dicembre 2026 CARTO richiede una chiave API (gratuita per uso personale,
+  fino a 5 milioni di tile al mese: <https://carto.com/basemaps/apikey>). Si inserisce in
+  Impostazioni → Mappa, oppure in build con `--dart-define=CARTO_KEY=...`. Senza chiave la mappa
+  mostra solo la traccia su nero. Le tile viste restano in cache (fino a 600 MB, valide un anno).
+- **Icona**: sorgenti in `assets/icon/` (dal disegno `design/icons/12-piede-salto.svg`),
+  rigenerate con `dart run flutter_launcher_icons`. Il primo piano Android è ingrandito perché
+  il generatore aggiunge un margine del 16%.
+
+## Statistiche
+
+- **Riepilogo**: settimana (da lunedì) e mese in corso, km delle ultime 12 settimane.
+- **Record**: miglior tempo su 1, 5, 10 km, mezza e maratona, anche dentro una corsa più
+  lunga (finestra scorrevole sul tempo in movimento, tabella `efforts` calcolata in modo
+  pigro). Per le corse senza traccia si usano i parziali per km. Avviso vocale in corsa.
+- **Dislivello**: quota GPS (MSL su Android 14+) smussata su ±40 m, conteggio con isteresi
+  di 3 m.
+- **Fascia cardio**: profilo Bluetooth standard Heart Rate (0x180D/0x2A37), quindi Polar,
+  Coospo, Garmin, Wahoo… (`flutter_blue_plus` 1.34, BSD: la 2.x va in conflitto con
+  `wakelock_plus` per `dbus`). Collegata con l'app in primo piano o durante la corsa, si
+  ricollega da sola. Battito salvato nei punti (`points.hr`), zone da % della FC massima,
+  esportato nel GPX con l'estensione Garmin.
+
+## Pronto per le aggiunte future
+
+- **Sync NocoDB**: `data/sync/sync_service.dart` (interfaccia). Lo schema ha già `uuid`,
+  `updated_at`, `synced_at`, `remote_id`; il repository ha `listUnsynced()` / `markSynced()`.
+  Basta aggiungere `flutter_secure_storage` per URL e token, più un'implementazione REST.
+- **Mappa PMTiles offline**: implementare `MapTileSource` (`services/map/map_tile_source.dart`)
+  e sostituirla in `mapTileSourceProvider`.
+- **Percorsi simili**: ogni corsa salva partenza, arrivo e riquadro geografico (indici per
+  filtrare i candidati prima di confrontare le tracce).
+
+## Note
+
+- `compileSdk = 37` (richiesto da permission_handler 13); il target resta quello di Flutter.
+- `geolocator` è fermo alla 14.0.1: la 14.2.0 va in conflitto con `wakelock_plus` (dbus, solo Linux).
+- iOS è configurato (Info.plist, testi dei permessi IT/EN, background `location` e `audio`),
+  ma va compilato su un Mac con Xcode.
+- Mappa: © OpenStreetMap contributors © CARTO.
+
+## Sincronizzazione con NocoDB
+
+Impostazioni → SINCRONIZZAZIONE: indirizzo del proprio NocoDB, token API
+(Account → Tokens), base e nome della tabella (predefinito "Orma corse").
+Orma crea la tabella se manca, o aggiunge solo le colonne mancanti, e invia
+una riga per corsa riconosciuta dall'`uuid`: modificare una corsa aggiorna
+la riga, reinstallare l'app non crea doppioni. Invio solo dal telefono verso
+NocoDB; cancellare una corsa nell'app non la cancella su NocoDB.
+Il token è salvato nel portachiavi del sistema (flutter_secure_storage).
+
+Prova contro un NocoDB vero (es. `docker run -p 18080:8080 nocodb/nocodb`):
+
+```sh
+ORMA_NOCODB_URL=http://localhost:18080 ORMA_NOCODB_TOKEN=… flutter test test/services/sync
+```

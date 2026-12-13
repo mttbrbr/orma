@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#000"/>
+  <g transform="translate(512 512) rotate(-10) translate(-530 -550)">
+    <path fill="#fff" d="M452 386C548 356 640 396 646 496C650 576 610 620 606 694C602 794 566 856 498 856C430 856 398 800 406 724C414 648 386 604 384 516C382 448 400 402 452 386Z"/>
+    <ellipse cx="440" cy="290" rx="60" ry="68" fill="#fff"/>
+    <circle cx="540" cy="256" r="44" fill="#fff"/>
+    <circle cx="614" cy="280" r="38" fill="#fff"/>
+    <circle cx="668" cy="328" r="33" fill="#fff"/>
+    <circle cx="702" cy="388" r="28" fill="#fff"/>
+  </g>
+</svg>

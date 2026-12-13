@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#000"/>
+  <defs>
+    <g id="p">
+      <path fill="#fff" d="M512 190C616 190 668 292 668 402C668 522 624 604 562 616H462C400 604 356 522 356 402C356 292 408 190 512 190Z"/>
+      <path fill="#fff" d="M440 676H586C608 676 620 696 618 726C612 800 572 842 513 842C454 842 414 800 408 726C406 696 418 676 440 676Z"/>
+    </g>
+  </defs>
+  <use href="#p" transform="translate(388 600) rotate(-12) scale(0.56) translate(-512 -516)"/>
+  <use href="#p" transform="translate(636 410) rotate(-12) scale(-0.56 0.56) translate(-512 -516)"/>
+</svg>

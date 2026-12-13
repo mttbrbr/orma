@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orma: impronta (icona 12), bianca su trasparente per la barra di stato. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+  <group
+      android:pivotX="545"
+      android:pivotY="542"
+      android:rotation="-18"
+      android:scaleX="1.25"
+      android:scaleY="1.25"
+      android:translateX="-33"
+      android:translateY="-24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M500,392C612,382 694,438 694,540C694,640 664,700 654,762C644,832 592,866 520,866C448,866 402,822 405,756C408,700 444,670 438,614C433,566 356,562 354,496C352,428 418,397 500,392ZM336,312a62,62 0 1,0 124,0a62,62 0 1,0 -124,0ZM455,250a45,45 0 1,0 90,0a45,45 0 1,0 -90,0ZM557,262a38,38 0 1,0 76,0a38,38 0 1,0 -76,0ZM635,292a33,33 0 1,0 66,0a33,33 0 1,0 -66,0ZM691,350a28,28 0 1,0 56,0a28,28 0 1,0 -56,0Z"/>
+  </group>
+</vector>

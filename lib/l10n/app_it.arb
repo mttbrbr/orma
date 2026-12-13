@@ -1,0 +1,569 @@
+{
+  "@@locale": "it",
+  "appTitle": "Orma",
+  "start": "START",
+  "history": "STORICO",
+  "settings": "IMPOSTAZIONI",
+  "time": "TEMPO",
+  "distance": "DISTANZA",
+  "pace": "RITMO",
+  "speed": "VELOCITÀ",
+  "paceUnit": "min/km",
+  "speedUnit": "km/h",
+  "distanceUnit": "km",
+  "notificationTitle": "Orma · corsa in registrazione",
+  "notificationText": "Il GPS registra il percorso anche a schermo spento.",
+  "notificationChannel": "Registrazione corsa",
+  "voiceKm": "{count, plural, =1{1 chilometro} other{{count} chilometri}}",
+  "@voiceKm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceHours": "{count, plural, =1{1 ora} other{{count} ore}}",
+  "@voiceHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceMinutes": "{count, plural, =1{1 minuto} other{{count} minuti}}",
+  "@voiceMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceSeconds": "{count, plural, =1{1 secondo} other{{count} secondi}}",
+  "@voiceSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceAnd": " e ",
+  "voicePace": "{duration} al chilometro",
+  "@voicePace": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSplit": "{distance}. Tempo: {time}. Ritmo dell'ultimo chilometro: {pace}.",
+  "@voiceSplit": {
+    "description": "Annuncio vocale a ogni km.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "statusRunning": "IN CORSA",
+  "statusPaused": "IN PAUSA",
+  "statusAutoPaused": "PAUSA AUTO",
+  "holdToPause": "TIENI PREMUTO PER LA PAUSA",
+  "holdToStop": "TIENI PREMUTO PER FERMARE",
+  "pauseAction": "PAUSA",
+  "resume": "RIPRENDI",
+  "stop": "STOP",
+  "gpsSearching": "RICERCA GPS…",
+  "gpsAccuracy": "GPS ±{meters} m",
+  "@gpsAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "gpsWeak": "GPS DEBOLE",
+  "gpsOff": "POSIZIONE DISATTIVATA",
+  "permissionDenied": "PERMESSO POSIZIONE NEGATO",
+  "openSettings": "APRI IMPOSTAZIONI",
+  "glance": "COLPO D'OCCHIO",
+  "map": "MAPPA",
+  "recenter": "CENTRA",
+  "kmLabel": "KM {km}",
+  "@kmLabel": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "backBlocked": "Per terminare la corsa tieni premuto STOP.",
+  "recoveryTitle": "Corsa interrotta",
+  "recoveryBody": "L'app è stata chiusa durante una corsa ({distance} km, {time}). Cosa vuoi fare?",
+  "@recoveryBody": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recoverySave": "SALVA",
+  "recoveryDiscard": "ELIMINA",
+  "batteryTitle": "Schermo spento",
+  "batteryBody": "Per evitare che il sistema fermi il GPS a schermo spento, consenti a Orma di ignorare l'ottimizzazione della batteria.",
+  "continueAction": "CONTINUA",
+  "notNow": "NON ORA",
+  "lastRun": "ULTIMA CORSA",
+  "noPointsSaved": "Nessun punto GPS registrato: corsa non salvata.",
+  "mapAttribution": "© OpenStreetMap contributors © CARTO",
+  "locationServiceOff": "La posizione è disattivata. Attivala per registrare la corsa.",
+  "locationDeniedForever": "Il permesso di posizione è negato. Abilitalo nelle impostazioni dell'app.",
+  "locationDenied": "Senza il permesso di posizione Orma non può registrare la corsa.",
+  "historyEmpty": "Nessuna corsa salvata.\nPremi START per iniziare.",
+  "compareAction": "CONFRONTA ({count})",
+  "@compareAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectHint": "Seleziona da 2 a 4 corse",
+  "selectMax": "Puoi confrontare al massimo 4 corse.",
+  "cancel": "ANNULLA",
+  "delete": "ELIMINA",
+  "deleteTitle": "Eliminare la corsa?",
+  "deleteBody": "La corsa del {date} verrà eliminata definitivamente.",
+  "@deleteBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleted": "Corsa eliminata.",
+  "avgPace": "RITMO MEDIO",
+  "avgSpeed": "VEL. MEDIA",
+  "maxSpeed": "VEL. MAX",
+  "movingTime": "TEMPO",
+  "totalTime": "TEMPO TOTALE",
+  "splits": "PARZIALI",
+  "splitKm": "KM",
+  "speedChart": "VELOCITÀ",
+  "startTime": "PARTENZA",
+  "exportGpx": "ESPORTA GPX",
+  "exportCsv": "ESPORTA CSV",
+  "runNotFound": "Corsa non trovata.",
+  "noRoute": "Nessun percorso registrato.",
+  "compareTitle": "CONFRONTO",
+  "summary": "RIEPILOGO",
+  "language": "LINGUA",
+  "languageSystem": "SISTEMA",
+  "voiceAlerts": "AVVISI VOCALI",
+  "voiceAlertsHint": "Distanza, tempo e ritmo a intervalli regolari; obiettivo, ritmo bersaglio e record.",
+  "voiceTest": "PROVA",
+  "autoPause": "PAUSA AUTOMATICA",
+  "autoPauseHint": "In pausa dopo ~6 s da fermo, riparte dopo ~2 s di movimento.",
+  "defaultUnit": "UNITÀ PREDEFINITA",
+  "unitPace": "RITMO",
+  "unitSpeed": "KM/H",
+  "screenOff": "SCHERMO SPENTO",
+  "batteryOk": "Orma è esclusa dall'ottimizzazione batteria.",
+  "batteryNotOk": "L'ottimizzazione batteria può fermare il GPS a schermo spento.",
+  "batteryFix": "ESCLUDI",
+  "about": "INFORMAZIONI",
+  "aboutText": "Orma registra le corse solo su questo telefono: niente account, niente cloud.",
+  "gpsNeedsPermission": "PREMI START PER ATTIVARE IL GPS",
+  "mapSection": "MAPPA",
+  "cartoKeyLabel": "Chiave API CARTO",
+  "cartoKeyHint": "Gratuita per uso personale: carto.com/basemaps/apikey. Senza chiave la mappa mostra solo la traccia su nero.",
+  "cartoKeySaved": "Chiave salvata.",
+  "save": "SALVA",
+  "dataSection": "DATI",
+  "backupHint": "Salva una copia di tutte le corse in un file (Drive, Download…). Il ripristino aggiunge solo le corse che mancano: non cancella mai niente.",
+  "backupSave": "SALVA BACKUP",
+  "backupRestore": "RIPRISTINA",
+  "backupSaved": "Backup salvato.",
+  "backupFailed": "Backup non riuscito.",
+  "restoreInvalid": "Il file non è un backup di Orma.",
+  "restoreDone": "{count, plural, =0{Nessuna corsa nuova nel backup.} =1{Aggiunta 1 corsa.} other{Aggiunte {count} corse.}}",
+  "@restoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thisWeek": "QUESTA SETTIMANA",
+  "lastWeekShort": "SETT. SCORSA",
+  "runsCount": "{count, plural, =0{NESSUNA CORSA} =1{1 CORSA} other{{count} CORSE}}",
+  "@runsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastWeeks": "ULTIME {count} SETTIMANE",
+  "@lastWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "records": "RECORD",
+  "recordsEmpty": "Ancora nessun record.\nCorri almeno 1 km.",
+  "longestRun": "PIÙ LUNGA",
+  "halfMarathon": "MEZZA",
+  "marathon": "MARATONA",
+  "recordBadge": "RECORD",
+  "voiceRecord": "Nuovo record: {distance} in {time}.",
+  "@voiceRecord": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDistanceKm": "{count, plural, =1{1 chilometro} other{{count} chilometri}}",
+  "@voiceDistanceKm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceHalfMarathon": "mezza maratona",
+  "voiceMarathon": "maratona",
+  "elevationGain": "SALITA",
+  "elevationLoss": "DISCESA",
+  "elevationChart": "ALTIMETRIA",
+  "metersUnit": "m",
+  "voiceHeartRate": "Battito {bpm}.",
+  "@voiceHeartRate": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "heartRate": "BATTITO",
+  "bpmUnit": "bpm",
+  "avgHeartRate": "BATTITO MEDIO",
+  "maxHeartRate": "BATTITO MAX",
+  "heartRateChart": "BATTITO",
+  "hrZones": "ZONE CARDIO",
+  "hrSection": "FASCIA CARDIO",
+  "hrHint": "Fascia Bluetooth (Polar, Coospo, Garmin…): il battito si vede in corsa, si sente negli avvisi e resta nella corsa salvata.",
+  "hrPair": "ASSOCIA",
+  "hrForget": "DIMENTICA",
+  "hrConnected": "Collegata",
+  "hrDisconnected": "Non collegata: indossala e inumidisci gli elettrodi.",
+  "hrSearching": "Ricerca delle fasce…",
+  "hrNoneFound": "Nessuna fascia trovata. Indossala (si accende col contatto) e riprova.",
+  "hrRetry": "RIPROVA",
+  "hrPermissionDenied": "Serve il permesso Bluetooth (dispositivi nelle vicinanze).",
+  "maxHrLabel": "FC massima (bpm)",
+  "maxHrHint": "Per le zone cardio. Se non la conosci lascia 190 o usa 220 meno l'età.",
+  "sameRouteTitle": "STESSO PERCORSO · {count} VOLTE",
+  "@sameRouteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareShort": "CONFRONTA",
+  "thisRun": "QUESTA",
+  "fastest": "LA PIÙ VELOCE",
+  "slowerThanBest": "{time} più lenta della volta migliore.",
+  "@slowerThanBest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moreRuns": "+ ALTRE {count}",
+  "@moreRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceDistanceAlert": "{distance}. Tempo: {time}. Ritmo dell'ultimo tratto: {pace}.",
+  "@voiceDistanceAlert": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTimeAlert": "{time}. Distanza: {distance}. Ritmo medio: {pace}.",
+  "@voiceTimeAlert": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDistanceKmHalf": "{count, plural, =0{mezzo chilometro} =1{1 chilometro e mezzo} other{{count} chilometri e mezzo}}",
+  "@voiceDistanceKmHalf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceGoalHalfway": "Sei a metà dell'obiettivo.",
+  "voiceGoalReached": "Obiettivo raggiunto!",
+  "voiceTooSlow": "Accelera: ritmo {pace}.",
+  "@voiceTooSlow": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTooFast": "Rallenta: ritmo {pace}.",
+  "@voiceTooFast": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "planAdd": "+ OBIETTIVO",
+  "goal": "OBIETTIVO",
+  "goalNone": "NESSUNO",
+  "targetPace": "RITMO BERSAGLIO",
+  "targetPaceHint": "Voce e vibrazione se esci dalla fascia per più di 20 s.",
+  "paceFrom": "DA",
+  "paceTo": "A",
+  "done": "FATTO",
+  "voiceIntervalLabel": "OGNI",
+  "goalReachedShort": "OBIETTIVO RAGGIUNTO",
+  "voiceLapDone": "Tempo: {time}. Ritmo: {pace}.",
+  "@voiceLapDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWarmup": "Riscaldamento: {what}.",
+  "@voiceWarmup": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWork": "Ripetuta {index} di {total}: {what}. Via!",
+  "@voiceWork": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRecovery": "Recupero: {what}.",
+  "@voiceRecovery": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCooldown": "Defaticamento: {what}.",
+  "@voiceCooldown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceWorkoutDone": "Ripetute finite. Ottimo lavoro!",
+  "voiceMeters": "{count} metri",
+  "@voiceMeters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseWarmup": "RISCALDAMENTO",
+  "phaseWork": "RIPETUTA",
+  "phaseRecovery": "RECUPERO",
+  "phaseCooldown": "DEFATICAMENTO",
+  "phaseDone": "RIPETUTE FINITE",
+  "intervals": "RIPETUTE",
+  "intervalsHint": "Riscaldamento, ripetute con recupero, defaticamento. Voce e vibrazione a ogni cambio.",
+  "repeatsLabel": "QUANTE",
+  "workLabel": "LAVORO",
+  "recoveryLabel": "RECUPERO",
+  "warmupLabel": "RISCALDAMENTO",
+  "cooldownLabel": "DEFATICAMENTO",
+  "lapsTitle": "RIPETUTE",
+  "intervalsSummary": "{count} × {work} / {recovery}",
+  "@intervalsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "work": {
+        "type": "String"
+      },
+      "recovery": {
+        "type": "String"
+      }
+    }
+  },
+  "journal": "DIARIO",
+  "effort": "SFORZO",
+  "noteHint": "Come è andata? (nota)",
+  "shoes": "SCARPE",
+  "shoeNone": "Nessuna",
+  "shoeWorn": "DA CAMBIARE",
+  "shoeDefault": "PREDEFINITE",
+  "shoeRetired": "RITIRATE",
+  "shoeAdd": "AGGIUNGI SCARPE",
+  "shoeEdit": "SCARPE",
+  "shoeName": "Nome (es. Pegasus 41)",
+  "shoeLimit": "Da cambiare dopo (km)",
+  "shoeStartKm": "Km già fatti",
+  "shoesEmpty": "Aggiungi le tue scarpe con +.\nOrma conta i km di ogni paio e ti avvisa quando è ora di cambiarle.",
+  "shoesHint": "Conta i km delle scarpe e avvisa quando cambiarle.",
+  "shoesCount": "{count, plural, =1{1 paio} other{{count} paia}}",
+  "@shoesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoesWornCount": "{count, plural, =1{1 paio da cambiare} other{{count} paia da cambiare}}",
+  "@shoesWornCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rpeEasy": "Facile",
+  "rpeModerate": "Moderato",
+  "rpeHard": "Impegnativo",
+  "rpeVeryHard": "Molto duro",
+  "rpeMax": "Al limite",
+  "share": "CONDIVIDI",
+  "shareImage": "IMMAGINE",
+  "importRuns": "IMPORTA CORSE",
+  "importHint": "GPX, TCX o FIT da Strava, Garmin, Coros… Si possono scegliere più file.",
+  "importRunning": "Importazione…",
+  "importDone": "{count, plural, =0{Nessuna corsa importata} =1{1 corsa importata} other{{count} corse importate}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDuplicates": "{count, plural, =1{1 già presente} other{{count} già presenti}}",
+  "@importDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "{count, plural, =1{1 file non letto} other{{count} file non letti}}",
+  "@importFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetStart": "CORRI",
+  "nocoSection": "SINCRONIZZAZIONE",
+  "nocoHint": "Copia le corse sul tuo NocoDB.",
+  "nocoIntro": "Orma invia ogni corsa a una tabella del tuo NocoDB: una riga per corsa, con riepilogo, parziali, nota, scarpe e traccia (polilinea). Le corse restano anche sul telefono; se modifichi una corsa la riga si aggiorna.",
+  "nocoUrl": "Indirizzo di NocoDB",
+  "nocoToken": "Token API",
+  "nocoTokenHint": "Da NocoDB: Impostazioni account → Token → Crea token. Resta salvato in modo protetto sul telefono.",
+  "nocoCheck": "VERIFICA",
+  "nocoChecking": "VERIFICA…",
+  "nocoChooseBase": "BASE",
+  "nocoNoBases": "Nessuna base visibile con questo token.",
+  "nocoTable": "Tabella",
+  "nocoTableHint": "Se non c'è, Orma la crea con le colonne giuste. Se c'è, aggiunge solo le colonne mancanti.",
+  "nocoSave": "COLLEGA E SINCRONIZZA",
+  "nocoServer": "SERVER",
+  "nocoBaseTable": "BASE / TABELLA",
+  "nocoSyncing": "Sincronizzazione…",
+  "nocoNeverSynced": "Non ancora sincronizzato.",
+  "nocoLastSync": "Ultima sincronizzazione: {time}, {date}",
+  "@nocoLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nocoConnectedTo": "Collegato a {base}",
+  "@nocoConnectedTo": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "nocoSyncNow": "SINCRONIZZA ORA",
+  "nocoAuto": "AUTOMATICA",
+  "nocoAutoHint": "Dopo ogni corsa o modifica, quando c'è rete.",
+  "nocoChange": "MODIFICA",
+  "nocoDisconnect": "SCOLLEGA",
+  "nocoDisconnectHint": "Scollegando, il token viene cancellato dal telefono. Le corse restano sia qui sia su NocoDB.",
+  "nocoUnreachable": "NocoDB non raggiungibile: controlla indirizzo e rete.",
+  "nocoUnauthorized": "Token non valido o senza permessi.",
+  "nocoNotFound": "Base o tabella non trovata su NocoDB.",
+  "nocoServerError": "NocoDB ha risposto con un errore.",
+  "nocoInsecure": "Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa."
+}

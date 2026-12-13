@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Orma";
+"NSLocationWhenInUseUsageDescription" = "Orma usa la tua posizione per registrare percorso, distanza e ritmo delle corse, anche a schermo spento.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Orma usa la tua posizione per continuare a registrare la corsa quando lo schermo è spento.";
+"NSBluetoothAlwaysUsageDescription" = "Orma si collega alla fascia cardio per mostrare e salvare il battito durante le corse.";
