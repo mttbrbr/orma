@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/format/formatters.dart';
 import '../../core/geo/elevation.dart';
 import '../../core/geo/speed_series.dart';
+import '../../core/stats/cadence.dart';
 import '../../core/stats/heart_rate_stats.dart';
 import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
@@ -117,6 +118,7 @@ class _Body extends ConsumerWidget {
     final elevation = Elevation.compute(points);
     final maxHr = ref.watch(settingsProvider.select((s) => s.maxHr));
     final hr = HeartRateStats.compute(points, maxHr: maxHr);
+    final cadence = CadenceStats.compute(points);
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
@@ -203,6 +205,30 @@ class _Body extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (cadence != null) ...[
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Stat(
+                        label: l.avgCadence,
+                        value: '${cadence.avg}',
+                        unit: l.cadenceUnit,
+                        style: OrmaText.numberSmall,
+                      ),
+                    ),
+                    Expanded(
+                      child: Stat(
+                        label: l.maxCadence,
+                        value: '${cadence.max}',
+                        unit: l.cadenceUnit,
+                        align: CrossAxisAlignment.end,
+                        style: OrmaText.numberSmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               if (hr != null) ...[
                 const SizedBox(height: 18),
                 Row(
@@ -259,6 +285,13 @@ class _Body extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 20, 0),
             child: SpeedChart(lines: [SpeedLine(series)]),
+          ),
+        ],
+        if (cadence != null && cadence.profile.length > 1) ...[
+          _SectionTitle(l.cadence),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 20, 0),
+            child: ProfileChart(profile: cadence.profile, unit: l.cadenceUnit, minSpan: 30),
           ),
         ],
         if (elevation != null && elevation.profile.length > 1) ...[

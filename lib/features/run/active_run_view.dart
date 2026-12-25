@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/orma_scheme_scope.dart';
 import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/cadence/step_source.dart';
 import '../../services/heart_rate/heart_rate_monitor.dart';
 import '../../services/recording/run_recorder.dart';
 import '../../services/recording/run_session.dart';
@@ -61,7 +62,6 @@ class ActiveRunView extends ConsumerWidget {
                           Expanded(
                             child: Stat(label: l.distance, value: v.distance, unit: l.distanceUnit),
                           ),
-                          const _HeartRateStat(),
                           Expanded(
                             child: Stat(
                               label: v.paceLabel,
@@ -72,6 +72,22 @@ class ActiveRunView extends ConsumerWidget {
                               dimmed: v.missing,
                             ),
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          const _HeartRateStat(),
+                          if (ref.watch(stepSourceProvider).available)
+                            Expanded(
+                              child: Stat(
+                                label: l.cadence,
+                                value: s.cadence?.toString() ?? '—',
+                                style: _sensorStyle,
+                                align: CrossAxisAlignment.center,
+                                dimmed: s.cadence == null,
+                              ),
+                            ),
                         ],
                       ),
                     ],
@@ -161,9 +177,11 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
+/// Battito e cadenza: più piccoli di distanza e ritmo.
+final _sensorStyle = OrmaText.number.copyWith(fontSize: 44);
 
-/// Battito al centro, solo se c'è una fascia associata. Grigio se la
-/// fascia non trasmette.
+/// Battito, solo se c'è una fascia associata. Grigio se la fascia non
+/// trasmette.
 class _HeartRateStat extends ConsumerWidget {
   const _HeartRateStat();
 
@@ -177,6 +195,7 @@ class _HeartRateStat extends ConsumerWidget {
       child: Stat(
         label: l.heartRate,
         value: bpm?.toString() ?? '—',
+        style: _sensorStyle,
         align: CrossAxisAlignment.center,
         dimmed: bpm == null,
       ),

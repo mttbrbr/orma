@@ -890,6 +890,30 @@ abstract class AppLocalizations {
   /// **'BATTITO'**
   String get heartRateChart;
 
+  /// No description provided for @cadence.
+  ///
+  /// In it, this message translates to:
+  /// **'CADENZA'**
+  String get cadence;
+
+  /// No description provided for @cadenceUnit.
+  ///
+  /// In it, this message translates to:
+  /// **'passi/min'**
+  String get cadenceUnit;
+
+  /// No description provided for @avgCadence.
+  ///
+  /// In it, this message translates to:
+  /// **'CADENZA MEDIA'**
+  String get avgCadence;
+
+  /// No description provided for @maxCadence.
+  ///
+  /// In it, this message translates to:
+  /// **'CADENZA MAX'**
+  String get maxCadence;
+
   /// No description provided for @hrZones.
   ///
   /// In it, this message translates to:

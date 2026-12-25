@@ -8,6 +8,7 @@ import '../../core/theme/orma_motion.dart';
 import '../../data/models/run.dart';
 import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/cadence/step_source.dart';
 import '../../services/home/home_bridge.dart';
 import '../../services/location/location_source.dart';
 import '../../services/recording/run_recorder.dart';
@@ -74,6 +75,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
       return;
     }
     await LocationPermissions.ensureNotifications();
+    await ref.read(stepSourceProvider).ensurePermission();
     await _maybeAskBatteryOptimization();
     await ref.read(runRecorderProvider.notifier).start();
   }

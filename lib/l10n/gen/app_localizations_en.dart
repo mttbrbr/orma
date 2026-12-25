@@ -494,6 +494,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heartRateChart => 'HEART RATE';
 
   @override
+  String get cadence => 'CADENCE';
+
+  @override
+  String get cadenceUnit => 'spm';
+
+  @override
+  String get avgCadence => 'AVG CADENCE';
+
+  @override
+  String get maxCadence => 'MAX CADENCE';
+
+  @override
   String get hrZones => 'HEART RATE ZONES';
 
   @override

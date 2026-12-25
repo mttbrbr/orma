@@ -108,10 +108,12 @@ void main() {
     expect(run.points, hasLength(3));
   });
 
-  test('il battito dei punti viene salvato e riletto', () async {
+  test('battito e cadenza dei punti vengono salvati e riletti', () async {
     await repo.upsertSummary(_run('a'));
-    await repo.appendPoints('a', 0, [_pt(0).copyWithHr(150)]);
-    expect((await repo.getRun('a'))!.points!.single.heartRate, 150);
+    await repo.appendPoints('a', 0, [_pt(0).copyWithSensors(hr: 150, cadence: 176)]);
+    final p = (await repo.getRun('a'))!.points!.single;
+    expect(p.heartRate, 150);
+    expect(p.cadence, 176);
   });
 
   test('corse simili: stesso percorso sì, altro percorso no', () async {
@@ -161,7 +163,7 @@ void main() {
 }
 
 extension on TrackPoint {
-  TrackPoint copyWithHr(int hr) => TrackPoint(
+  TrackPoint copyWithSensors({int? hr, int? cadence}) => TrackPoint(
         time: time,
         lat: lat,
         lng: lng,
@@ -170,5 +172,6 @@ extension on TrackPoint {
         movingMs: movingMs,
         distanceM: distanceM,
         heartRate: hr,
+        cadence: cadence,
       );
 }

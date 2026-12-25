@@ -195,6 +195,7 @@ void main() {
           movingMs: i * 1000,
           distanceM: i * 4.0,
           heartRate: 140 + i % 20,
+          cadence: 170 + i % 2 * 10,
           altitude: 100 + i / 10,
         ),
     ]);
@@ -205,6 +206,8 @@ void main() {
     expect(noco.tables['t1'], hasLength(2));
     expect(noco.tables['t2'], hasLength(250));
     expect(noco.tables['t2']!.first['heart_rate'], 140);
+    expect(noco.tables['t2']!.first['cadence'], 170);
+    expect(noco.tables['t1']!.map((r) => r['avg_cadence']), containsAll([175, null]));
 
     // Invio dei punti interrotto a metà: al giro dopo si rifanno da capo.
     noco.tables['t2']!.removeRange(100, 250);

@@ -91,6 +91,10 @@ design/icon_preview.html     proposte di icona
   `wakelock_plus` per `dbus`). Collegata con l'app in primo piano o durante la corsa, si
   ricollega da sola. Battito salvato nei punti (`points.hr`), zone da % della FC massima,
   esportato nel GPX con l'estensione Garmin.
+- **Cadenza**: passi al minuto sugli ultimi ~10 s dal sensore di passi del telefono
+  (`TYPE_STEP_DETECTOR`, `StepStream.kt`; permesso "Attività fisica"). Attivo solo durante la
+  corsa, salvata nei punti (`points.cad`). Senza permesso la corsa si registra comunque.
+  Solo Android per ora.
 
 ## Pronto per le aggiunte future
 
@@ -119,8 +123,8 @@ mancanti:
 
 | Tabella | Una riga per | Collegamento |
 |---|---|---|
-| Orma corse | corsa (riepilogo, ritmo, battito e zone, dislivello, sforzo, nota, scarpe, polilinea) | `uuid` |
-| Orma punti | punto GPS (tempo, posizione, quota, velocità, battito, precisione, tratto) | `run_uuid` |
+| Orma corse | corsa (riepilogo, ritmo, battito e zone, cadenza, dislivello, sforzo, nota, scarpe, polilinea) | `uuid` |
+| Orma punti | punto GPS (tempo, posizione, quota, velocità, battito, cadenza, precisione, tratto) | `run_uuid` |
 | Orma parziali | km (tempo, ritmo, battito medio, dislivello) | `run_uuid` |
 | Orma scarpe | paio (km totali, soglia, ritirate) | `shoe_id` |
 

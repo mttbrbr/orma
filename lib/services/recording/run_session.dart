@@ -87,6 +87,9 @@ class RunSession {
 
   /// Battito attuale dalla fascia (aggiornato dal recorder), salvato nei punti.
   int? heartRate;
+
+  /// Cadenza attuale in passi al minuto (come sopra).
+  int? cadence;
   final _speedSeries = <SpeedSample>[];
 
   RunStatus _status = RunStatus.running;
@@ -193,6 +196,7 @@ class RunSession {
       movingMs: mt,
       distanceM: _distanceM,
       heartRate: heartRate,
+      cadence: cadence,
     );
     _points.add(p);
     _anchor = p;

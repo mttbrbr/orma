@@ -33,7 +33,8 @@ In ordine di priorità proposto.
 - [ ] **Sfida con te stesso** — sullo stesso percorso la voce dice "sei 12 s avanti" rispetto alla tua volta migliore; "fantasma" sulla mappa.
 - [ ] **Segui un percorso** — carichi un GPX da seguire, avviso a voce e vibrazione se esci di strada.
 - [ ] **"Torna indietro adesso"** — per le andate e ritorno: avviso a metà della distanza scelta.
-- [ ] **Cadenza** — passi al minuto dai sensori del telefono, metronomo vocale opzionale.
+- [x] **Cadenza** — passi al minuto dal sensore del telefono (solo Android).
+- [ ] **Metronomo** — vocale, sulla cadenza scelta.
 
 ### Allenamento e analisi
 - [ ] **Previsione tempi di gara** — 5k, 10k, mezza, maratona stimati dai record e loro andamento.

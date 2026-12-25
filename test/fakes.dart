@@ -8,6 +8,7 @@ import 'package:orma/data/models/run.dart';
 import 'package:orma/data/models/shoe.dart';
 import 'package:orma/data/models/track_point.dart';
 import 'package:orma/data/repositories/run_repository.dart';
+import 'package:orma/services/cadence/step_source.dart';
 import 'package:orma/services/heart_rate/heart_rate_source.dart';
 import 'package:orma/services/heart_rate/hr_measurement.dart';
 import 'package:orma/services/location/gps_sample.dart';
@@ -243,4 +244,19 @@ class FakeHeartRateSource implements HeartRateSource {
 
   void emit(int bpm, {bool? contact}) =>
       controller!.add(HrReading(HrMeasurement(bpm: bpm, contact: contact)));
+}
+
+/// Contapassi pilotato dal test.
+class FakeStepSource implements StepSource {
+  // ignore: close_sinks
+  final controller = StreamController<int>.broadcast();
+
+  @override
+  bool get available => true;
+
+  @override
+  Future<void> ensurePermission() async {}
+
+  @override
+  Stream<int> steps() => controller.stream;
 }

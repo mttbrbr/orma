@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 /// blocco `if (from < N)` in [_migrate]. Non modificare mai le migrazioni
 /// già rilasciate.
 abstract final class OrmaDatabase {
-  static const version = 5;
+  static const version = 6;
   static const fileName = 'orma.db';
 
   static Future<Database> open({DatabaseFactory? factory, String? path}) async {
@@ -121,6 +121,10 @@ abstract final class OrmaDatabase {
             retired    INTEGER NOT NULL DEFAULT 0,
             created_at INTEGER NOT NULL
           )''');
+    }
+    if (from < 6) {
+      // Cadenza (passi al minuto), punto per punto.
+      batch.execute('ALTER TABLE points ADD COLUMN cad INTEGER');
     }
     await batch.commit(noResult: true);
   }

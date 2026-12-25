@@ -12,12 +12,14 @@ import '../../core/coach/run_plan.dart';
 import '../../core/geo/speed_series.dart';
 import '../../core/haptics.dart';
 import '../../core/stats/best_efforts.dart';
+import '../../core/stats/cadence.dart';
 import '../../data/models/run.dart';
 import '../../data/models/split.dart';
 import '../../data/models/track_point.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/run_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../cadence/step_source.dart';
 import '../heart_rate/heart_rate_monitor.dart';
 import '../location/gps_hub.dart';
 import '../location/gps_sample.dart';
@@ -51,6 +53,7 @@ class RecorderState {
     this.distanceM = 0,
     this.currentSpeed,
     this.avgPace,
+    this.cadence,
     this.points = const [],
     this.speedSeries = const [],
     this.splits = const [],
@@ -73,6 +76,9 @@ class RecorderState {
 
   /// s/km dalla distanza filtrata.
   final double? avgPace;
+
+  /// Passi al minuto; null in pausa, da fermi o senza sensore.
+  final int? cadence;
   final List<TrackPoint> points;
   final List<SpeedSample> speedSeries;
   final List<RunSplit> splits;
@@ -107,6 +113,8 @@ class RunRecorder extends Notifier<RecorderState> {
   RunSession? _session;
   GpsHub? _attachedHub;
   StreamSubscription<GpsSample>? _sub;
+  StreamSubscription<int>? _stepSub;
+  CadenceMeter _cadence = CadenceMeter();
   Timer? _ticker;
   Timer? _persistTimer;
   int _persistedCount = 0;
@@ -299,6 +307,11 @@ class RunRecorder extends Notifier<RecorderState> {
       ),
     );
     ref.read(heartRateProvider.notifier).setRecording(true);
+    final cadence = _cadence = CadenceMeter();
+    _stepSub = ref.read(stepSourceProvider).steps().listen(
+          (t) => cadence.add(t, _now().millisecondsSinceEpoch),
+          onError: (Object e) => debugPrint('RunRecorder: passi non disponibili: $e'),
+        );
     _ticker = Timer.periodic(const Duration(milliseconds: 250), (_) {
       _tickIntervals();
       _emit();
@@ -313,6 +326,8 @@ class RunRecorder extends Notifier<RecorderState> {
     _ticker = _persistTimer = null;
     final hub = _attachedHub;
     _attachedHub = null;
+    unawaited(_stepSub?.cancel());
+    _stepSub = null;
     final cancel = _sub?.cancel();
     _sub = null;
     await cancel;
@@ -323,6 +338,7 @@ class RunRecorder extends Notifier<RecorderState> {
     final session = _session;
     if (session == null) return;
     session.heartRate = ref.read(heartRateProvider.notifier).freshBpm;
+    session.cadence = _cadence.value(_now().millisecondsSinceEpoch);
     final result = session.onSample(s, _now().millisecondsSinceEpoch);
     if (result.newSplits.isNotEmpty) {
       _announce(result.newSplits.last, session);
@@ -429,6 +445,7 @@ class RunRecorder extends Notifier<RecorderState> {
       distanceM: session.distanceM,
       currentSpeed: session.currentSpeed,
       avgPace: session.avgPace(nowMs),
+      cadence: session.status == RunStatus.running ? _cadence.value(nowMs) : null,
       points: session.points,
       speedSeries: session.speedSeries,
       splits: session.completedSplits,

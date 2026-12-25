@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../core/format/formatters.dart';
 import '../../core/geo/elevation.dart';
+import '../../core/stats/cadence.dart';
 import '../../core/stats/heart_rate_stats.dart';
 import '../../data/models/run.dart';
 import '../../data/models/shoe.dart';
@@ -65,6 +66,8 @@ class NocoDbSync {
     ('max_speed_kmh', 'Decimal'),
     ('avg_hr', 'Number'),
     ('max_hr', 'Number'),
+    ('avg_cadence', 'Number'),
+    ('max_cadence', 'Number'),
     ('hr_z1_s', 'Number'),
     ('hr_z2_s', 'Number'),
     ('hr_z3_s', 'Number'),
@@ -101,6 +104,7 @@ class NocoDbSync {
     ('altitude_m', 'Decimal'),
     ('speed_kmh', 'Decimal'),
     ('heart_rate', 'Number'),
+    ('cadence', 'Number'),
     ('accuracy_m', 'Decimal'),
     ('segment', 'Number'),
   ];
@@ -225,6 +229,7 @@ class NocoDbSync {
   static Map<String, Object?> toRow(Run r, {String? shoeName, int maxHr = 190}) {
     final points = r.points ?? const <TrackPoint>[];
     final hr = HeartRateStats.compute(points, maxHr: maxHr);
+    final cadence = CadenceStats.compute(points);
     final elevation = Elevation.compute(points);
     final local = r.startedAt.toLocal();
     String two(int v) => v.toString().padLeft(2, '0');
@@ -249,6 +254,8 @@ class NocoDbSync {
       'max_speed_kmh': _r(r.maxSpeed * 3.6, 2),
       'avg_hr': hr?.avg,
       'max_hr': hr?.max,
+      'avg_cadence': cadence?.avg,
+      'max_cadence': cadence?.max,
       for (var z = 0; z < 5; z++) 'hr_z${z + 1}_s': hr == null ? null : (hr.zoneMs[z] / 1000).round(),
       'elevation_gain_m': elevation?.gainM.round(),
       'elevation_loss_m': elevation?.lossM.round(),
@@ -286,6 +293,7 @@ class NocoDbSync {
             'altitude_m': p.altitude == null ? null : _r(p.altitude!, 1),
             'speed_kmh': p.speed == null || p.speed! < 0 ? null : _r(p.speed! * 3.6, 2),
             'heart_rate': p.heartRate,
+            'cadence': p.cadence,
             'accuracy_m': _r(p.accuracy, 1),
             'segment': p.segment,
           },

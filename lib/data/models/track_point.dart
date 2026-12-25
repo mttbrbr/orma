@@ -14,6 +14,7 @@ class TrackPoint {
     this.altitude,
     this.speed,
     this.heartRate,
+    this.cadence,
   });
 
   factory TrackPoint.fromMap(Map<String, Object?> m) => TrackPoint(
@@ -27,6 +28,7 @@ class TrackPoint {
         movingMs: m['mt']! as int,
         distanceM: (m['d']! as num).toDouble(),
         heartRate: m['hr'] as int?,
+        cadence: m['cad'] as int?,
       );
 
   /// Ora del fix GPS (UTC).
@@ -55,6 +57,9 @@ class TrackPoint {
   /// Battito dalla fascia cardio (bpm), se collegata.
   final int? heartRate;
 
+  /// Cadenza in passi al minuto (null da fermi o senza sensore).
+  final int? cadence;
+
   Map<String, Object?> toMap(String runId, int seq) => {
         'run_id': runId,
         'seq': seq,
@@ -68,5 +73,6 @@ class TrackPoint {
         'mt': movingMs,
         'd': distanceM,
         'hr': heartRate,
+        'cad': cadence,
       };
 }

@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../core/theme/orma_scheme_scope.dart';
 import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/cadence/step_source.dart';
 import '../../services/heart_rate/heart_rate_monitor.dart';
 import '../../services/recording/run_recorder.dart';
 import '../../shared/route_geometry.dart';
@@ -77,7 +78,7 @@ class _GlanceViewState extends ConsumerState<GlanceView> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               )
-                            : const _HeartRateLine(),
+                            : _SensorLine(cadence: s.cadence),
                       ),
                       TextButton.icon(
                         onPressed: () => ref.read(glanceModeProvider.notifier).set(false),
@@ -165,27 +166,35 @@ class _Huge extends StatelessWidget {
   }
 }
 
-/// Battito nella barra in alto (solo con una fascia associata).
-class _HeartRateLine extends ConsumerWidget {
-  const _HeartRateLine();
+/// Battito (solo con una fascia associata) e cadenza nella barra in alto.
+class _SensorLine extends ConsumerWidget {
+  const _SensorLine({required this.cadence});
+  final int? cadence;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hr = ref.watch(heartRateProvider);
-    if (!hr.paired) return const SizedBox.shrink();
+    final paired = ref.watch(heartRateProvider).paired;
     final scheme = OrmaSchemeScope.of(context);
     final l = AppLocalizations.of(context);
-    final bpm = ref.read(heartRateProvider.notifier).freshBpm;
+    final values = [
+      if (paired) (l.heartRate, ref.read(heartRateProvider.notifier).freshBpm),
+      if (ref.watch(stepSourceProvider).available) (l.cadence, cadence),
+    ];
     return Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: '${l.heartRate}  ', style: TextStyle(color: scheme.secondary)),
-          TextSpan(
-            text: bpm?.toString() ?? '—',
-            style: OrmaText.numberSmall.copyWith(
-              color: bpm == null ? scheme.secondary : scheme.foreground,
+          for (final (i, (label, value)) in values.indexed) ...[
+            TextSpan(
+              text: '${i > 0 ? '   ' : ''}$label  ',
+              style: TextStyle(color: scheme.secondary),
             ),
-          ),
+            TextSpan(
+              text: value?.toString() ?? '—',
+              style: OrmaText.numberSmall.copyWith(
+                color: value == null ? scheme.secondary : scheme.foreground,
+              ),
+            ),
+          ],
         ],
       ),
       style: OrmaText.label,
