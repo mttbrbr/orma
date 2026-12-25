@@ -113,11 +113,23 @@ design/icon_preview.html     proposte di icona
 ## Sincronizzazione con NocoDB
 
 Impostazioni → SINCRONIZZAZIONE: indirizzo del proprio NocoDB, token API
-(Account → Tokens), base e nome della tabella (predefinito "Orma corse").
-Orma crea la tabella se manca, o aggiunge solo le colonne mancanti, e invia
-una riga per corsa riconosciuta dall'`uuid`: modificare una corsa aggiorna
-la riga, reinstallare l'app non crea doppioni. Invio solo dal telefono verso
-NocoDB; cancellare una corsa nell'app non la cancella su NocoDB.
+(Account → Tokens), base e nome della tabella delle corse (predefinito
+"Orma corse"). Orma crea le tabelle se mancano, o aggiunge solo le colonne
+mancanti:
+
+| Tabella | Una riga per | Collegamento |
+|---|---|---|
+| Orma corse | corsa (riepilogo, ritmo, battito e zone, dislivello, sforzo, nota, scarpe, polilinea) | `uuid` |
+| Orma punti | punto GPS (tempo, posizione, quota, velocità, battito, precisione, tratto) | `run_uuid` |
+| Orma parziali | km (tempo, ritmo, battito medio, dislivello) | `run_uuid` |
+| Orma scarpe | paio (km totali, soglia, ritirate) | `shoe_id` |
+
+Le corse sono riconosciute dall'`uuid`: modificare una corsa aggiorna la
+riga, reinstallare l'app non crea doppioni. Punti e parziali si inviano una
+volta (a blocchi di 100, il massimo di NocoDB) e si rifanno da capo solo se
+su NocoDB sono incompleti. Al primo collegamento, e quando l'app inizia a
+inviare dati nuovi, si ricontrolla tutto lo storico. Invio solo dal telefono
+verso NocoDB; cancellare una corsa nell'app non la cancella su NocoDB.
 Il token è salvato nel portachiavi del sistema (flutter_secure_storage).
 
 Prova contro un NocoDB vero (es. `docker run -p 18080:8080 nocodb/nocodb`):

@@ -102,6 +102,11 @@ class NocoDbController extends Notifier<NocoDbState> {
   static const _kAuto = 'nocodb_auto';
   static const _kLast = 'nocodb_last_sync';
 
+  /// Versione dei dati inviati: se l'app ne invia di nuovi (o si collega
+  /// un altro NocoDB) si ricontrollano tutte le corse una volta.
+  static const _kSchema = 'nocodb_schema';
+  static const schemaVersion = 2;
+
   /// Attesa dopo un cambiamento, per raggruppare più modifiche.
   static const debounce = Duration(seconds: 8);
 
@@ -152,6 +157,7 @@ class NocoDbController extends Notifier<NocoDbState> {
   }) async {
     await ref.read(tokenStoreProvider).write(token);
     final p = _prefs;
+    await p.remove(_kSchema);
     await p.setString(_kUrl, url.trim());
     await p.setString(_kBase, base.id);
     await p.setString(_kBaseTitle, base.title);
@@ -178,7 +184,7 @@ class NocoDbController extends Notifier<NocoDbState> {
   Future<void> disconnect() async {
     _timer?.cancel();
     await ref.read(tokenStoreProvider).write(null);
-    for (final k in [_kUrl, _kBase, _kBaseTitle, _kTable, _kLast]) {
+    for (final k in [_kUrl, _kBase, _kBaseTitle, _kTable, _kLast, _kSchema]) {
       await _prefs.remove(k);
     }
     state = NocoDbState(config: NocoDbConfig(auto: state.config.auto));
@@ -202,7 +208,9 @@ class NocoDbController extends Notifier<NocoDbState> {
         tableTitle: config.table,
         maxHr: ref.read(settingsProvider).maxHr,
       );
-      final report = await sync.run();
+      final all = (_prefs.getInt(_kSchema) ?? 0) < schemaVersion;
+      final report = await sync.run(all: all);
+      await _prefs.setInt(_kSchema, schemaVersion);
       final now = DateTime.now();
       await _prefs.setInt(_kLast, now.millisecondsSinceEpoch);
       if (ref.mounted) state = state.copyWith(syncing: false, lastSync: now, clearError: true);

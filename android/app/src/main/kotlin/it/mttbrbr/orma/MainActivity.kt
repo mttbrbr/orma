@@ -23,7 +23,9 @@ class MainActivity : FlutterActivity() {
                     }
                     "updateWidget" -> {
                         @Suppress("UNCHECKED_CAST")
-                        WeekWidget.save(this, call.arguments as Map<String, Any?>)
+                        val data = call.arguments as Map<String, Any?>
+                        WeekWidget.save(this, data)
+                        CalendarWidget.save(this, data)
                         result.success(null)
                     }
                     else -> result.notImplemented()

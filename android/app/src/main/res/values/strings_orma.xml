@@ -2,4 +2,9 @@
 <resources>
     <string name="shortcut_start_run">Start run</string>
     <string name="widget_description">Km this week and a button to start running</string>
+    <string name="calendar_description">Run days, like a GitHub calendar</string>
+    <plurals name="calendar_run_days">
+        <item quantity="one">%d RUN DAY</item>
+        <item quantity="other">%d RUN DAYS</item>
+    </plurals>
 </resources>

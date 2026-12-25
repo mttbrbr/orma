@@ -35,6 +35,20 @@ void main() {
     expect(d['sub'], '2 CORSE · 1:00:00');
     expect(d['action'], 'CORRI');
     expect(d['weekEnd'], DateTime(2026, 12, 14).millisecondsSinceEpoch);
+    // Giorni di corsa: 6, 7 e 12 dicembre (anche la settimana prima).
+    expect(d['days'], [
+      [epochDay(DateTime(2026, 12, 6)), 21.0],
+      [epochDay(DateTime(2026, 12, 7)), 5.0],
+      [epochDay(DateTime(2026, 12, 12)), 7.5],
+    ]);
+    expect(epochDay(DateTime(1970, 1, 2)), 1);
+  });
+
+  test('calendario: più corse nello stesso giorno si sommano', () {
+    final now = DateTime(2026, 12, 13, 21);
+    expect(runDays([_run(DateTime(2026, 12, 13, 7), 3), _run(DateTime(2026, 12, 13, 18), 4.25)], now), [
+      [epochDay(DateTime(2026, 12, 13)), 7.25],
+    ]);
   });
 
   test('widget: settimana vuota', () {

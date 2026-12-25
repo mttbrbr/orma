@@ -57,7 +57,7 @@ class WeekWidget : AppWidgetProvider() {
                 v.setTextViewText(R.id.widget_unit, p.getString("unit", "km"))
                 v.setTextViewText(R.id.widget_sub, sub)
                 v.setTextViewText(R.id.widget_start, p.getString("action", "▶"))
-                v.setOnClickPendingIntent(R.id.widget_root, open)
+                v.setOnClickPendingIntent(android.R.id.background, open)
                 v.setOnClickPendingIntent(R.id.widget_start, start)
                 manager.updateAppWidget(id, v)
             }

@@ -853,7 +853,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nocoIntro =>
-      'Orma sends every run to a table in your NocoDB: one row per run, with summary, splits, note, shoes and track (polyline). Runs stay on the phone too; editing a run updates its row.';
+      'Orma sends all your data to your NocoDB, in four tables linked by the run\'s uuid: runs (summary, heart rate and zones, elevation, note, shoes), GPS points (position, altitude, speed and heart rate second by second), per-km splits and shoes. Runs stay on the phone too; editing a run updates its row. The first upload of your whole history may take a few minutes.';
 
   @override
   String get nocoUrl => 'NocoDB address';
@@ -882,7 +882,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nocoTableHint =>
-      'If missing, Orma creates it with the right columns. If present, it only adds missing columns.';
+      'Runs table. Orma also creates \"Orma punti\", \"Orma parziali\" and \"Orma scarpe\"; if they exist it only adds missing columns.';
 
   @override
   String get nocoSave => 'CONNECT AND SYNC';

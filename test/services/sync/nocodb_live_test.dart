@@ -25,6 +25,12 @@ void main() {
     expect(bases, isNotEmpty);
     final base = bases.first;
     final title = 'Orma test ${DateTime.now().millisecondsSinceEpoch}';
+    // Le tabelle di punti e parziali sono condivise: si parte puliti.
+    for (final t in [NocoDbSync.pointsTable, NocoDbSync.splitsTable]) {
+      final id = await client.findTable(base.id, t);
+      if (id == null) continue;
+      await client.deleteRecords(id, await client.listIds(id, 'run_uuid', 'c0ffee00-0000-4000-8000-000000000001'));
+    }
 
     final repo = FakeRunRepository();
     final t0 = DateTime.utc(2026, 12, 13, 7, 30);
@@ -36,12 +42,15 @@ void main() {
       elapsedMs: 1850000,
       distanceM: 6000,
       maxSpeed: 4.2,
-      splits: const [RunSplit(index: 1, distanceM: 1000, durationMs: 300000)],
+      splits: const [
+        RunSplit(index: 1, distanceM: 1000, durationMs: 300000),
+        RunSplit(index: 2, distanceM: 1000, durationMs: 290000),
+      ],
       updatedAt: t0,
     );
     await repo.upsertSummary(run);
     await repo.appendPoints(run.id, 0, [
-      for (var i = 0; i < 10; i++)
+      for (var i = 0; i < 1200; i++)
         TrackPoint(
           time: t0.add(Duration(seconds: i)),
           lat: 45.4 + i * 1e-4,
@@ -49,7 +58,7 @@ void main() {
           accuracy: 4,
           segment: 0,
           movingMs: i * 1000,
-          distanceM: i * 11.0,
+          distanceM: i * 2.0,
           altitude: 120,
           heartRate: 150,
         ),
@@ -60,6 +69,20 @@ void main() {
     final sync = NocoDbSync(repo, client, baseId: base.id, tableTitle: title);
     final first = await sync.run();
     expect(first.created, 1);
+    expect(first.points, 1200);
+    final pts = (await client.findTable(base.id, NocoDbSync.pointsTable))!;
+    expect(await client.count(pts, 'run_uuid', run.id), 1200);
+    final spl = (await client.findTable(base.id, NocoDbSync.splitsTable))!;
+    expect(await client.count(spl, 'run_uuid', run.id), 2);
+    final shoesT = (await client.findTable(base.id, NocoDbSync.shoesTable))!;
+    expect(await client.count(shoesT, 'shoe_id', 's'), 1);
+
+    // Invio interrotto: si cancellano 700 punti, al giro dopo si rifanno.
+    final ids = await client.listIds(pts, 'run_uuid', run.id);
+    expect(ids, hasLength(1200));
+    await client.deleteRecords(pts, ids.take(700).toList());
+    expect((await sync.run(all: true)).points, 1200);
+    expect(await client.count(pts, 'run_uuid', run.id), 1200);
     expect(repo.runs[run.id]!.remoteId, isNotNull);
 
     // Già sincronizzata: niente da fare.

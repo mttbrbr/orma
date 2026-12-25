@@ -117,6 +117,50 @@ class NocoDbClient {
     return data is Map ? data['Id'] : (data is List && data.isNotEmpty ? (data.first as Map)['Id'] : null);
   }
 
+  /// Inserisce più righe in una sola richiesta.
+  Future<void> createRecords(String tableId, List<Map<String, Object?>> rows) async {
+    if (rows.isEmpty) return;
+    await _call('POST', '/api/v2/tables/$tableId/records', body: rows);
+  }
+
+  /// Quante righe hanno [field] uguale a [value].
+  Future<int> count(String tableId, String field, String value) async {
+    final data = await _call(
+      'GET',
+      '/api/v2/tables/$tableId/records/count',
+      query: {'where': '($field,eq,$value)'},
+    );
+    return ((data! as Map)['count'] as num?)?.toInt() ?? 0;
+  }
+
+  /// Id di tutte le righe con [field] uguale a [value].
+  Future<List<Object>> listIds(String tableId, String field, String value) async {
+    final ids = <Object>[];
+    while (true) {
+      final data = await _call(
+        'GET',
+        '/api/v2/tables/$tableId/records',
+        query: {'where': '($field,eq,$value)', 'fields': 'Id', 'limit': '1000', 'offset': '${ids.length}'},
+      );
+      final page = _list(data);
+      ids.addAll([for (final r in page) r['Id']!]);
+      // NocoDB può limitare la pagina sotto 1000: conta isLastPage.
+      final info = data is Map ? data['pageInfo'] : null;
+      final last = info is Map ? info['isLastPage'] == true : page.isEmpty;
+      if (last || page.isEmpty) return ids;
+    }
+  }
+
+  Future<void> deleteRecords(String tableId, List<Object> ids) async {
+    for (var i = 0; i < ids.length; i += 100) {
+      await _call(
+        'DELETE',
+        '/api/v2/tables/$tableId/records',
+        body: [for (final id in ids.skip(i).take(100)) {'Id': id}],
+      );
+    }
+  }
+
   Future<void> updateRecord(String tableId, Object id, Map<String, Object?> row) =>
       _call('PATCH', '/api/v2/tables/$tableId/records', body: {...row, 'Id': id});
 

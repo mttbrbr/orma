@@ -854,7 +854,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nocoIntro =>
-      'Orma invia ogni corsa a una tabella del tuo NocoDB: una riga per corsa, con riepilogo, parziali, nota, scarpe e traccia (polilinea). Le corse restano anche sul telefono; se modifichi una corsa la riga si aggiorna.';
+      'Orma invia tutti i dati al tuo NocoDB, in quattro tabelle collegate dall\'uuid della corsa: corse (riepilogo, battito e zone, dislivello, nota, scarpe), punti GPS (posizione, quota, velocità e battito secondo per secondo), parziali per km e scarpe. Le corse restano anche sul telefono; se modifichi una corsa la riga si aggiorna. Il primo invio di tutto lo storico può richiedere qualche minuto.';
 
   @override
   String get nocoUrl => 'Indirizzo di NocoDB';
@@ -883,7 +883,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nocoTableHint =>
-      'Se non c\'è, Orma la crea con le colonne giuste. Se c\'è, aggiunge solo le colonne mancanti.';
+      'Tabella delle corse. Orma crea anche \"Orma punti\", \"Orma parziali\" e \"Orma scarpe\"; se esistono già aggiunge solo le colonne mancanti.';
 
   @override
   String get nocoSave => 'COLLEGA E SINCRONIZZA';

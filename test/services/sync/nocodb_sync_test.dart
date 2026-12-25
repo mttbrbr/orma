@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orma/data/models/run.dart';
+import 'package:orma/data/models/split.dart';
 import 'package:orma/data/models/track_point.dart';
 import 'package:orma/data/providers.dart';
 import 'package:orma/services/sync/nocodb_client.dart';
@@ -44,6 +45,11 @@ class FakeNoco {
       }
       return (200, {'columns': [for (final c in columns[t]!) {'title': c}]});
     }
+    final cnt = RegExp(r'^/api/v2/tables/(\w+)/records/count$').firstMatch(p);
+    if (cnt != null) {
+      final m = RegExp(r'^\((\w+),eq,(.*)\)$').firstMatch(uri.queryParameters['where']!)!;
+      return (200, {'count': tables[cnt.group(1)!]!.where((r) => r[m.group(1)] == m.group(2)).length});
+    }
     final rec = RegExp(r'^/api/v2/tables/(\w+)/records$').firstMatch(p);
     if (rec != null) {
       final rows = tables[rec.group(1)!];
@@ -51,11 +57,25 @@ class FakeNoco {
       switch (method) {
         case 'GET':
           final m = RegExp(r'^\((\w+),eq,(.*)\)$').firstMatch(uri.queryParameters['where']!)!;
-          return (200, {'list': [for (final r in rows) if (r[m.group(1)] == m.group(2)) {'Id': r['Id']}]});
+          final limit = int.parse(uri.queryParameters['limit'] ?? '25').clamp(1, 100);
+          final offset = int.parse(uri.queryParameters['offset'] ?? '0');
+          final all = [for (final r in rows) if (r[m.group(1)] == m.group(2)) {'Id': r['Id']}];
+          final page = all.skip(offset).take(limit).toList();
+          return (200, {'list': page, 'pageInfo': {'isLastPage': offset + page.length >= all.length}});
         case 'POST':
+          if (body is List) {
+            for (final b in body) {
+              rows.add({...(b as Map).cast<String, Object?>(), 'Id': nextId++});
+            }
+            return (200, [for (var i = 0; i < body.length; i++) {'Id': i}]);
+          }
           final row = {...(body! as Map).cast<String, Object?>(), 'Id': nextId++};
           rows.add(row);
           return (200, {'Id': row['Id']});
+        case 'DELETE':
+          final ids = {for (final b in body! as List) (b as Map)['Id']};
+          rows.removeWhere((r) => ids.contains(r['Id']));
+          return (200, {});
         case 'PATCH':
           final b = (body! as Map).cast<String, Object?>();
           final i = rows.indexWhere((r) => r['Id'] == b['Id']);
@@ -118,6 +138,45 @@ void main() {
     expect(row['started_at'], '2026-12-10T07:00:00.000Z');
   });
 
+  test('parziali: battito medio e dislivello del km', () {
+    final t = DateTime.utc(2026, 12, 10, 7);
+    final run = Run(
+      id: 'abcdef0123',
+      startedAt: t,
+      endedAt: t,
+      movingMs: 600000,
+      elapsedMs: 600000,
+      distanceM: 2000,
+      maxSpeed: 4,
+      splits: const [
+        RunSplit(index: 1, distanceM: 1000, durationMs: 300000),
+        RunSplit(index: 2, distanceM: 1000, durationMs: 290000),
+      ],
+      updatedAt: t,
+    );
+    final pts = [
+      for (var i = 0; i <= 20; i++)
+        TrackPoint(
+          time: t.add(Duration(seconds: i * 30)),
+          lat: 45,
+          lng: 9,
+          accuracy: 4,
+          segment: 0,
+          movingMs: i * 30000,
+          distanceM: i * 100.0,
+          heartRate: i <= 10 ? 140 : 160,
+          altitude: 100.0 + i,
+        ),
+    ];
+    final rows = NocoDbSync.splitRows(run, pts);
+    expect(rows, hasLength(2));
+    expect(rows[0]['avg_hr'], 140);
+    expect(rows[0]['elevation_delta_m'], 10.0);
+    expect(rows[1]['pace'], '4\'50"');
+    expect(rows[1]['pace_s'], 290);
+    expect(rows[1]['title'], 'abcdef01 km 2');
+  });
+
   test('sync: crea la tabella, aggiunge colonne mancanti, non duplica', () async {
     final noco = FakeNoco();
     final repo = FakeRunRepository();
@@ -125,8 +184,34 @@ void main() {
     await repo.upsertSummary(_run('a'));
     await repo.upsertSummary(_run('b'));
     final sync = NocoDbSync(repo, client, baseId: 'b1', tableTitle: 'Orma corse');
-    expect((await sync.run()).created, 2);
+    await repo.appendPoints('a', 0, [
+      for (var i = 0; i < 250; i++)
+        TrackPoint(
+          time: DateTime.utc(2026, 12, 10, 7).add(Duration(seconds: i)),
+          lat: 45.4 + i * 1e-5,
+          lng: 9.2,
+          accuracy: 4,
+          segment: 0,
+          movingMs: i * 1000,
+          distanceM: i * 4.0,
+          heartRate: 140 + i % 20,
+          altitude: 100 + i / 10,
+        ),
+    ]);
+    final first = await sync.run();
+    expect(first.created, 2);
+    expect(first.points, 250);
+    expect(noco.titles.values, ['Orma corse', 'Orma punti', 'Orma parziali', 'Orma scarpe']);
     expect(noco.tables['t1'], hasLength(2));
+    expect(noco.tables['t2'], hasLength(250));
+    expect(noco.tables['t2']!.first['heart_rate'], 140);
+
+    // Invio dei punti interrotto a metà: al giro dopo si rifanno da capo.
+    noco.tables['t2']!.removeRange(100, 250);
+    final again = await sync.run(all: true);
+    expect(again.points, 250);
+    expect(noco.tables['t2'], hasLength(250));
+    expect(noco.tables['t2']!.map((r) => r['seq']).toSet(), hasLength(250));
 
     // Tabella vecchia senza una colonna: viene aggiunta.
     noco.columns['t1']!.remove('rpe');

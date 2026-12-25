@@ -78,8 +78,27 @@ Map<String, Object?> weekWidgetData(List<Run> runs, AppLocalizations l, String l
     'zero': Fmt.km(0, locale),
     'zeroSub': '',
     'weekEnd': end.millisecondsSinceEpoch,
+    'days': runDays(runs, now),
   };
 }
+
+/// Km per giorno di corsa nell'ultimo anno: coppie [giorno, km], con il
+/// giorno come giorni dal 1/1/1970 (data locale), in ordine.
+List<List<num>> runDays(List<Run> runs, DateTime now) {
+  final from = DateTime(now.year - 1, now.month, now.day);
+  final km = <int, double>{};
+  for (final r in runs) {
+    final start = r.startedAt.toLocal();
+    if (r.inProgress || start.isBefore(from)) continue;
+    final d = epochDay(start);
+    km[d] = (km[d] ?? 0) + r.distanceM / 1000;
+  }
+  final days = km.keys.toList()..sort();
+  return [for (final d in days) [d, double.parse(km[d]!.toStringAsFixed(2))]];
+}
+
+/// Giorni dal 1/1/1970 della data (in UTC per evitare l'ora legale).
+int epochDay(DateTime local) => DateTime.utc(local.year, local.month, local.day).millisecondsSinceEpoch ~/ 86400000;
 
 /// Tiene aggiornato il widget a ogni cambio delle corse o della lingua.
 final homeWidgetSyncProvider = Provider<void>((ref) {
