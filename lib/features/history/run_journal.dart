@@ -185,6 +185,45 @@ class _RunJournalState extends ConsumerState<RunJournal> {
   }
 }
 
+/// Diario in sola lettura (PC): solo le voci compilate.
+class RunJournalView extends ConsumerWidget {
+  const RunJournalView({required this.run, super.key});
+
+  final Run run;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final shoes = ref.watch(shoesProvider).value ?? const <ShoeUsage>[];
+    final shoe = shoes.where((s) => s.shoe.id == run.shoeId).firstOrNull;
+    final value = OrmaText.label.copyWith(fontSize: 17, color: OrmaColors.white);
+
+    Widget row(String label, String text) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(
+            children: [
+              Text(label, style: OrmaText.label.copyWith(color: OrmaColors.grey)),
+              const SizedBox(width: 12),
+              Expanded(child: Text(text, style: value, overflow: TextOverflow.ellipsis)),
+            ],
+          ),
+        );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (run.rpe case final rpe?) row(l.effort, '$rpe · ${rpeLabel(l, rpe)}'),
+          if (shoe != null) row(l.shoes, '${shoe.shoe.name.toUpperCase()} · ${shoe.totalKm.round()} km'),
+          if (run.note case final note?)
+            SelectableText(note, style: OrmaText.body.copyWith(color: OrmaColors.white)),
+        ],
+      ),
+    );
+  }
+}
+
 /// Scala dello sforzo percepito (RPE).
 String rpeLabel(AppLocalizations l, int rpe) => switch (rpe) {
       <= 2 => l.rpeEasy,

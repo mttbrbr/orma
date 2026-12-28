@@ -10,14 +10,18 @@ import 'services/home/home_bridge.dart';
 import 'services/sync/nocodb_controller.dart';
 
 class OrmaApp extends ConsumerWidget {
-  const OrmaApp({super.key});
+  const OrmaApp({this.home = const RunScreen(), super.key});
+
+  final Widget home;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(settingsProvider.select((s) => s.language));
-    ref
-      ..watch(homeWidgetSyncProvider)
-      ..watch(nocoDbProvider.select((s) => s.config.configured));
+    if (!ref.watch(viewerModeProvider)) {
+      ref
+        ..watch(homeWidgetSyncProvider)
+        ..watch(nocoDbProvider.select((s) => s.config.configured));
+    }
     return MaterialApp(
       locale: switch (language) {
         AppLanguage.system => null,
@@ -34,7 +38,7 @@ class OrmaApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const RunScreen(),
+      home: home,
     );
   }
 }

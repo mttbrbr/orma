@@ -65,13 +65,15 @@ class _HeartRateSectionState extends ConsumerState<HeartRateSection> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider);
-    final hr = ref.watch(heartRateProvider);
+    final viewer = ref.watch(viewerModeProvider);
     final hint = OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (!s.hasHrDevice) ...[
+        if (viewer)
+          const SizedBox.shrink()
+        else if (!s.hasHrDevice) ...[
           Text(l.hrHint, style: hint),
           const SizedBox(height: 8),
           TextButton(onPressed: _pair, child: Text(l.hrPair)),
@@ -87,11 +89,16 @@ class _HeartRateSectionState extends ConsumerState<HeartRateSection> {
                       style: OrmaText.label.copyWith(fontSize: 18, color: OrmaColors.white),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      hr.connected
-                          ? '${l.hrConnected}${hr.bpm == null ? '' : ' · ${hr.bpm} ${l.bpmUnit}'}'
-                          : l.hrDisconnected,
-                      style: hint.copyWith(color: hr.connected ? OrmaColors.white : OrmaColors.grey),
+                    Consumer(
+                      builder: (context, ref, _) {
+                        final hr = ref.watch(heartRateProvider);
+                        return Text(
+                          hr.connected
+                              ? '${l.hrConnected}${hr.bpm == null ? '' : ' · ${hr.bpm} ${l.bpmUnit}'}'
+                              : l.hrDisconnected,
+                          style: hint.copyWith(color: hr.connected ? OrmaColors.white : OrmaColors.grey),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -104,7 +111,7 @@ class _HeartRateSectionState extends ConsumerState<HeartRateSection> {
               ),
             ],
           ),
-        const SizedBox(height: 12),
+        if (!viewer) const SizedBox(height: 12),
         Row(
           children: [
             Expanded(

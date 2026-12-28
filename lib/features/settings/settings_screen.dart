@@ -91,6 +91,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider);
+    // Sul PC restano solo lingua, mappa e FC massima (per le zone).
+    final viewer = ref.watch(viewerModeProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settings)),
@@ -107,47 +109,49 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
             },
             onChanged: (v) => _update((s) => s.copyWith(language: v)),
           ),
-          const _Gap(),
-          _SwitchRow(
-            title: l.voiceAlerts,
-            hint: l.voiceAlertsHint,
-            value: s.voiceEnabled,
-            onChanged: (v) => _update((s) => s.copyWith(voiceEnabled: v)),
-            trailing: TextButton(
-              onPressed: s.voiceEnabled ? () => _testVoice(s) : null,
-              style: TextButton.styleFrom(disabledForegroundColor: OrmaColors.greyDark),
-              child: Text(l.voiceTest),
+          if (!viewer) ...[
+            const _Gap(),
+            _SwitchRow(
+              title: l.voiceAlerts,
+              hint: l.voiceAlertsHint,
+              value: s.voiceEnabled,
+              onChanged: (v) => _update((s) => s.copyWith(voiceEnabled: v)),
+              trailing: TextButton(
+                onPressed: s.voiceEnabled ? () => _testVoice(s) : null,
+                style: TextButton.styleFrom(disabledForegroundColor: OrmaColors.greyDark),
+                child: Text(l.voiceTest),
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          _Segmented<VoiceInterval>(
-            value: s.voiceInterval,
-            options: const {
-              VoiceInterval.km05: '500 M',
-              VoiceInterval.km1: '1 KM',
-              VoiceInterval.km2: '2 KM',
-              VoiceInterval.min5: "5'",
-              VoiceInterval.min10: "10'",
-            },
-            onChanged: (v) => _update((s) => s.copyWith(voiceInterval: v)),
-          ),
-          const _Gap(),
-          _SwitchRow(
-            title: l.autoPause,
-            hint: l.autoPauseHint,
-            value: s.autoPauseEnabled,
-            onChanged: (v) => _update((s) => s.copyWith(autoPauseEnabled: v)),
-          ),
-          const _Gap(),
-          _Label(l.defaultUnit),
-          _Segmented<SpeedDisplay>(
-            value: s.speedDisplay,
-            options: {
-              SpeedDisplay.pace: '${l.unitPace}  ${l.paceUnit}',
-              SpeedDisplay.speed: l.unitSpeed,
-            },
-            onChanged: (v) => _update((s) => s.copyWith(speedDisplay: v)),
-          ),
+            const SizedBox(height: 12),
+            _Segmented<VoiceInterval>(
+              value: s.voiceInterval,
+              options: const {
+                VoiceInterval.km05: '500 M',
+                VoiceInterval.km1: '1 KM',
+                VoiceInterval.km2: '2 KM',
+                VoiceInterval.min5: "5'",
+                VoiceInterval.min10: "10'",
+              },
+              onChanged: (v) => _update((s) => s.copyWith(voiceInterval: v)),
+            ),
+            const _Gap(),
+            _SwitchRow(
+              title: l.autoPause,
+              hint: l.autoPauseHint,
+              value: s.autoPauseEnabled,
+              onChanged: (v) => _update((s) => s.copyWith(autoPauseEnabled: v)),
+            ),
+            const _Gap(),
+            _Label(l.defaultUnit),
+            _Segmented<SpeedDisplay>(
+              value: s.speedDisplay,
+              options: {
+                SpeedDisplay.pace: '${l.unitPace}  ${l.paceUnit}',
+                SpeedDisplay.speed: l.unitSpeed,
+              },
+              onChanged: (v) => _update((s) => s.copyWith(speedDisplay: v)),
+            ),
+          ],
           const _Gap(),
           _Label(l.mapSection),
           Row(
@@ -205,38 +209,40 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           const _Gap(),
           _Label(l.hrSection),
           const HeartRateSection(),
-          const _Gap(),
-          _Label(l.shoes),
-          const ShoesSettingsRow(),
-          const _Gap(),
-          _Label(l.nocoSection),
-          const NocoDbSettingsRow(),
-          const _Gap(),
-          _Label(l.dataSection),
-          Text(l.backupHint, style: OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              TextButton(
-                onPressed: () => BackupActions.save(context, ref),
-                child: Text(l.backupSave),
-              ),
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: () => BackupActions.restore(context, ref),
-                child: Text(l.backupRestore),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(l.importHint, style: OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey)),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => BackupActions.importRuns(context, ref),
-              child: Text(l.importRuns),
+          if (!viewer) ...[
+            const _Gap(),
+            _Label(l.shoes),
+            const ShoesSettingsRow(),
+            const _Gap(),
+            _Label(l.nocoSection),
+            const NocoDbSettingsRow(),
+            const _Gap(),
+            _Label(l.dataSection),
+            Text(l.backupHint, style: OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                TextButton(
+                  onPressed: () => BackupActions.save(context, ref),
+                  child: Text(l.backupSave),
+                ),
+                const SizedBox(width: 8),
+                TextButton(
+                  onPressed: () => BackupActions.restore(context, ref),
+                  child: Text(l.backupRestore),
+                ),
+              ],
             ),
-          ),
+            const SizedBox(height: 12),
+            Text(l.importHint, style: OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey)),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => BackupActions.importRuns(context, ref),
+                child: Text(l.importRuns),
+              ),
+            ),
+          ],
           const _Gap(),
           _Label(l.about),
           Text(l.aboutText, style: OrmaText.body.copyWith(color: OrmaColors.grey)),

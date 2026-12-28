@@ -19,6 +19,10 @@ final databaseProvider = Provider<Database>(
   (ref) => throw UnimplementedError('databaseProvider non inizializzato'),
 );
 
+/// Modalità consultazione (app per PC): si guardano le corse, ma non si
+/// registrano, non si modificano e non si inviano a NocoDB.
+final viewerModeProvider = Provider<bool>((ref) => false);
+
 final runRepositoryProvider = Provider<RunRepository>((ref) {
   final repo = SqliteRunRepository(ref.watch(databaseProvider));
   ref.onDispose(repo.dispose);
