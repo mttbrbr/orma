@@ -55,6 +55,8 @@ dependencies:
   xml: ^7.2.0
   flutter_blue_plus: ^1.34.5
   flutter_secure_storage: ^11.2.0
+  # SQLite sul PC (sqflite copre solo Android e iOS) e nei test.
+  sqflite_common_ffi: ^2.4.8
 
 dev_dependencies:
   flutter_test:
@@ -67,7 +69,13 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  sqflite_common_ffi: ^2.4.8
+
+# Sul PC si usa la libreria SQLite del sistema: senza questa riga una copia
+# finirebbe anche nell'APK, dove non serve.
+hooks:
+  user_defines:
+    sqlite3:
+      source: system
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
