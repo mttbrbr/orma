@@ -16,11 +16,39 @@ flutter test
 flutter run --release       # installa e avvia sul telefono collegato
 ```
 
+## Orma su PC (Linux)
+
+Stesso progetto, avvio separato (`lib/main_desktop.dart`): consulta una copia delle corse in
+**sola lettura**. Non registra, non modifica e non invia niente a NocoDB.
+
+```sh
+flutter build linux --release -t lib/main_desktop.dart
+build/linux/x64/release/bundle/orma [backup.db]
+```
+
+Elenco a sinistra, corsa a destra, con mappa, grafici e parziali collegati tra loro:
+
+- **Mouse** su mappa o grafici: dati del punto (ritmo, battito, cadenza, quota, ora).
+- **Trascinare** su un grafico, o clic su un parziale: numeri di quel tratto. Esc lo toglie.
+- **Traccia sfumata** per ritmo, battito, cadenza o quota (più chiaro = più alto).
+- **Lunghezza del passo** (da un piede all'altro): distanza diviso passi, quindi solo per le corse
+  con la cadenza.
+- **Prima e seconda metà**, esclusi i primi 2 minuti: dice se rallenti e se dipende dal passo o
+  dalla cadenza, ma solo quando distanza e velocità GPS concordano.
+- **Frecce** su/giù per cambiare corsa; **Ctrl+clic** (o tasto destro) per confrontarne fino a 4.
+
+Il file si salva dal telefono (Impostazioni → Dati → *Salva backup*) e si apre sul PC. Aprendone
+uno più recente arrivano le corse nuove e le modifiche (note, sforzo, scarpe). Se sul PC ci sono
+corse assenti dal backup, l'app chiede se toglierle: non cancella mai da sola. La copia del PC è in
+`~/.local/share/it.mttbrbr.orma/orma.db`. Usa la libreria SQLite del sistema (`hooks` in
+`pubspec.yaml`), così l'APK non ne contiene una in più.
+
 ## Struttura
 
 ```
 lib/
   main.dart, app.dart        avvio, tema, lingua
+  main_desktop.dart          avvio su PC (sola lettura)
   core/                      tema B/N, animazioni, formattazione, geometria (haversine,
                              media mobile della velocità, parziali), vibrazioni
   data/                      modelli, SQLite (sqflite) con migrazioni, impostazioni,
