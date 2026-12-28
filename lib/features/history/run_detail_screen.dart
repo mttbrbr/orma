@@ -318,16 +318,29 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
-        child: Text(text, style: OrmaText.label.copyWith(color: OrmaColors.grey)),
-      );
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+    child: Text(text, style: OrmaText.label.copyWith(color: OrmaColors.grey)),
+  );
 }
 
 /// Parziali per km: numero, ritmo, tempo e una barra proporzionale alla
 /// velocità (il km più veloce riempie la riga).
 class SplitTable extends StatelessWidget {
-  const SplitTable({required this.splits, super.key});
+  const SplitTable({required this.splits, this.onHover, this.onTap, super.key});
   final List<RunSplit> splits;
+
+  /// Parziale sotto il mouse (posizione nella lista), null quando esce.
+  final ValueChanged<int?>? onHover;
+  final ValueChanged<int>? onTap;
+
+  Widget _interactive(int i, Widget row) => onHover == null && onTap == null
+      ? row
+      : MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => onHover?.call(i),
+          onExit: (_) => onHover?.call(null),
+          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => onTap?.call(i), child: row),
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -339,53 +352,54 @@ class SplitTable extends StatelessWidget {
     return Column(
       children: [
         for (var i = 0; i < splits.length; i++)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 48,
-                  child: Text(
-                    splits[i].isPartial
-                        ? Fmt.km(splits[i].distanceM, locale)
-                        : '${splits[i].index}',
-                    style: OrmaText.numberSmall.copyWith(fontSize: 20, color: OrmaColors.grey),
+          _interactive(
+            i,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 48,
+                    child: Text(
+                      splits[i].isPartial ? Fmt.km(splits[i].distanceM, locale) : '${splits[i].index}',
+                      style: OrmaText.numberSmall.copyWith(fontSize: 20, color: OrmaColors.grey),
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 72,
-                  child: Text(
-                    Fmt.pace(splits[i].paceSecPerKm),
-                    style: OrmaText.numberSmall.copyWith(fontSize: 22),
+                  SizedBox(
+                    width: 72,
+                    child: Text(
+                      Fmt.pace(splits[i].paceSecPerKm),
+                      style: OrmaText.numberSmall.copyWith(fontSize: 22),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, c) {
-                      // Barra minima al 25%: anche il km più lento si vede.
-                      final t = fastest == slowest
-                          ? 1.0
-                          : 0.25 + 0.75 * (speeds[i] - slowest) / (fastest - slowest);
-                      return Align(
-                        alignment: Alignment.centerLeft,
-                        child: Container(
-                          height: 10,
-                          width: c.maxWidth * t,
-                          color: speeds[i] == fastest ? OrmaColors.white : OrmaColors.greyMid,
-                        ),
-                      );
-                    },
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, c) {
+                        // Barra minima al 25%: anche il km più lento si vede.
+                        final t = fastest == slowest
+                            ? 1.0
+                            : 0.25 + 0.75 * (speeds[i] - slowest) / (fastest - slowest);
+                        return Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            height: 10,
+                            width: c.maxWidth * t,
+                            color: speeds[i] == fastest ? OrmaColors.white : OrmaColors.greyMid,
+                          ),
+                        );
+                      },
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 64,
-                  child: Text(
-                    Fmt.duration(splits[i].durationMs),
-                    textAlign: TextAlign.right,
-                    style: OrmaText.numberSmall.copyWith(fontSize: 20, color: OrmaColors.grey),
+                  SizedBox(
+                    width: 64,
+                    child: Text(
+                      Fmt.duration(splits[i].durationMs),
+                      textAlign: TextAlign.right,
+                      style: OrmaText.numberSmall.copyWith(fontSize: 20, color: OrmaColors.grey),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
       ],

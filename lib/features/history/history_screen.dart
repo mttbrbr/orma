@@ -16,7 +16,10 @@ import 'run_detail_screen.dart';
 
 /// Storico delle corse. Pressione lunga per selezionare e confrontare.
 class HistoryScreen extends ConsumerStatefulWidget {
-  const HistoryScreen({super.key});
+  const HistoryScreen({this.actions = const [], super.key});
+
+  /// Pulsanti in più nella barra in alto (app per PC).
+  final List<Widget> actions;
 
   static const maxCompare = 4;
 
@@ -96,6 +99,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 icon: const Icon(Icons.ios_share_rounded),
                 onPressed: () => ExportActions.shareCsv(context, ref),
               ),
+            if (!_selecting) ...widget.actions,
           ],
         ),
         body: switch (runs) {
@@ -118,8 +122,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 if (i == 0) return HistorySummary(runs: value);
                 final run = value[i - 1];
                 final order = _selected.indexOf(run.id);
-                return _RunTile(
+                return RunTile(
                   run: run,
+                  selected: order >= 0,
                   selectedOrder: order < 0 ? null : order + 1,
                   onTap: () => _open(run),
                   onLongPress: () => _toggle(run),
@@ -152,15 +157,23 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 }
 
-class _RunTile extends StatelessWidget {
-  const _RunTile({
+/// Una corsa nell'elenco: data, distanza, tempo e ritmo.
+class RunTile extends StatelessWidget {
+  const RunTile({
     required this.run,
-    required this.selectedOrder,
     required this.onTap,
     required this.onLongPress,
+    this.selected = false,
+    this.selectedOrder,
+    super.key,
   });
 
   final Run run;
+
+  /// Selezionata: fondo bianco.
+  final bool selected;
+
+  /// Posizione nel confronto, se c'è.
   final int? selectedOrder;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
@@ -169,7 +182,6 @@ class _RunTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final selected = selectedOrder != null;
     final fg = selected ? OrmaColors.black : OrmaColors.white;
     final sub = selected ? const Color(0xFF444444) : OrmaColors.grey;
 
@@ -224,7 +236,7 @@ class _RunTile extends StatelessWidget {
             ),
             AnimatedSize(
               duration: OrmaMotion.fast,
-              child: selected
+              child: selectedOrder != null
                   ? Container(
                       margin: const EdgeInsets.only(left: 16),
                       width: 30,

@@ -18,11 +18,17 @@ String recordDistanceLabel(AppLocalizations l, int distanceM) => switch (distanc
 
 /// Record personali: miglior tempo su ogni distanza e corsa più lunga.
 class RecordsScreen extends ConsumerWidget {
-  const RecordsScreen({super.key});
+  const RecordsScreen({this.onOpen, super.key});
 
-  void _open(BuildContext context, String runId) => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => RunDetailScreen(runId: runId)),
-      );
+  /// Apre una corsa in altro modo (PC); di norma si apre il dettaglio.
+  final ValueChanged<String>? onOpen;
+
+  void _open(BuildContext context, String runId) {
+    if (onOpen case final open?) return open(runId);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => RunDetailScreen(runId: runId)),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

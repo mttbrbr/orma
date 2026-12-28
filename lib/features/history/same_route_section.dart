@@ -14,9 +14,13 @@ import 'run_detail_screen.dart';
 /// Le altre volte che hai fatto lo stesso percorso, con la più veloce
 /// evidenziata e il confronto a un tocco.
 class SameRouteSection extends ConsumerWidget {
-  const SameRouteSection({required this.run, super.key});
+  const SameRouteSection({required this.run, this.onOpen, this.onCompare, super.key});
 
   final Run run;
+
+  /// Come aprire una corsa o un confronto (PC); di norma nuove schermate.
+  final ValueChanged<String>? onOpen;
+  final ValueChanged<List<String>>? onCompare;
 
   static const _maxRows = 8;
 
@@ -53,9 +57,11 @@ class SameRouteSection extends ConsumerWidget {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => CompareScreen(runIds: compareIds)),
-                ),
+                onPressed: () => onCompare != null
+                    ? onCompare!(compareIds)
+                    : Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => CompareScreen(runIds: compareIds)),
+                      ),
                 child: Text(l.compareShort),
               ),
             ],
@@ -77,9 +83,11 @@ class SameRouteSection extends ConsumerWidget {
             locale: locale,
             onTap: r.id == run.id
                 ? null
-                : () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => RunDetailScreen(runId: r.id)),
-                    ),
+                : () => onOpen != null
+                    ? onOpen!(r.id)
+                    : Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => RunDetailScreen(runId: r.id)),
+                      ),
           ),
         if (all.length > _maxRows)
           Padding(
