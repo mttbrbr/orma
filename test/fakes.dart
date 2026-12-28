@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:orma/core/geo/route_match.dart';
 import 'package:orma/core/stats/best_efforts.dart';
+import 'package:orma/data/db/orma_backup.dart';
 import 'package:orma/data/models/personal_record.dart';
 import 'package:orma/data/models/run.dart';
 import 'package:orma/data/models/shoe.dart';
@@ -183,6 +184,12 @@ class FakeRunRepository implements RunRepository {
 
   @override
   Future<int> restoreFrom(String path) async => 0;
+
+  /// Esito simulato di [updateFrom].
+  BackupUpdate update = const BackupUpdate(added: 0, updated: 0, missing: []);
+
+  @override
+  Future<BackupUpdate> updateFrom(String path) async => update;
 }
 
 /// Sorgente GPS pilotata dal test.

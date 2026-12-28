@@ -272,6 +272,13 @@ class SqliteRunRepository implements RunRepository {
     return added;
   }
 
+  @override
+  Future<BackupUpdate> updateFrom(String path) async {
+    final result = await OrmaBackup.updateFrom(_db, path, factory: _factory);
+    _notify();
+    return result;
+  }
+
   // --- mapping ---
 
   static Map<String, Object?> _runToRow(Run r) => {

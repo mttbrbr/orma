@@ -1,3 +1,4 @@
+import '../db/orma_backup.dart';
 import '../models/personal_record.dart';
 import '../models/run.dart';
 import '../models/shoe.dart';
@@ -52,4 +53,7 @@ abstract interface class RunRepository {
 
   /// Aggiunge le corse del backup [path] che mancano; restituisce quante.
   Future<int> restoreFrom(String path);
+
+  /// Allinea l'archivio al backup [path] (solo sul PC, copia del telefono).
+  Future<BackupUpdate> updateFrom(String path);
 }

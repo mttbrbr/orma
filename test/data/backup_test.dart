@@ -95,6 +95,62 @@ void main() {
     await db2.close();
   });
 
+  test('aggiornamento del PC: aggiunge le nuove, porta le modifiche, non cancella', () async {
+    final (phone, repo1) = await open('phone.db');
+    await repo1.upsertSummary(_run('r1'));
+    await repo1.appendPoints('r1', 0, [_pt(0), _pt(1), _pt(2)]);
+    await repo1.upsertSummary(_run('r2', day: 2));
+    await repo1.appendPoints('r2', 0, [_pt(0), _pt(1)]);
+    await repo1.upsertShoe(Shoe(id: 's1', name: 'Pegasus', createdAt: DateTime.utc(2026)));
+    final backup = p.join(dir.path, 'backup.db');
+    await repo1.backupTo(backup);
+
+    final (pc, repo2) = await open('pc.db');
+    var u = await repo2.updateFrom(backup);
+    expect((u.added, u.updated, u.missing.join(',')), (2, 0, ''));
+    u = await repo2.updateFrom(backup);
+    expect((u.added, u.updated, u.missing.join(',')), (0, 0, ''));
+
+    // Sul telefono: una nota, una scarpa rinominata, una corsa in più, una
+    // cancellata e una ancora in registrazione.
+    await repo1.updateRunMeta('r1', note: 'vento', rpe: 7, shoeId: 's1');
+    await repo1.upsertShoe(Shoe(id: 's1', name: 'Pegasus 41', createdAt: DateTime.utc(2026)));
+    await repo1.upsertSummary(_run('r3', day: 3));
+    await repo1.upsertSummary(_run('live', inProgress: true, day: 4));
+    await repo1.deleteRun('r2');
+    await repo1.backupTo(backup);
+    await phone.close();
+
+    u = await repo2.updateFrom(backup);
+    expect((u.added, u.updated, u.missing.join(',')), (1, 1, 'r2'));
+    final r1 = (await repo2.getRun('r1'))!;
+    expect((r1.note, r1.rpe, r1.shoeId), ('vento', 7, 's1'));
+    expect(r1.points, hasLength(3));
+    expect((await repo2.listShoes()).single.shoe.name, 'Pegasus 41');
+    expect((await repo2.getRun('r2'))!.points, hasLength(2));
+    expect((await repo2.listRuns()).map((r) => r.id), ['r3', 'r2', 'r1']);
+    expect(await repo2.findInProgress(), isNull);
+    await pc.close();
+  });
+
+  test('aggiornamento del PC: un backup più vecchio non riporta indietro le corse', () async {
+    final (phone, repo1) = await open('phone.db');
+    await repo1.upsertSummary(_run('r1'));
+    final old = p.join(dir.path, 'old.db');
+    await repo1.backupTo(old);
+    await repo1.updateRunMeta('r1', note: 'nuova');
+    final recent = p.join(dir.path, 'recent.db');
+    await repo1.backupTo(recent);
+    await phone.close();
+
+    final (pc, repo2) = await open('pc.db');
+    await repo2.updateFrom(recent);
+    final u = await repo2.updateFrom(old);
+    expect((u.added, u.updated), (0, 0));
+    expect((await repo2.getRun('r1'))!.note, 'nuova');
+    await pc.close();
+  });
+
   test('il file di backup non viene modificato dal ripristino', () async {
     final (db1, repo1) = await open('a.db');
     await repo1.upsertSummary(_run('r1'));
