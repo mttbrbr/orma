@@ -10,8 +10,20 @@ List<SpeedSample> speedSeriesFromPoints(
   List<TrackPoint> points, {
   Duration window = const Duration(seconds: 12),
 }) {
+  final speeds = smoothedSpeeds(points, window: window);
+  return [
+    for (final (i, p) in points.indexed)
+      if (speeds[i] case final v?) (distanceM: p.distanceM, movingMs: p.movingMs, speed: v),
+  ];
+}
+
+/// Velocità mediata (m/s) di ogni punto, null dove non è nota.
+List<double?> smoothedSpeeds(
+  List<TrackPoint> points, {
+  Duration window = const Duration(seconds: 12),
+}) {
   final smoother = SpeedSmoother(window: window);
-  final out = <SpeedSample>[];
+  final out = <double?>[];
   int? segment;
   TrackPoint? prev;
   for (final p in points) {
@@ -22,10 +34,7 @@ List<SpeedSample> speedSeriesFromPoints(
     }
     final v = p.speed ?? _derived(prev, p);
     if (v != null) smoother.add(p.time.millisecondsSinceEpoch, v);
-    final avg = smoother.value;
-    if (avg != null) {
-      out.add((distanceM: p.distanceM, movingMs: p.movingMs, speed: avg));
-    }
+    out.add(smoother.value);
     prev = p;
   }
   return out;
