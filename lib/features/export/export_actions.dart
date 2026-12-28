@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -16,32 +17,23 @@ import '../../services/export/csv_exporter.dart';
 import '../../services/export/gpx_exporter.dart';
 import '../../services/export/share_card.dart';
 
-/// Esportazione e condivisione col menu di sistema.
+/// Esportazione e condivisione col menu di sistema; sul PC, dove i file non
+/// si possono condividere, si sceglie dove salvarli.
 abstract final class ExportActions {
-  static Future<void> shareGpx(BuildContext context, Run run) async {
+  static Future<void> shareGpx(BuildContext context, WidgetRef ref, Run run) async {
     final origin = _origin(context);
+    final viewer = ref.read(viewerModeProvider);
     final file = await _write(GpxExporter.fileName(run), GpxExporter.build(run));
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(file.path, mimeType: 'application/gpx+xml')],
-        subject: GpxExporter.fileName(run),
-        sharePositionOrigin: origin,
-      ),
-    );
+    await _deliver(viewer, file, 'application/gpx+xml', origin, subject: GpxExporter.fileName(run));
   }
 
   static Future<void> shareCsv(BuildContext context, WidgetRef ref) async {
     final origin = _origin(context);
+    final viewer = ref.read(viewerModeProvider);
     final runs = await ref.read(runRepositoryProvider).listRuns();
     final name = CsvExporter.fileName(DateTime.now());
     final file = await _write(name, CsvExporter.build(runs));
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(file.path, mimeType: 'text/csv')],
-        subject: name,
-        sharePositionOrigin: origin,
-      ),
-    );
+    await _deliver(viewer, file, 'text/csv', origin, subject: name);
   }
 
   /// Testi dell'immagine: tempo, ritmo e, se ci sono, dislivello o battito.
@@ -66,6 +58,7 @@ abstract final class ExportActions {
 
   static Future<void> shareImage(BuildContext context, WidgetRef ref, Run run) async {
     final origin = _origin(context);
+    final viewer = ref.read(viewerModeProvider);
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final texts = cardTexts(l, locale, run, maxHr: ref.read(settingsProvider).maxHr);
@@ -74,8 +67,24 @@ abstract final class ExportActions {
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'export'));
     await dir.create(recursive: true);
     final file = await File(p.join(dir.path, name)).writeAsBytes(png, flush: true);
+    await _deliver(viewer, file, 'image/png', origin);
+  }
+
+  static Future<void> _deliver(bool viewer, File file, String mimeType, Rect? origin, {String? subject}) async {
+    if (viewer) {
+      await FilePicker.saveFile(
+        fileName: p.basename(file.path),
+        bytes: await file.readAsBytes(),
+        mimeType: mimeType,
+      );
+      return;
+    }
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path, mimeType: 'image/png')], sharePositionOrigin: origin),
+      ShareParams(
+        files: [XFile(file.path, mimeType: mimeType)],
+        subject: subject,
+        sharePositionOrigin: origin,
+      ),
     );
   }
 

@@ -21,7 +21,7 @@ import '../../shared/widgets/orma_map.dart';
 import '../../shared/widgets/profile_chart.dart';
 import '../../shared/widgets/speed_chart.dart';
 import '../../shared/widgets/stat.dart';
-import '../export/export_actions.dart';
+import '../export/export_menu.dart';
 import '../records/records_screen.dart';
 import 'run_journal.dart';
 import 'same_route_section.dart';
@@ -71,26 +71,13 @@ class RunDetailScreen extends ConsumerWidget {
               ),
         actions: [
           if (run != null) ...[
-            Builder(
-              builder: (context) => PopupMenuButton<String>(
-                tooltip: l.share,
-                icon: const Icon(Icons.ios_share_rounded),
-                color: OrmaColors.black,
-                shape: const RoundedRectangleBorder(side: BorderSide(color: OrmaColors.white)),
-                onSelected: (v) => v == 'image'
-                    ? ExportActions.shareImage(context, ref, run)
-                    : ExportActions.shareGpx(context, run),
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: 'image', child: Text(l.shareImage, style: OrmaText.label)),
-                  PopupMenuItem(value: 'gpx', child: Text(l.exportGpx, style: OrmaText.label)),
-                ],
+            ExportMenu(run: run),
+            if (!ref.watch(viewerModeProvider))
+              IconButton(
+                tooltip: l.delete,
+                icon: const Icon(Icons.delete_outline_rounded),
+                onPressed: () => _delete(context, ref, run),
               ),
-            ),
-            IconButton(
-              tooltip: l.delete,
-              icon: const Icon(Icons.delete_outline_rounded),
-              onPressed: () => _delete(context, ref, run),
-            ),
           ],
         ],
       ),
@@ -301,8 +288,13 @@ class _Body extends ConsumerWidget {
             child: ProfileChart(profile: elevation.profile, unit: l.metersUnit),
           ),
         ],
-        _SectionTitle(l.journal),
-        RunJournal(run: run),
+        if (!ref.watch(viewerModeProvider)) ...[
+          _SectionTitle(l.journal),
+          RunJournal(run: run),
+        ] else if (run.note != null || run.rpe != null || run.shoeId != null) ...[
+          _SectionTitle(l.journal),
+          RunJournalView(run: run),
+        ],
         if (hr != null && hr.profile.length > 1) ...[
           _SectionTitle(l.heartRateChart),
           Padding(
@@ -312,14 +304,8 @@ class _Body extends ConsumerWidget {
           _SectionTitle(l.hrZones),
           HrZoneBars(zoneMs: hr.zoneMs, maxHr: maxHr),
         ],
-        if (run.laps.isNotEmpty) ...[
-          _SectionTitle(l.lapsTitle),
-          LapTable(laps: run.laps),
-        ],
-        if (run.splits.isNotEmpty) ...[
-          _SectionTitle(l.splits),
-          SplitTable(splits: run.splits),
-        ],
+        if (run.laps.isNotEmpty) ...[_SectionTitle(l.lapsTitle), LapTable(laps: run.laps)],
+        if (run.splits.isNotEmpty) ...[_SectionTitle(l.splits), SplitTable(splits: run.splits)],
         SameRouteSection(run: run),
       ],
     );
