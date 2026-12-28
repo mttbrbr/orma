@@ -1,0 +1,35 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'app.dart';
+import 'data/db/orma_database.dart';
+import 'data/providers.dart';
+import 'features/desktop/desktop_home.dart';
+import 'shared/widgets/orma_map.dart';
+
+/// Orma per PC: consulta una copia delle corse del telefono, in sola lettura.
+///
+/// `orma [backup.db]` apre subito il backup indicato.
+Future<void> main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+  databaseFactory = databaseFactoryFfi;
+  final support = await getApplicationSupportDirectory();
+  await databaseFactoryFfi.setDatabasesPath(support.path);
+  final (prefs, db) = await (SharedPreferences.getInstance(), OrmaDatabase.open()).wait;
+  runApp(
+    ProviderScope(
+      overrides: [
+        viewerModeProvider.overrideWithValue(true),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(db),
+        tileCacheDirProvider.overrideWithValue(p.join(support.path, 'tiles_v2')),
+      ],
+      child: OrmaApp(home: DesktopHome(backupPath: args.firstOrNull)),
+    ),
+  );
+}
