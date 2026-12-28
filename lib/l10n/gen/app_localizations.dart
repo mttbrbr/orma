@@ -1621,6 +1621,222 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa.'**
   String get nocoInsecure;
+
+  /// No description provided for @openBackup.
+  ///
+  /// In it, this message translates to:
+  /// **'APRI BACKUP'**
+  String get openBackup;
+
+  /// No description provided for @desktopWelcome.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna corsa su questo PC.'**
+  String get desktopWelcome;
+
+  /// No description provided for @desktopWelcomeHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.'**
+  String get desktopWelcomeHint;
+
+  /// No description provided for @updateAdded.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 corsa nuova} other{{count} corse nuove}}'**
+  String updateAdded(int count);
+
+  /// No description provided for @updateUpdated.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 aggiornata} other{{count} aggiornate}}'**
+  String updateUpdated(int count);
+
+  /// No description provided for @updateNothing.
+  ///
+  /// In it, this message translates to:
+  /// **'Era già tutto aggiornato.'**
+  String get updateNothing;
+
+  /// No description provided for @missingTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'CORSE NON NEL BACKUP'**
+  String get missingTitle;
+
+  /// No description provided for @missingBody.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 corsa di questo PC non è nel backup} other{{count} corse di questo PC non sono nel backup}}. Se le hai cancellate sul telefono puoi toglierle anche da qui; se il backup è vecchio, tienile.'**
+  String missingBody(int count);
+
+  /// No description provided for @missingKeep.
+  ///
+  /// In it, this message translates to:
+  /// **'TIENI'**
+  String get missingKeep;
+
+  /// No description provided for @missingRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'TOGLI DAL PC'**
+  String get missingRemove;
+
+  /// No description provided for @altitude.
+  ///
+  /// In it, this message translates to:
+  /// **'QUOTA'**
+  String get altitude;
+
+  /// No description provided for @clockTime.
+  ///
+  /// In it, this message translates to:
+  /// **'ORA'**
+  String get clockTime;
+
+  /// No description provided for @plainTrack.
+  ///
+  /// In it, this message translates to:
+  /// **'TRACCIA'**
+  String get plainTrack;
+
+  /// No description provided for @section.
+  ///
+  /// In it, this message translates to:
+  /// **'TRATTO'**
+  String get section;
+
+  /// No description provided for @clearSection.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli la selezione (Esc)'**
+  String get clearSection;
+
+  /// No description provided for @fitMap.
+  ///
+  /// In it, this message translates to:
+  /// **'Inquadra'**
+  String get fitMap;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In it, this message translates to:
+  /// **'Ingrandisci'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In it, this message translates to:
+  /// **'Riduci'**
+  String get zoomOut;
+
+  /// No description provided for @chartsHint.
+  ///
+  /// In it, this message translates to:
+  /// **'TRASCINA SUI GRAFICI PER ANALIZZARE UN TRATTO'**
+  String get chartsHint;
+
+  /// No description provided for @compareHint.
+  ///
+  /// In it, this message translates to:
+  /// **'CTRL + CLIC PER CONFRONTARE'**
+  String get compareHint;
+
+  /// No description provided for @stepLength.
+  ///
+  /// In it, this message translates to:
+  /// **'LUNGH. PASSO'**
+  String get stepLength;
+
+  /// No description provided for @cmUnit.
+  ///
+  /// In it, this message translates to:
+  /// **'cm'**
+  String get cmUnit;
+
+  /// No description provided for @halvesTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'PRIMA E SECONDA METÀ'**
+  String get halvesTitle;
+
+  /// No description provided for @halvesFirst.
+  ///
+  /// In it, this message translates to:
+  /// **'PRIMA'**
+  String get halvesFirst;
+
+  /// No description provided for @halvesSecond.
+  ///
+  /// In it, this message translates to:
+  /// **'SECONDA'**
+  String get halvesSecond;
+
+  /// No description provided for @halvesHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Esclusi i primi 2 minuti.'**
+  String get halvesHint;
+
+  /// No description provided for @halvesSteady.
+  ///
+  /// In it, this message translates to:
+  /// **'Andatura costante'**
+  String get halvesSteady;
+
+  /// No description provided for @halvesSlower.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella seconda metà rallenti di circa il {percent}%'**
+  String halvesSlower(int percent);
+
+  /// No description provided for @halvesFaster.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella seconda metà acceleri di circa il {percent}%'**
+  String halvesFaster(int percent);
+
+  /// No description provided for @halvesUnsure.
+  ///
+  /// In it, this message translates to:
+  /// **'Differenza incerta: distanza e velocità GPS non concordano.'**
+  String get halvesUnsure;
+
+  /// No description provided for @stepShorter.
+  ///
+  /// In it, this message translates to:
+  /// **'passo più corto'**
+  String get stepShorter;
+
+  /// No description provided for @stepLonger.
+  ///
+  /// In it, this message translates to:
+  /// **'passo più lungo'**
+  String get stepLonger;
+
+  /// No description provided for @cadenceLower.
+  ///
+  /// In it, this message translates to:
+  /// **'meno passi al minuto'**
+  String get cadenceLower;
+
+  /// No description provided for @cadenceHigher.
+  ///
+  /// In it, this message translates to:
+  /// **'più passi al minuto'**
+  String get cadenceHigher;
+
+  /// No description provided for @stepAndCadenceLower.
+  ///
+  /// In it, this message translates to:
+  /// **'passo più corto e meno passi al minuto'**
+  String get stepAndCadenceLower;
+
+  /// No description provided for @stepAndCadenceHigher.
+  ///
+  /// In it, this message translates to:
+  /// **'passo più lungo e più passi al minuto'**
+  String get stepAndCadenceHigher;
 }
 
 class _AppLocalizationsDelegate

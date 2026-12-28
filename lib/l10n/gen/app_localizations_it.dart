@@ -957,4 +957,142 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get nocoInsecure =>
       'Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa.';
+
+  @override
+  String get openBackup => 'APRI BACKUP';
+
+  @override
+  String get desktopWelcome => 'Nessuna corsa su questo PC.';
+
+  @override
+  String get desktopWelcomeHint =>
+      'Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.';
+
+  @override
+  String updateAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corse nuove',
+      one: '1 corsa nuova',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updateUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aggiornate',
+      one: '1 aggiornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateNothing => 'Era già tutto aggiornato.';
+
+  @override
+  String get missingTitle => 'CORSE NON NEL BACKUP';
+
+  @override
+  String missingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corse di questo PC non sono nel backup',
+      one: '1 corsa di questo PC non è nel backup',
+    );
+    return '$_temp0. Se le hai cancellate sul telefono puoi toglierle anche da qui; se il backup è vecchio, tienile.';
+  }
+
+  @override
+  String get missingKeep => 'TIENI';
+
+  @override
+  String get missingRemove => 'TOGLI DAL PC';
+
+  @override
+  String get altitude => 'QUOTA';
+
+  @override
+  String get clockTime => 'ORA';
+
+  @override
+  String get plainTrack => 'TRACCIA';
+
+  @override
+  String get section => 'TRATTO';
+
+  @override
+  String get clearSection => 'Togli la selezione (Esc)';
+
+  @override
+  String get fitMap => 'Inquadra';
+
+  @override
+  String get zoomIn => 'Ingrandisci';
+
+  @override
+  String get zoomOut => 'Riduci';
+
+  @override
+  String get chartsHint => 'TRASCINA SUI GRAFICI PER ANALIZZARE UN TRATTO';
+
+  @override
+  String get compareHint => 'CTRL + CLIC PER CONFRONTARE';
+
+  @override
+  String get stepLength => 'LUNGH. PASSO';
+
+  @override
+  String get cmUnit => 'cm';
+
+  @override
+  String get halvesTitle => 'PRIMA E SECONDA METÀ';
+
+  @override
+  String get halvesFirst => 'PRIMA';
+
+  @override
+  String get halvesSecond => 'SECONDA';
+
+  @override
+  String get halvesHint => 'Esclusi i primi 2 minuti.';
+
+  @override
+  String get halvesSteady => 'Andatura costante';
+
+  @override
+  String halvesSlower(int percent) {
+    return 'Nella seconda metà rallenti di circa il $percent%';
+  }
+
+  @override
+  String halvesFaster(int percent) {
+    return 'Nella seconda metà acceleri di circa il $percent%';
+  }
+
+  @override
+  String get halvesUnsure =>
+      'Differenza incerta: distanza e velocità GPS non concordano.';
+
+  @override
+  String get stepShorter => 'passo più corto';
+
+  @override
+  String get stepLonger => 'passo più lungo';
+
+  @override
+  String get cadenceLower => 'meno passi al minuto';
+
+  @override
+  String get cadenceHigher => 'più passi al minuto';
+
+  @override
+  String get stepAndCadenceLower => 'passo più corto e meno passi al minuto';
+
+  @override
+  String get stepAndCadenceHigher => 'passo più lungo e più passi al minuto';
 }

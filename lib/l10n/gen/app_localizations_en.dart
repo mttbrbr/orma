@@ -956,4 +956,142 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nocoInsecure =>
       'http address: the token travels unencrypted. Only fine on your home network.';
+
+  @override
+  String get openBackup => 'OPEN BACKUP';
+
+  @override
+  String get desktopWelcome => 'No runs on this PC.';
+
+  @override
+  String get desktopWelcomeHint =>
+      'On the phone: Settings → Data → Save backup. Copy the file to the PC and open it here. To update, open a newer backup.';
+
+  @override
+  String updateAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new runs',
+      one: '1 new run',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updateUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count updated',
+      one: '1 updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateNothing => 'Everything was already up to date.';
+
+  @override
+  String get missingTitle => 'RUNS NOT IN THE BACKUP';
+
+  @override
+  String missingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count runs on this PC are not in the backup',
+      one: '1 run on this PC is not in the backup',
+    );
+    return '$_temp0. If you deleted them on the phone you can remove them here too; if the backup is old, keep them.';
+  }
+
+  @override
+  String get missingKeep => 'KEEP';
+
+  @override
+  String get missingRemove => 'REMOVE FROM PC';
+
+  @override
+  String get altitude => 'ALTITUDE';
+
+  @override
+  String get clockTime => 'CLOCK';
+
+  @override
+  String get plainTrack => 'TRACK';
+
+  @override
+  String get section => 'SECTION';
+
+  @override
+  String get clearSection => 'Clear the selection (Esc)';
+
+  @override
+  String get fitMap => 'Fit to view';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get chartsHint => 'DRAG ON THE CHARTS TO ANALYSE A SECTION';
+
+  @override
+  String get compareHint => 'CTRL + CLICK TO COMPARE';
+
+  @override
+  String get stepLength => 'STEP LENGTH';
+
+  @override
+  String get cmUnit => 'cm';
+
+  @override
+  String get halvesTitle => 'FIRST AND SECOND HALF';
+
+  @override
+  String get halvesFirst => 'FIRST';
+
+  @override
+  String get halvesSecond => 'SECOND';
+
+  @override
+  String get halvesHint => 'The first 2 minutes are left out.';
+
+  @override
+  String get halvesSteady => 'Steady pace';
+
+  @override
+  String halvesSlower(int percent) {
+    return 'You slow down by about $percent% in the second half';
+  }
+
+  @override
+  String halvesFaster(int percent) {
+    return 'You speed up by about $percent% in the second half';
+  }
+
+  @override
+  String get halvesUnsure =>
+      'Unclear difference: GPS distance and speed disagree.';
+
+  @override
+  String get stepShorter => 'shorter steps';
+
+  @override
+  String get stepLonger => 'longer steps';
+
+  @override
+  String get cadenceLower => 'fewer steps per minute';
+
+  @override
+  String get cadenceHigher => 'more steps per minute';
+
+  @override
+  String get stepAndCadenceLower => 'shorter steps and fewer per minute';
+
+  @override
+  String get stepAndCadenceHigher => 'longer steps and more per minute';
 }

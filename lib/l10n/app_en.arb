@@ -482,5 +482,76 @@
   "nocoUnauthorized": "Invalid token or missing permissions.",
   "nocoNotFound": "Base or table not found on NocoDB.",
   "nocoServerError": "NocoDB returned an error.",
-  "nocoInsecure": "http address: the token travels unencrypted. Only fine on your home network."
+  "nocoInsecure": "http address: the token travels unencrypted. Only fine on your home network.",
+  "openBackup": "OPEN BACKUP",
+  "desktopWelcome": "No runs on this PC.",
+  "desktopWelcomeHint": "On the phone: Settings → Data → Save backup. Copy the file to the PC and open it here. To update, open a newer backup.",
+  "updateAdded": "{count, plural, =1{1 new run} other{{count} new runs}}",
+  "@updateAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateUpdated": "{count, plural, =1{1 updated} other{{count} updated}}",
+  "@updateUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateNothing": "Everything was already up to date.",
+  "missingTitle": "RUNS NOT IN THE BACKUP",
+  "missingBody": "{count, plural, =1{1 run on this PC is not in the backup} other{{count} runs on this PC are not in the backup}}. If you deleted them on the phone you can remove them here too; if the backup is old, keep them.",
+  "@missingBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missingKeep": "KEEP",
+  "missingRemove": "REMOVE FROM PC",
+  "altitude": "ALTITUDE",
+  "clockTime": "CLOCK",
+  "plainTrack": "TRACK",
+  "section": "SECTION",
+  "clearSection": "Clear the selection (Esc)",
+  "fitMap": "Fit to view",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "chartsHint": "DRAG ON THE CHARTS TO ANALYSE A SECTION",
+  "compareHint": "CTRL + CLICK TO COMPARE",
+  "stepLength": "STEP LENGTH",
+  "cmUnit": "cm",
+  "halvesTitle": "FIRST AND SECOND HALF",
+  "halvesFirst": "FIRST",
+  "halvesSecond": "SECOND",
+  "halvesHint": "The first 2 minutes are left out.",
+  "halvesSteady": "Steady pace",
+  "halvesSlower": "You slow down by about {percent}% in the second half",
+  "@halvesSlower": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "halvesFaster": "You speed up by about {percent}% in the second half",
+  "@halvesFaster": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "halvesUnsure": "Unclear difference: GPS distance and speed disagree.",
+  "stepShorter": "shorter steps",
+  "stepLonger": "longer steps",
+  "cadenceLower": "fewer steps per minute",
+  "cadenceHigher": "more steps per minute",
+  "stepAndCadenceLower": "shorter steps and fewer per minute",
+  "stepAndCadenceHigher": "longer steps and more per minute"
 }

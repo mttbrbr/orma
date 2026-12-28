@@ -569,5 +569,76 @@
   "nocoUnauthorized": "Token non valido o senza permessi.",
   "nocoNotFound": "Base o tabella non trovata su NocoDB.",
   "nocoServerError": "NocoDB ha risposto con un errore.",
-  "nocoInsecure": "Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa."
+  "nocoInsecure": "Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa.",
+  "openBackup": "APRI BACKUP",
+  "desktopWelcome": "Nessuna corsa su questo PC.",
+  "desktopWelcomeHint": "Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.",
+  "updateAdded": "{count, plural, =1{1 corsa nuova} other{{count} corse nuove}}",
+  "@updateAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateUpdated": "{count, plural, =1{1 aggiornata} other{{count} aggiornate}}",
+  "@updateUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateNothing": "Era già tutto aggiornato.",
+  "missingTitle": "CORSE NON NEL BACKUP",
+  "missingBody": "{count, plural, =1{1 corsa di questo PC non è nel backup} other{{count} corse di questo PC non sono nel backup}}. Se le hai cancellate sul telefono puoi toglierle anche da qui; se il backup è vecchio, tienile.",
+  "@missingBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missingKeep": "TIENI",
+  "missingRemove": "TOGLI DAL PC",
+  "altitude": "QUOTA",
+  "clockTime": "ORA",
+  "plainTrack": "TRACCIA",
+  "section": "TRATTO",
+  "clearSection": "Togli la selezione (Esc)",
+  "fitMap": "Inquadra",
+  "zoomIn": "Ingrandisci",
+  "zoomOut": "Riduci",
+  "chartsHint": "TRASCINA SUI GRAFICI PER ANALIZZARE UN TRATTO",
+  "compareHint": "CTRL + CLIC PER CONFRONTARE",
+  "stepLength": "LUNGH. PASSO",
+  "cmUnit": "cm",
+  "halvesTitle": "PRIMA E SECONDA METÀ",
+  "halvesFirst": "PRIMA",
+  "halvesSecond": "SECONDA",
+  "halvesHint": "Esclusi i primi 2 minuti.",
+  "halvesSteady": "Andatura costante",
+  "halvesSlower": "Nella seconda metà rallenti di circa il {percent}%",
+  "@halvesSlower": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "halvesFaster": "Nella seconda metà acceleri di circa il {percent}%",
+  "@halvesFaster": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "halvesUnsure": "Differenza incerta: distanza e velocità GPS non concordano.",
+  "stepShorter": "passo più corto",
+  "stepLonger": "passo più lungo",
+  "cadenceLower": "meno passi al minuto",
+  "cadenceHigher": "più passi al minuto",
+  "stepAndCadenceLower": "passo più corto e meno passi al minuto",
+  "stepAndCadenceHigher": "passo più lungo e più passi al minuto"
 }
