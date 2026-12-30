@@ -1,7 +1,11 @@
 # Orma
 
 App di corsa minimal, per uso personale (Android e iOS, niente store).
-Registra percorso, velocità e tempo col GPS. Niente account, niente social, niente cloud.
+Registra percorso, velocità e tempo col GPS. Niente account, niente social, nessuna raccolta di dati.
+
+Non si distribuiscono eseguibili: chi vuole provarla la compila dal codice.
+[Come calcola i numeri](site/calcoli.html) · [Privacy](site/privacy.html) ·
+[Licenza MIT](LICENSE) · [Materiale di terzi](THIRD_PARTY.md)
 
 ## Comandi
 
@@ -188,3 +192,18 @@ Prova contro un NocoDB vero (es. `docker run -p 18080:8080 nocodb/nocodb`):
 ```sh
 ORMA_NOCODB_URL=http://localhost:18080 ORMA_NOCODB_TOKEN=… flutter test test/services/sync
 ```
+
+## Sito
+
+HTML e CSS semplici in `site/` (italiano, e inglese in `site/en/`), senza passaggi di build né
+risorse esterne. A ogni push su `main` che tocca la cartella, `.github/workflows/site.yml` lo
+pubblica su GitHub Pages. Per vederlo in locale: `python3 -m http.server -d site`.
+
+Le schermate usano percorsi e dati inventati, su strade disegnate dai dati di OpenStreetMap:
+non metterci corse vere né mappe CARTO. Se cambia ciò che l'app salva o invia, aggiorna la
+pagina sulla privacy in entrambe le lingue.
+
+## Licenza
+
+Codice sotto licenza [MIT](LICENSE). Mappe, carattere e librerie hanno le proprie licenze:
+vedi [THIRD_PARTY.md](THIRD_PARTY.md).

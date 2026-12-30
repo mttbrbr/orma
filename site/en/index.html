@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orma, an app for running</title>
+<meta name="description" content="A minimal, open source running app: route, pace and time, with no account and no data collection.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="it" href="../index.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="../icon.svg" width="40" height="40" alt="">Orma</a>
+  <a href="how-it-works.html">How it calculates</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/mttbrbr/orma">Source</a>
+  <a href="../index.html" lang="it">Italiano</a>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>An app for running. That’s all.</h1>
+      <p class="lead">Orma records your route, pace and time. Then it stays quiet: no account, no leaderboard, nobody watching where you run.</p>
+      <p>It is a personal, open source project for Android, with a Linux version for going back over your runs on a bigger screen. <em>Orma</em> is Italian for footprint.</p>
+    </div>
+    <div class="phone"><img src="../img/en-live.webp" width="824" height="1784" alt="Run screen: time 22:09, distance 3.99 km, pace 5:08 per km, a map of Central Park and the pause button"></div>
+  </div>
+
+  <section>
+    <h2>Why it exists</h2>
+    <p>Running takes very little: how long you have been going, how far, and how fast. Many apps start there and add profiles, friends, challenges, subscriptions and notifications.</p>
+    <p>Orma keeps only the run. While you train it shows large white numbers on black, readable at a glance with the sun in your face. The screen can stay off: recording continues and a voice calls out the kilometres.</p>
+    <p>Pausing takes a long press, so a phone in your hand or pocket does not stop the run by accident.</p>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>After the run</h2>
+      <p>The history holds your weeks, months and every outing. Open one for its track, splits, climb, cadence and, with a Bluetooth strap, heart rate.</p>
+      <p>Records find themselves: your best 5 km counts even if it was in the middle of a long run.</p>
+      <p>Runs export to GPX and CSV, and a backup is a single file. If you stop using Orma one day, you take them with you.</p>
+    </div>
+    <figure>
+      <div class="phone"><img src="../img/en-paris.webp" width="824" height="1784" alt="Details of a 10.45 km run along the Seine in Paris" loading="lazy"></div>
+      <figcaption>Paris, a loop along the Seine.</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../img/en-history.webp" width="824" height="1784" alt="History with this week’s and this month’s kilometres and the list of runs" loading="lazy"></div>
+      <figcaption>The history, with the last 12 weeks.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>On a bigger screen</h2>
+    <p>The Linux version is only for looking: it does not record or edit runs. Move the mouse over the map or the charts to read the values at that point, and use the wheel to zoom into a section.</p>
+    <figure>
+      <a href="../img/en-rome.webp"><img src="../img/en-rome.webp" width="2000" height="1250" alt="A run in Rome with the track coloured by pace, and charts of pace, heart rate, cadence, step length and altitude" loading="lazy"></a>
+      <figcaption>Rome, from the Imperial Fora to the Pincian Hill. Colour follows pace, from slow blue to fast purple.</figcaption>
+    </figure>
+    <figure>
+      <a href="../img/en-newyork.webp"><img src="../img/en-newyork.webp" width="2000" height="1250" alt="A run in New York in greys, with the values at the point under the mouse" loading="lazy"></a>
+      <figcaption>New York, Central Park, in the grey version.</figcaption>
+    </figure>
+    <figure>
+      <a href="../img/en-berlin.webp"><img src="../img/en-berlin.webp" width="2000" height="1250" alt="Three runs on the same route in Berlin’s Tiergarten, compared" loading="lazy"></a>
+      <figcaption>Berlin, three outings on the same Tiergarten loop, compared.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Your runs are yours</h2>
+    <p>A GPS track tells people where you live and when you go out. Orma saves it on your phone and does not send it to the author, who has no server and no usage statistics.</p>
+    <p>Two features use the network, and both stay off until you set them up: the map background and the copy on your own NocoDB server. <a href="privacy.html">The privacy page</a> explains what is sent in each case.</p>
+  </section>
+
+  <section>
+    <h2>Try it</h2>
+    <p>There are no ready-made downloads. The <a href="https://github.com/mttbrbr/orma">source is on GitHub</a> with build instructions (in Italian): you need Flutter and, for the map, your own CARTO key.</p>
+    <p>If you want to know where each number comes from, read <a href="how-it-works.html">how Orma calculates</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>Orma is free software under the <a href="https://github.com/mttbrbr/orma/blob/main/LICENSE">MIT licence</a>. Contact: <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  <p>Routes and data in the screenshots are made up, and their streets are drawn from data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Maps inside the app are © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>. Barlow Condensed typeface, <a href="../fonts/OFL.txt">OFL licence</a>.</p>
+</footer>
+</body>
+</html>

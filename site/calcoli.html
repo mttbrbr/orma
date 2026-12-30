@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come calcola Orma</title>
+<meta name="description" content="Come Orma ricava distanza, ritmo, dislivello, cadenza e record dai sensori del telefono.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="en/how-it-works.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="icon.svg" width="40" height="40" alt="">Orma</a>
+  <a href="calcoli.html" aria-current="page">Come calcola</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/mttbrbr/orma">Codice</a>
+  <a href="en/how-it-works.html" lang="en">English</a>
+</header>
+<main>
+  <div class="text">
+  <h1>Come calcola Orma</h1>
+  <p class="lead">Ogni numero viene da pochi sensori e da regole semplici. Eccole, con i loro limiti.</p>
+
+  <h2>Quali punti GPS contano</h2>
+  <p>Il telefono fornisce circa una posizione al secondo, ognuna con una stima del proprio errore. Orma scarta:</p>
+  <ul>
+    <li>i punti con un errore stimato oltre i 20 metri;</li>
+    <li>quelli arrivati fuori ordine;</li>
+    <li>i salti che richiederebbero più di 12 metri al secondo, tenuto conto dell’incertezza dei due punti.</li>
+  </ul>
+  <p>Dopo cinque salti di fila accetta la nuova posizione: probabilmente era sbagliata la vecchia.</p>
+
+  <h2>Distanza</h2>
+  <p>È la somma dei tratti fra un punto valido e il successivo, misurati sulla superficie terrestre con la formula dell’emisenoverso.</p>
+  <p>Da fermi il GPS trema e sembra camminare. Per questo sotto 0,8 m/s Orma ignora gli spostamenti più corti di 5 metri, o dell’errore stimato se è maggiore.</p>
+  <p class="note">Limite: ogni punto ha un piccolo errore laterale, quindi la traccia zigzaga un po’ e la distanza sommata può risultare più lunga di quella vera, soprattutto fra palazzi e alberi. Orma non applica correzioni nascoste.</p>
+
+  <h2>Ritmo</h2>
+  <h3>Ritmo attuale</h3>
+  <p>Usa la velocità che il GPS ricava dall’effetto Doppler dei segnali, più stabile della differenza fra due posizioni. Il valore mostrato è la media degli ultimi 12 secondi circa. Sotto 0,3 m/s non compare.</p>
+  <h3>Ritmo medio e parziali</h3>
+  <p>Sono tempo in movimento diviso distanza. L’istante in cui superi ogni chilometro è interpolato fra i due punti che lo racchiudono.</p>
+
+  <h2>Pausa automatica</h2>
+  <p>Se la attivi, la corsa va in pausa dopo 6 secondi sotto 1,0 m/s (3,6 km/h) e riparte dopo 2 secondi sopra 1,5 m/s (5,4 km/h). I secondi serviti per accorgersene vengono corretti: quelli da fermo sono tolti dal tempo, quelli della ripartenza restituiti.</p>
+
+  <h2>Dislivello</h2>
+  <p>La quota del GPS è molto meno precisa della posizione. Orma la smussa facendo la media sui 40 metri prima e dopo ogni punto, poi conta salite e discese solo quando il cambiamento supera i 3 metri. I dossi più piccoli si perdono, ma il rumore non diventa salita.</p>
+
+  <h2>Cadenza e lunghezza del passo</h2>
+  <p>La cadenza viene dal sensore di passi del telefono, su Android: passi al minuto negli ultimi 10 secondi. Servono almeno 5 passi, e dopo 4 secondi senza passi il valore sparisce.</p>
+  <p>La lunghezza del passo è distanza diviso passi, da un piede all’altro. Eredita quindi gli errori della distanza GPS.</p>
+  <p class="note">Appoggio, inclinazione e sbilanciamento non ci sono: con il telefono in mano o in tasca non si misurano in modo affidabile.</p>
+
+  <h2>Prima e seconda metà</h2>
+  <p>La versione per PC confronta le due metà della corsa, esclusi i primi 2 minuti di avvio, e dice se il cambio di ritmo dipende dai passi più corti o più lenti. Lo dice solo se il cambiamento supera il 2% e se distanza e velocità Doppler concordano. Altrimenti non trae conclusioni.</p>
+
+  <h2>Battito e zone</h2>
+  <p>Il battito arriva da una fascia Bluetooth standard. La media è pesata sul tempo in movimento. Le zone sono percentuali della frequenza massima che imposti:</p>
+  <div class="scroll"><table>
+    <tr><th>Zona</th><th>% della frequenza massima</th></tr>
+    <tr><td>Z1</td><td>meno di 60</td></tr>
+    <tr><td>Z2</td><td>60–70</td></tr>
+    <tr><td>Z3</td><td>70–80</td></tr>
+    <tr><td>Z4</td><td>80–90</td></tr>
+    <tr><td>Z5</td><td>90 e oltre</td></tr>
+  </table></div>
+  <p class="note">Sono fasce convenzionali, uguali per tutti. Non sono un’indicazione medica.</p>
+
+  <h2>Record</h2>
+  <p>Per 1, 5 e 10 km, mezza maratona e maratona, Orma cerca il tratto più veloce in qualsiasi punto di ogni corsa, sul tempo in movimento.</p>
+
+  <h2>Stesso percorso</h2>
+  <p>Due corse sono considerate sullo stesso percorso se partenze e arrivi distano meno di 200 metri, le lunghezze differiscono di meno del 15% e le tracce, confrontate su 50 punti, si scostano in media di non più di 60 metri.</p>
+
+  <h2>Controllare di persona</h2>
+  <p>Tutto questo è nel <a href="https://github.com/mttbrbr/orma/tree/main/lib/core">codice</a>. Se trovi un errore, <a href="https://github.com/mttbrbr/orma/issues">segnalalo su GitHub</a> o scrivi a <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  </div>
+</main>
+<footer>
+  <p>Orma è software libero con <a href="https://github.com/mttbrbr/orma/blob/main/LICENSE">licenza MIT</a>. Contatti: <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  <p>Nelle schermate i percorsi e i dati sono inventati e le strade sono disegnate dai dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Nell’app le mappe sono © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>. Carattere Barlow Condensed, <a href="fonts/OFL.txt">licenza OFL</a>.</p>
+</footer>
+</body>
+</html>

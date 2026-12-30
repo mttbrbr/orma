@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy di Orma</title>
+<meta name="description" content="Orma non raccoglie dati: le corse restano sul telefono. Cosa può uscire, quando e verso chi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="en/privacy.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="icon.svg" width="40" height="40" alt="">Orma</a>
+  <a href="calcoli.html">Come calcola</a>
+  <a href="privacy.html" aria-current="page">Privacy</a>
+  <a href="https://github.com/mttbrbr/orma">Codice</a>
+  <a href="en/privacy.html" lang="en">English</a>
+</header>
+<main>
+  <div class="text">
+  <h1>Privacy</h1>
+  <p class="lead">Chi ha scritto Orma non riceve nessun dato da chi la usa. L’app non ha account, pubblicità, statistiche d’uso né segnalazioni automatiche degli errori.</p>
+  <p class="note">Ultimo aggiornamento: 30 dicembre 2026. Vale per l’app Orma compilata dal codice ufficiale e per questo sito.</p>
+
+  <h2>Cosa resta sul telefono</h2>
+  <p>Le corse sono salvate nella memoria privata dell’app: posizioni, orari, quota, velocità, cadenza, battito se usi una fascia, note, sforzo percepito e scarpe. Restano finché non le elimini o disinstalli l’app.</p>
+
+  <h2>Cosa può uscire, e quando</h2>
+  <h3>Mappa di CARTO</h3>
+  <p>Solo se inserisci una tua chiave CARTO. L’app scarica da CARTO le immagini della zona che guardi, quindi CARTO riceve il tuo indirizzo IP, la chiave e l’area visualizzata, che durante una corsa è dove ti trovi. La traccia non viene inviata. Le immagini già viste restano salvate sul telefono. Vale l’<a href="https://carto.com/privacy">informativa di CARTO</a>. Senza chiave la traccia appare su sfondo nero e non parte nessuna richiesta.</p>
+  <h3>Il tuo server NocoDB</h3>
+  <p>Solo se lo configuri. L’app copia le corse complete, compresi posizioni, battito e note, sul server che indichi tu. Eliminare una corsa dal telefono la elimina anche da lì. Chi gestisce quel server può leggerle. Se l’indirizzo è <code>http</code> e non <code>https</code> i dati viaggiano in chiaro, e l’app ti avvisa.</p>
+  <h3>Posizione e servizi Google</h3>
+  <p>Su Android la posizione arriva dal servizio di localizzazione di Google Play, che fa parte del telefono e segue le impostazioni e l’informativa di Google. Orma non invia a Google le tue corse.</p>
+  <h3>Backup del telefono</h3>
+  <p>Se il backup di Android è attivo, il sistema può includere i dati di Orma nel backup del tuo account Google. Puoi disattivarlo nelle impostazioni del telefono.</p>
+  <h3>Voce</h3>
+  <p>Gli annunci sono letti dal sintetizzatore vocale installato sul telefono, a cui passa il testo da pronunciare, per esempio il ritmo dell’ultimo chilometro.</p>
+  <h3>File che condividi</h3>
+  <p>GPX, CSV, immagini e backup escono solo quando li esporti, verso la destinazione che scegli. Contengono le tue posizioni: pensaci prima di pubblicarli, soprattutto se parti da casa.</p>
+
+  <h2>Permessi richiesti</h2>
+  <div class="scroll"><table>
+    <tr><th>Permesso</th><th>A cosa serve</th></tr>
+    <tr><td>Posizione</td><td>Registrare il percorso, anche a schermo spento. Basta “Mentre usi l’app”.</td></tr>
+    <tr><td>Attività fisica</td><td>Contare i passi per la cadenza. Facoltativo.</td></tr>
+    <tr><td>Dispositivi vicini</td><td>Collegare la fascia cardio Bluetooth. Facoltativo.</td></tr>
+    <tr><td>Notifiche</td><td>Mostrare che la registrazione è in corso.</td></tr>
+    <tr><td>Uso della batteria</td><td>Evitare che il sistema chiuda l’app durante la corsa. Facoltativo.</td></tr>
+    <tr><td>Internet</td><td>Solo mappa CARTO e NocoDB, se configurati.</td></tr>
+  </table></div>
+
+  <h2>Versione per PC</h2>
+  <p>Tiene una copia delle corse nella tua cartella utente. Da NocoDB scarica soltanto, senza inviare corse. Con una chiave CARTO chiede le mappe come il telefono. Il token di NocoDB è in un file leggibile solo dal tuo utente, ma non cifrato; sul telefono è protetto dal sistema.</p>
+
+  <h2>Eliminare i dati</h2>
+  <p>Puoi eliminare le singole corse dallo storico, oppure tutto disinstallando l’app. Le copie su NocoDB, sul PC, nei file esportati e nei backup vanno eliminate dove si trovano. Non avendo i tuoi dati, l’autore non può vederli, recuperarli o cancellarli per te.</p>
+
+  <h2>Questo sito</h2>
+  <p>Non usa cookie, statistiche, caratteri o script esterni. È ospitato su GitHub Pages: GitHub registra l’indirizzo IP di chi lo visita per ragioni di sicurezza, secondo la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">propria informativa</a>. L’autore non ha accesso a quei registri.</p>
+  <p>Se scrivi un’email, indirizzo e messaggio servono solo a risponderti.</p>
+
+  <h2>Contatti e modifiche</h2>
+  <p>Per domande o per esercitare i diritti previsti dal GDPR scrivi a <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>. Puoi anche rivolgerti al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+  <p>Se questa pagina cambia, cambia la data in alto. Le versioni precedenti restano nella <a href="https://github.com/mttbrbr/orma/commits/main/site/privacy.html">cronologia su GitHub</a>.</p>
+  </div>
+</main>
+<footer>
+  <p>Orma è software libero con <a href="https://github.com/mttbrbr/orma/blob/main/LICENSE">licenza MIT</a>. Contatti: <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  <p>Nelle schermate i percorsi e i dati sono inventati e le strade sono disegnate dai dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Nell’app le mappe sono © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>. Carattere Barlow Condensed, <a href="fonts/OFL.txt">licenza OFL</a>.</p>
+</footer>
+</body>
+</html>

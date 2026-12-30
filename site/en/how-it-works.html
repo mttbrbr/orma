@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Orma calculates</title>
+<meta name="description" content="How Orma gets distance, pace, climb, cadence and records from the phone’s sensors.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="it" href="../calcoli.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="../icon.svg" width="40" height="40" alt="">Orma</a>
+  <a href="how-it-works.html" aria-current="page">How it calculates</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/mttbrbr/orma">Source</a>
+  <a href="../calcoli.html" lang="it">Italiano</a>
+</header>
+<main>
+  <div class="text">
+  <h1>How Orma calculates</h1>
+  <p class="lead">Every number comes from a few sensors and some simple rules. Here they are, limits included.</p>
+
+  <h2>Which GPS points count</h2>
+  <p>The phone provides about one position per second, each with an estimate of its own error. Orma discards:</p>
+  <ul>
+    <li>points with an estimated error above 20 metres;</li>
+    <li>points that arrive out of order;</li>
+    <li>jumps that would take more than 12 metres per second, after allowing for the uncertainty of both points.</li>
+  </ul>
+  <p>After five jumps in a row it accepts the new position: the old one was probably wrong.</p>
+
+  <h2>Distance</h2>
+  <p>It is the sum of the stretches between one valid point and the next, measured over the Earth’s surface with the haversine formula.</p>
+  <p>When you stand still, GPS jitters and seems to walk. Below 0.8 m/s Orma therefore ignores moves shorter than 5 metres, or than the estimated error if that is larger.</p>
+  <p class="note">Limit: each point has a small sideways error, so the track zigzags a little and the summed distance can come out longer than the true one, especially among buildings and trees. Orma applies no hidden correction.</p>
+
+  <h2>Pace</h2>
+  <h3>Current pace</h3>
+  <p>It uses the speed GPS derives from the Doppler shift of the signals, which is steadier than the difference between two positions. The value shown is the average of roughly the last 12 seconds. Below 0.3 m/s it is hidden.</p>
+  <h3>Average pace and splits</h3>
+  <p>These are moving time divided by distance. The moment you pass each kilometre is interpolated between the two points around it.</p>
+
+  <h2>Auto-pause</h2>
+  <p>If you turn it on, the run pauses after 6 seconds below 1.0 m/s (3.6 km/h) and resumes after 2 seconds above 1.5 m/s (5.4 km/h). The seconds needed to notice are corrected: time standing still is taken off, time spent restarting is given back.</p>
+
+  <h2>Climb</h2>
+  <p>GPS altitude is much less precise than position. Orma smooths it by averaging over the 40 metres before and after each point, then counts climbs and descents only once the change exceeds 3 metres. Smaller bumps are lost, but noise does not turn into climbing.</p>
+
+  <h2>Cadence and step length</h2>
+  <p>Cadence comes from the phone’s step sensor, on Android: steps per minute over the last 10 seconds. It needs at least 5 steps, and the value disappears after 4 seconds without any.</p>
+  <p>Step length is distance divided by steps, from one foot to the other, so it inherits the errors of GPS distance.</p>
+  <p class="note">Foot strike, lean and left-right balance are missing: they cannot be measured reliably with a phone in your hand or pocket.</p>
+
+  <h2>First and second half</h2>
+  <p>The PC version compares the two halves of a run, leaving out the first 2 minutes, and says whether a change of pace comes from shorter steps or slower ones. It does so only if the change exceeds 2% and distance and Doppler speed agree. Otherwise it draws no conclusion.</p>
+
+  <h2>Heart rate and zones</h2>
+  <p>Heart rate comes from a standard Bluetooth strap. The average is weighted by moving time. Zones are percentages of the maximum heart rate you set:</p>
+  <div class="scroll"><table>
+    <tr><th>Zone</th><th>% of maximum heart rate</th></tr>
+    <tr><td>Z1</td><td>below 60</td></tr>
+    <tr><td>Z2</td><td>60–70</td></tr>
+    <tr><td>Z3</td><td>70–80</td></tr>
+    <tr><td>Z4</td><td>80–90</td></tr>
+    <tr><td>Z5</td><td>90 and above</td></tr>
+  </table></div>
+  <p class="note">These are conventional bands, the same for everyone. They are not medical advice.</p>
+
+  <h2>Records</h2>
+  <p>For 1, 5 and 10 km, half marathon and marathon, Orma looks for the fastest stretch anywhere within each run, on moving time.</p>
+
+  <h2>Same route</h2>
+  <p>Two runs count as the same route if their starts and finishes are within 200 metres, their lengths differ by less than 15%, and their tracks, compared at 50 points, are no more than 60 metres apart on average.</p>
+
+  <h2>Check for yourself</h2>
+  <p>All of this is in the <a href="https://github.com/mttbrbr/orma/tree/main/lib/core">source</a>. If you find a mistake, <a href="https://github.com/mttbrbr/orma/issues">report it on GitHub</a> or write to <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  </div>
+</main>
+<footer>
+  <p>Orma is free software under the <a href="https://github.com/mttbrbr/orma/blob/main/LICENSE">MIT licence</a>. Contact: <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  <p>Routes and data in the screenshots are made up, and their streets are drawn from data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Maps inside the app are © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>. Barlow Condensed typeface, <a href="../fonts/OFL.txt">OFL licence</a>.</p>
+</footer>
+</body>
+</html>

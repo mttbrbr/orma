@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orma privacy</title>
+<meta name="description" content="Orma collects no data: runs stay on the phone. What can leave it, when, and where it goes.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="it" href="../privacy.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="../icon.svg" width="40" height="40" alt="">Orma</a>
+  <a href="how-it-works.html">How it calculates</a>
+  <a href="privacy.html" aria-current="page">Privacy</a>
+  <a href="https://github.com/mttbrbr/orma">Source</a>
+  <a href="../privacy.html" lang="it">Italiano</a>
+</header>
+<main>
+  <div class="text">
+  <h1>Privacy</h1>
+  <p class="lead">The author of Orma receives no data from the people who use it. The app has no accounts, ads, usage statistics or automatic crash reports.</p>
+  <p class="note">Last updated: 30 December 2026. This covers the Orma app built from the official source, and this website.</p>
+
+  <h2>What stays on the phone</h2>
+  <p>Runs are saved in the app’s private storage: positions, times, altitude, speed, cadence, heart rate if you use a strap, notes, perceived effort and shoes. They stay until you delete them or uninstall the app.</p>
+
+  <h2>What can leave it, and when</h2>
+  <h3>CARTO map</h3>
+  <p>Only if you enter your own CARTO key. The app downloads images of the area you are viewing from CARTO, so CARTO receives your IP address, the key and the area shown, which during a run is where you are. The track is not sent. Images already seen are kept on the phone. <a href="https://carto.com/privacy">CARTO’s privacy notice</a> applies. Without a key the track appears on black and no request is made.</p>
+  <h3>Your NocoDB server</h3>
+  <p>Only if you set it up. The app copies complete runs, including positions, heart rate and notes, to the server you choose. Deleting a run on the phone deletes it there too. Whoever runs that server can read them. If the address is <code>http</code> rather than <code>https</code> the data travels unencrypted, and the app warns you.</p>
+  <h3>Location and Google services</h3>
+  <p>On Android, positions come from the Google Play location service, which is part of the phone and follows Google’s settings and privacy policy. Orma does not send your runs to Google.</p>
+  <h3>Phone backup</h3>
+  <p>If Android backup is on, the system may include Orma’s data in your Google account backup. You can turn it off in the phone’s settings.</p>
+  <h3>Voice</h3>
+  <p>Announcements are read by the speech engine installed on your phone, which receives the text to speak, such as the pace of your last kilometre.</p>
+  <h3>Files you share</h3>
+  <p>GPX, CSV, images and backups leave only when you export them, to the destination you pick. They contain your positions: think before posting them, especially if you start from home.</p>
+
+  <h2>Permissions</h2>
+  <div class="scroll"><table>
+    <tr><th>Permission</th><th>What it is for</th></tr>
+    <tr><td>Location</td><td>Recording the route, even with the screen off. “While using the app” is enough.</td></tr>
+    <tr><td>Physical activity</td><td>Counting steps for cadence. Optional.</td></tr>
+    <tr><td>Nearby devices</td><td>Connecting a Bluetooth heart rate strap. Optional.</td></tr>
+    <tr><td>Notifications</td><td>Showing that recording is in progress.</td></tr>
+    <tr><td>Battery use</td><td>Keeping the system from closing the app mid-run. Optional.</td></tr>
+    <tr><td>Internet</td><td>Only the CARTO map and NocoDB, if set up.</td></tr>
+  </table></div>
+
+  <h2>PC version</h2>
+  <p>It keeps a copy of your runs in your home folder. It only downloads from NocoDB and sends no runs. With a CARTO key it requests maps just as the phone does. The NocoDB token is in a file only your user can read, but it is not encrypted; on the phone the system protects it.</p>
+
+  <h2>Deleting data</h2>
+  <p>You can delete single runs from the history, or everything by uninstalling the app. Copies on NocoDB, on your PC, in exported files and in backups must be deleted where they are. The author does not have your data, so cannot see, recover or delete it for you.</p>
+
+  <h2>This website</h2>
+  <p>It uses no cookies, statistics, external fonts or scripts. It is hosted on GitHub Pages: GitHub logs visitors’ IP addresses for security purposes, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>. The author has no access to those logs.</p>
+  <p>If you send an email, your address and message are used only to reply.</p>
+
+  <h2>Contact and changes</h2>
+  <p>For questions, or to exercise your rights under the GDPR, write to <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>. You can also contact your national data protection authority.</p>
+  <p>If this page changes, so does the date at the top. Earlier versions remain in the <a href="https://github.com/mttbrbr/orma/commits/main/site/en/privacy.html">history on GitHub</a>.</p>
+  </div>
+</main>
+<footer>
+  <p>Orma is free software under the <a href="https://github.com/mttbrbr/orma/blob/main/LICENSE">MIT licence</a>. Contact: <a href="mailto:contact@mttbrbr.com">contact@mttbrbr.com</a>.</p>
+  <p>Routes and data in the screenshots are made up, and their streets are drawn from data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Maps inside the app are © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>. Barlow Condensed typeface, <a href="../fonts/OFL.txt">OFL licence</a>.</p>
+</footer>
+</body>
+</html>
