@@ -47,19 +47,20 @@ abstract final class OrmaTheme {
             displayColor: OrmaColors.white,
           )
           .copyWith(
-            bodyLarge: OrmaText.body,
-            bodyMedium: OrmaText.body.copyWith(fontSize: 16),
-            titleLarge: OrmaText.title,
+            // Colore esplicito: nel browser il testo senza colore è nero.
+            bodyLarge: OrmaText.body.copyWith(color: OrmaColors.white),
+            bodyMedium: OrmaText.body.copyWith(fontSize: 16, color: OrmaColors.white),
+            titleLarge: OrmaText.title.copyWith(color: OrmaColors.white),
             labelLarge: OrmaText.label,
           ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: OrmaColors.black,
         foregroundColor: OrmaColors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: OrmaText.title,
+        titleTextStyle: OrmaText.title.copyWith(color: OrmaColors.white),
       ),
       dividerTheme: const DividerThemeData(
         color: OrmaColors.greyDark,
@@ -83,13 +84,13 @@ abstract final class OrmaTheme {
               : OrmaColors.greyDark,
         ),
       ),
-      dialogTheme: const DialogThemeData(
+      dialogTheme: DialogThemeData(
         backgroundColor: OrmaColors.black,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           side: BorderSide(color: OrmaColors.white, width: 1.5),
         ),
-        titleTextStyle: OrmaText.title,
+        titleTextStyle: OrmaText.title.copyWith(color: OrmaColors.white),
         contentTextStyle: OrmaText.body,
       ),
       textButtonTheme: TextButtonThemeData(

@@ -23,6 +23,9 @@ final databaseProvider = Provider<Database>(
 /// registrano, non si modificano e non si inviano a NocoDB.
 final viewerModeProvider = Provider<bool>((ref) => false);
 
+/// Demo nel browser: corse inventate, niente file, rete o impostazioni.
+final demoModeProvider = Provider<bool>((ref) => false);
+
 final runRepositoryProvider = Provider<RunRepository>((ref) {
   final repo = SqliteRunRepository(ref.watch(databaseProvider));
   ref.onDispose(repo.dispose);

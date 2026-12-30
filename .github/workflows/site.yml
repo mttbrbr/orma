@@ -1,10 +1,11 @@
 name: Sito
 
-# Pubblica solo la cartella site/ su GitHub Pages. Non compila l'app.
+# Pubblica su GitHub Pages la cartella site/ e la demo nel browser.
+# Non compila né distribuisce l'app.
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/site.yml']
+    paths: ['site/**', 'web/**', 'lib/**', 'pubspec.*', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,6 +25,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.1 https://github.com/flutter/flutter "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Demo
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build web --release -t lib/main_demo.dart --no-web-resources-cdn --no-wasm-dry-run -o site/demo
+          find site/demo -name '*.symbols' -delete
+          cat assets/fonts/OFL.txt site/demo/assets/NOTICES > site/demo/licenses.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

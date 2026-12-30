@@ -166,13 +166,14 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
         ),
       );
     }
+    final demo = ref.watch(demoModeProvider);
     final backup = IconButton(
       tooltip: l.openBackup,
       icon: const Icon(Icons.folder_open_rounded),
       onPressed: () => DesktopBackup.pick(context, ref),
     );
     if (runs == null || MediaQuery.sizeOf(context).width < DesktopHome.minWidth) {
-      return HistoryScreen(actions: [?sync, backup, settings]);
+      return HistoryScreen(actions: demo ? const [] : [?sync, backup, settings]);
     }
 
     var chosen = [for (final id in _chosen) if (runs.any((r) => r.id == id)) id];
@@ -197,7 +198,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
                   chosen: chosen,
                   onOpen: _open,
                   onToggle: (id) => _toggle(chosen, id),
-                  actions: [?sync, backup, settings],
+                  actions: demo ? const [] : [?sync, backup, settings],
                 ),
               ),
               const VerticalDivider(width: 1, color: OrmaColors.greyDark),
@@ -259,11 +260,12 @@ class _Sidebar extends ConsumerWidget {
                     ),
                   ),
                 ),
-                IconButton(
-                  tooltip: l.exportCsv,
-                  icon: const Icon(Icons.ios_share_rounded),
-                  onPressed: () => ExportActions.shareCsv(context, ref),
-                ),
+                if (!ref.watch(demoModeProvider))
+                  IconButton(
+                    tooltip: l.exportCsv,
+                    icon: const Icon(Icons.ios_share_rounded),
+                    onPressed: () => ExportActions.shareCsv(context, ref),
+                  ),
                 ...actions,
               ],
             ),

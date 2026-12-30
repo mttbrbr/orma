@@ -93,7 +93,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   MaterialPageRoute<void>(builder: (_) => const RecordsScreen()),
                 ),
               ),
-            if (!_selecting && (runs.value?.isNotEmpty ?? false))
+            if (!_selecting && !ref.watch(demoModeProvider) && (runs.value?.isNotEmpty ?? false))
               IconButton(
                 tooltip: l.exportCsv,
                 icon: const Icon(Icons.ios_share_rounded),

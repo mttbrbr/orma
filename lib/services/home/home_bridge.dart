@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,7 +23,7 @@ class HomeBridge {
   }
 
   static const _channel = MethodChannel('it.mttbrbr.orma/home');
-  static bool get _supported => Platform.isAndroid;
+  static bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   final _actions = StreamController<String>.broadcast();
 

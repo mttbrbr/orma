@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="./">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Tutto dal sito stesso: nessuna richiesta all'esterno. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:">
+<title>Orma, demo</title>
+<meta name="description" content="Demo della versione per PC di Orma, con corse inventate.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="bar">
+  <span id="note">Demo · corse inventate</span>
+  <span><a id="licenses" href="licenses.txt">Licenze</a> &nbsp; <a id="back" href="../index.html">Torna al sito</a></span>
+</div>
+<div id="app"><p id="loading">Caricamento…</p></div>
+<noscript><p>Serve JavaScript. / JavaScript is required.</p></noscript>
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -123,7 +123,8 @@ design/icon_preview.html     proposte di icona
 - **Mappa**: dal 1° dicembre 2026 CARTO richiede una chiave API (gratuita per uso personale,
   fino a 5 milioni di tile al mese: <https://carto.com/basemaps/apikey>). Si inserisce in
   Impostazioni → Mappa, oppure in build con `--dart-define=CARTO_KEY=...`. Senza chiave la mappa
-  mostra solo la traccia su nero. Le tile viste restano in cache (fino a 600 MB, valide un anno).
+  mostra solo la traccia su nero. Le tile viste restano in cache (fino a 600 MB) per 30 giorni, il massimo
+  ammesso da CARTO; all'avvio l'app cancella le più vecchie, e tutte se si toglie la chiave.
 - **Icona**: sorgenti in `assets/icon/` (dal disegno `design/icons/12-piede-salto.svg`),
   rigenerate con `dart run flutter_launcher_icons`. Il primo piano Android è ingrandito perché
   il generatore aggiunge un margine del 16%.
@@ -195,9 +196,16 @@ ORMA_NOCODB_URL=http://localhost:18080 ORMA_NOCODB_TOKEN=… flutter test test/s
 
 ## Sito
 
-HTML e CSS semplici in `site/` (italiano, e inglese in `site/en/`), senza passaggi di build né
-risorse esterne. A ogni push su `main` che tocca la cartella, `.github/workflows/site.yml` lo
-pubblica su GitHub Pages. Per vederlo in locale: `python3 -m http.server -d site`.
+HTML e CSS semplici in `site/` (italiano, e inglese in `site/en/`), senza risorse esterne. A ogni
+push su `main` che tocca il sito o l'app, `.github/workflows/site.yml` compila la demo e pubblica
+tutto su GitHub Pages. Per vederlo in locale: `python3 -m http.server -d site`.
+
+La **demo** (`/demo`) è la versione per PC compilata per il browser (`lib/main_demo.dart`, pagina in
+`web/`), con corse e strade in `web/data/`. Non usa rete, file o memoria del browser.
+
+```sh
+flutter build web --release -t lib/main_demo.dart --no-web-resources-cdn -o site/demo
+```
 
 Le schermate usano percorsi e dati inventati, su strade disegnate dai dati di OpenStreetMap:
 non metterci corse vere né mappe CARTO. Se cambia ciò che l'app salva o invia, aggiorna la

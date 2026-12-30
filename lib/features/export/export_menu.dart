@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
 import '../../data/models/run.dart';
+import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'export_actions.dart';
 
@@ -15,6 +16,7 @@ class ExportMenu extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(demoModeProvider)) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     return PopupMenuButton<String>(
       tooltip: l.share,

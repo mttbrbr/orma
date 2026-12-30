@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../shared/widgets/still_paint.dart';
 import '../compare/compare_table.dart';
 import 'chart_link.dart';
 import 'chart_window.dart';
@@ -274,7 +275,7 @@ class _Chart extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        RepaintBoundary(child: CustomPaint(painter: _LinePainter(series, metric, axis, window, byValue))),
+        RepaintBoundary(child: StillPaint(painter: _LinePainter(series, metric, axis, window, byValue))),
         CustomPaint(painter: _FocusPainter(series, metric, axis, window, byValue, link)),
         Positioned(
           left: TrackCharts.gutter + 2,
