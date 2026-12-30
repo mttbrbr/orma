@@ -319,14 +319,15 @@ class _BesidePoint extends SingleChildLayoutDelegate {
   final List<Offset> track;
   final _Side side;
 
-  static const _gap = 20.0, _edge = 8.0;
+  static const _gap = 20.0, _edge = 8.0, _top = 72.0;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) => constraints.loosen();
 
   @override
   Offset getPositionForChild(Size size, Size child) {
-    final bounds = (Offset.zero & size).deflate(_edge);
+    // In alto ci sono la scelta della grandezza e la legenda.
+    final bounds = Rect.fromLTRB(_edge, _top, size.width - _edge, size.height - _edge);
     var best = Offset.zero;
     var bestCost = double.infinity;
     var bestIndex = 0;
