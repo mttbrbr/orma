@@ -37,6 +37,15 @@ Elenco a sinistra, corsa a destra, con mappa, grafici e parziali collegati tra l
   dalla cadenza, ma solo quando distanza e velocità GPS concordano.
 - **Frecce** su/giù per cambiare corsa; **Ctrl+clic** (o tasto destro) per confrontarne fino a 4.
 
+Le corse arrivano in due modi:
+
+- **NocoDB**: Impostazioni → SINCRONIZZAZIONE, con lo stesso indirizzo, base e tabella del telefono.
+  Scarica all'avvio e con F5, facendo solo letture. Il token sta in
+  `~/.local/share/it.mttbrbr.orma/nocodb_token`, leggibile solo dall'utente.
+- **Backup**, senza rete: vedi sotto.
+
+Se una corsa non è più su NocoDB (eliminata sul telefono) l'app chiede se toglierla anche dal PC.
+
 Il file si salva dal telefono (Impostazioni → Dati → *Salva backup*) e si apre sul PC. Aprendone
 uno più recente arrivano le corse nuove e le modifiche (note, sforzo, scarpe). Se sul PC ci sono
 corse assenti dal backup, l'app chiede se toglierle: non cancella mai da sola. La copia del PC è in
@@ -160,8 +169,9 @@ Le corse sono riconosciute dall'`uuid`: modificare una corsa aggiorna la
 riga, reinstallare l'app non crea doppioni. Punti e parziali si inviano una
 volta (a blocchi di 100, il massimo di NocoDB) e si rifanno da capo solo se
 su NocoDB sono incompleti. Al primo collegamento, e quando l'app inizia a
-inviare dati nuovi, si ricontrolla tutto lo storico. Invio solo dal telefono
-verso NocoDB; cancellare una corsa nell'app non la cancella su NocoDB.
+inviare dati nuovi, si ricontrolla tutto lo storico. Il telefono invia soltanto,
+il PC scarica soltanto. Eliminare una corsa sul telefono la elimina anche da
+NocoDB, con punti e parziali.
 Il token è salvato nel portachiavi del sistema (flutter_secure_storage).
 
 Prova contro un NocoDB vero (es. `docker run -p 18080:8080 nocodb/nocodb`):
