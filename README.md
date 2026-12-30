@@ -1,221 +1,216 @@
-# Orma
+<p align="center"><img src="site/icon.svg" width="88" alt="Orma icon"></p>
+<h1 align="center">Orma</h1>
+<p align="center">A minimal running app for personal use (Android and iOS, no store).<br>Records route, speed and time with GPS. No account, no social features, no data collection.</p>
 
-App di corsa minimal, per uso personale (Android e iOS, niente store).
-Registra percorso, velocità e tempo col GPS. Niente account, niente social, nessuna raccolta di dati.
+<p align="center">
+  <img src="site/img/en-live.webp" width="200" alt="A run in progress">
+  <img src="site/img/en-history.webp" width="200" alt="Run history">
+  <img src="site/img/en-paris.webp" width="200" alt="Details of one run">
+</p>
+<p align="center"><img src="site/img/en-berlin.webp" width="640" alt="Comparing three runs on the desktop"></p>
+<p align="center"><sub>Screenshots use invented runs on streets drawn from OpenStreetMap data (© OpenStreetMap contributors).</sub></p>
 
-Non si distribuiscono eseguibili: chi vuole provarla la compila dal codice.
-[Come calcola i numeri](site/calcoli.html) · [Privacy](site/privacy.html) ·
-[Licenza MIT](LICENSE) · [Materiale di terzi](THIRD_PARTY.md)
+Only the source code is distributed: to try the app, build it yourself.
+[How it computes the numbers](site/en/how-it-works.html) · [Privacy](site/en/privacy.html) ·
+[MIT license](LICENSE) · [Third-party material](THIRD_PARTY.md)
 
-## Comandi
+The interface is available in English and Italian. Code comments are mostly in Italian.
 
-Flutter non è nel `PATH`: usa il percorso completo oppure aggiungi
-`export PATH=$HOME/development/flutter/bin:$PATH` a `~/.zshrc`.
+## Commands
+
+With Flutter on your `PATH`:
 
 ```sh
 flutter pub get
-flutter gen-l10n            # rigenera le traduzioni dopo aver modificato lib/l10n/*.arb
+flutter gen-l10n            # regenerate translations after editing lib/l10n/*.arb
 flutter analyze
 flutter test
-flutter run --release       # installa e avvia sul telefono collegato
+flutter run --release       # install and start on the connected phone
 ```
 
-## Orma su PC (Linux)
+## Orma on a PC (Linux)
 
-Stesso progetto, avvio separato (`lib/main_desktop.dart`): consulta una copia delle corse in
-**sola lettura**. Non registra, non modifica e non invia niente a NocoDB.
+Same project, separate entry point (`lib/main_desktop.dart`): it browses a **read-only** copy of your
+runs. It does not record, edit or send anything to NocoDB.
 
 ```sh
 flutter build linux --release -t lib/main_desktop.dart
 build/linux/x64/release/bundle/orma [backup.db]
 ```
 
-Elenco a sinistra, corsa a destra, con mappa, grafici e parziali collegati tra loro:
+List on the left, run on the right, with linked map, charts and splits:
 
-- **Mouse** su mappa o grafici: dati del punto (ritmo, battito, cadenza, quota, ora).
-- **Trascinare** su un grafico, o clic su un parziale: numeri di quel tratto. Esc lo toglie.
-- **Rotellina** sui grafici: ingrandisce attorno al mouse; **Maiusc + rotellina**, o due dita in
-  orizzontale sul touchpad, scorre. *Tutto* o Esc tornano alla corsa intera.
-- **Grigi o colori**: a colori, dall'azzurro (basso, lento) al viola (alto, forte), con la stessa
-  scala su mappa e grafici.
-- **Traccia sfumata** per ritmo, battito, cadenza o quota (in grigi: più chiaro = più alto).
-- **Lunghezza del passo** (da un piede all'altro): distanza diviso passi, quindi solo per le corse
-  con la cadenza.
-- **Prima e seconda metà**, esclusi i primi 2 minuti: dice se rallenti e se dipende dal passo o
-  dalla cadenza, ma solo quando distanza e velocità GPS concordano.
-- **Frecce** su/giù per cambiare corsa; **Ctrl+clic** (o tasto destro) per confrontarne fino a 4.
+- **Mouse** over the map or charts: data at that point (pace, heart rate, cadence, altitude, clock).
+- **Drag** on a chart, or click a split: numbers for that section. Esc clears it.
+- **Wheel** on the charts: zoom around the mouse; **Shift + wheel**, or two fingers sideways on the
+  touchpad, scrolls. *All* or Esc goes back to the whole run.
+- **Greys or colours**: in colour, from light blue (low, slow) to purple (high, fast), with the same
+  scale on map and charts.
+- **Shaded track** by pace, heart rate, cadence or altitude (in greys: lighter = higher).
+- **Step length** (one foot to the other): distance divided by steps, so only for runs with cadence.
+- **First and second half**, excluding the first 2 minutes: tells whether you slow down and whether
+  that comes from step length or cadence, but only when distance and GPS speed agree.
+- **Up/down arrows** change run; **Ctrl+click** (or right click) compares up to 4.
 
-Nel **confronto** mappa, grafici sovrapposti e numeri stanno insieme: il mouse su un grafico o
-vicino a una traccia mostra dov'era ogni corsa a quella distanza (o a quel tempo), e trascinando
-si hanno le medie di ciascuna nel tratto. A colori ogni corsa ha il suo; in grigi si distinguono
-per tono e tratteggio.
+In a **comparison**, map, overlaid charts and numbers sit together: the mouse on a chart or near a
+track shows where each run was at that distance (or time), and dragging gives the averages of each
+run in that section. In colour each run has its own; in greys they differ by tone and dashes.
 
-Le corse arrivano in due modi:
+Runs arrive in two ways:
 
-- **NocoDB**: Impostazioni → SINCRONIZZAZIONE, con lo stesso indirizzo, base e tabella del telefono.
-  Scarica all'avvio e con F5, facendo solo letture. Il token sta in
-  `~/.local/share/it.mttbrbr.orma/nocodb_token`, leggibile solo dall'utente.
-- **Backup**, senza rete: vedi sotto.
+- **NocoDB**: Settings → sync section, with the same address, base and table as on the phone.
+  Downloads at start and with F5, using reads only. The token is in
+  `~/.local/share/it.mttbrbr.orma/nocodb_token`, readable only by the user.
+- **Backup**, without a network: see below.
 
-Se una corsa non è più su NocoDB (eliminata sul telefono) l'app chiede se toglierla anche dal PC.
+If a run is no longer on NocoDB (deleted on the phone) the app asks whether to remove it from the PC.
 
-Il file si salva dal telefono (Impostazioni → Dati → *Salva backup*) e si apre sul PC. Aprendone
-uno più recente arrivano le corse nuove e le modifiche (note, sforzo, scarpe). Se sul PC ci sono
-corse assenti dal backup, l'app chiede se toglierle: non cancella mai da sola. La copia del PC è in
-`~/.local/share/it.mttbrbr.orma/orma.db`. Usa la libreria SQLite del sistema (`hooks` in
-`pubspec.yaml`), così l'APK non ne contiene una in più.
+Save the file on the phone (Settings → Data → *Save backup*) and open it on the PC. Opening a newer
+one brings in new runs and edits (notes, effort, shoes). If the PC has runs missing from the backup,
+the app asks whether to remove them: it never deletes on its own. The PC copy is
+`~/.local/share/it.mttbrbr.orma/orma.db`. It uses the system SQLite library (`hooks` in
+`pubspec.yaml`), so the APK does not carry an extra one.
 
-## Struttura
+## Structure
 
 ```
 lib/
-  main.dart, app.dart        avvio, tema, lingua
-  main_desktop.dart          avvio su PC (sola lettura)
-  core/                      tema B/N, animazioni, formattazione, geometria (haversine,
-                             media mobile della velocità, parziali), vibrazioni
-  data/                      modelli, SQLite (sqflite) con migrazioni, impostazioni,
-                             interfaccia di sync (vuota)
+  main.dart, app.dart        start-up, theme, language
+  main_desktop.dart          PC start-up (read-only)
+  main_demo.dart             browser demo with invented runs
+  core/                      black/white theme, animations, formatting, geometry (haversine,
+                             moving average of speed, splits), vibration
+  data/                      models, SQLite (sqflite) with migrations, settings, sync
   services/
-    location/                geolocator (foreground service / background iOS), permessi,
-                             GpsHub (unico proprietario dello stream GPS)
-    recording/               RunSession (logica pura: filtro GPS, auto-pausa, parziali)
-                             e RunRecorder (timer, salvataggio periodico, voce)
-    voice/                   avvisi vocali (flutter_tts)
-    map/                     sorgente delle tile (CARTO dark_nolabels + cache su disco)
-    export/                  GPX e CSV
-  features/                  run (corsa e "colpo d'occhio"), history, compare, settings, export
-  shared/                    mappa, traccia su nero, grafici, pulsante "tieni premuto"
-design/icon_preview.html     proposte di icona
+    location/                geolocator (foreground service / iOS background), permissions,
+                             GpsHub (sole owner of the GPS stream)
+    recording/               RunSession (pure logic: GPS filter, auto-pause, splits)
+                             and RunRecorder (timer, periodic saving, voice)
+    voice/                   voice prompts (flutter_tts)
+    map/                     tile source (CARTO dark_nolabels + disk cache)
+    export/                  GPX and CSV
+  features/                  run (run and glance view), history, compare, settings, export
+  shared/                    map, track on black, charts, hold-to-press button
+design/icon_preview.html     icon proposals
 ```
 
-## Non perdere i dati
+## Not losing data
 
-- **Firma**: Android installa un aggiornamento solo se è firmato con la stessa chiave
-  dell'app già installata; altrimenti bisogna disinstallare e le corse si perdono.
-  La chiave è `~/.config/orma/orma-signing.keystore` (copia della chiave di debug con cui
-  è stata installata la prima versione), indicata in `android/key.properties` (fuori da git).
-  **Tienine una copia fuori da questo PC** e non sostituirla mai.
-  Su un altro PC: copia il keystore e ricrea `android/key.properties`:
+- **Signing**: Android installs an update only if it is signed with the same key as the installed
+  app; otherwise you must uninstall and the runs are lost. Create your own keystore, **keep a copy
+  outside your PC** and never replace it. Point to it in `android/key.properties`, which Git ignores:
   ```properties
-  storeFile=/percorso/orma-signing.keystore
-  storePassword=android
-  keyAlias=androiddebugkey
-  keyPassword=android
+  storeFile=/path/to/your.keystore
+  storePassword=<store password>
+  keyAlias=<key alias>
+  keyPassword=<key password>
   ```
-- **Migrazioni**: lo schema si aggiorna con `OrmaDatabase._migrate` senza toccare i dati.
-  Prima di ogni migrazione l'app salva `orma-pre-vN.db` accanto al database.
-- **Backup**: Impostazioni → Dati → *Salva backup* scrive un file `.db` dove vuoi (Drive,
-  Download…). *Ripristina* aggiunge solo le corse mancanti e non cancella mai niente.
+- **Migrations**: the schema is updated by `OrmaDatabase._migrate` without touching the data. Before
+  each migration the app saves `orma-pre-vN.db` next to the database.
+- **Backup**: Settings → Data → *Save backup* writes a `.db` file wherever you want (Drive,
+  Downloads…). *Restore* only adds missing runs and never deletes anything.
 
-## Scelte tecniche
+## Technical choices
 
-- **Ritmo attuale**: velocità Doppler del GPS, media mobile sugli ultimi ~12 s; i fix con
-  accuratezza > 20 m vengono ignorati. Ritmo medio e parziali vengono dalla distanza filtrata
-  e dal tempo in movimento.
-- **Filtro GPS**: scarta i fix con accuratezza > 20 m, quelli fuori ordine e i salti oltre
-  ~12 m/s (al netto dell'incertezza). Da fermi il "tremolio" non accumula distanza.
-- **Pausa automatica**: in pausa sotto 1,0 m/s per ~6 s, riparte sopra 1,5 m/s dopo ~2 s.
-  I secondi da fermo prima della pausa vengono tolti dal tempo, quelli di ripartenza riaggiunti.
-- **Schermo spento**: Android usa il foreground service di geolocator (notifica + wakelock
-  della CPU), iOS i background location updates. Basta il permesso "Mentre usi l'app".
-- **Telefono bloccato**: se durante la corsa c'era Orma aperta, sopra il blocco restano ritmo,
-  distanza, tempo, cadenza e battito colorato secondo la zona, senza pulsanti (`lock_view.dart`,
-  `LockScreen.kt`). Con un'altra app davanti ci sono gli stessi tre numeri nella notifica
-  (`run_notification.dart`, `RunNotification.kt`).
-- **Recupero**: la corsa viene salvata ogni 10 s. Se il sistema chiude l'app, al riavvio si
-  può riprendere, salvare o eliminare.
-- **Mappa**: dal 1° dicembre 2026 CARTO richiede una chiave API (gratuita per uso personale,
-  fino a 5 milioni di tile al mese: <https://carto.com/basemaps/apikey>). Si inserisce in
-  Impostazioni → Mappa, oppure in build con `--dart-define=CARTO_KEY=...`. Senza chiave la mappa
-  mostra solo la traccia su nero. Le tile viste restano in cache (fino a 600 MB) per 30 giorni, il massimo
-  ammesso da CARTO; all'avvio l'app cancella le più vecchie, e tutte se si toglie la chiave.
-- **Icona**: sorgenti in `assets/icon/` (dal disegno `design/icons/12-piede-salto.svg`),
-  rigenerate con `dart run flutter_launcher_icons`. Il primo piano Android è ingrandito perché
-  il generatore aggiunge un margine del 16%.
+- **Current pace**: GPS Doppler speed, moving average over the last ~12 s; fixes with accuracy
+  > 20 m are ignored. Average pace and splits come from the filtered distance and moving time.
+- **GPS filter**: drops fixes with accuracy > 20 m, out-of-order ones and jumps above ~12 m/s (net of
+  uncertainty). Jitter while standing still does not add distance.
+- **Auto-pause**: pauses below 1.0 m/s for ~6 s, resumes above 1.5 m/s after ~2 s. Seconds spent
+  still before the pause are removed from the time, those at restart are added back.
+- **Screen off**: Android uses geolocator's foreground service (notification + CPU wakelock), iOS
+  uses background location updates. The "While using the app" permission is enough.
+- **Locked phone**: if Orma was open during the run, pace, distance, time, cadence and zone-coloured
+  heart rate stay above the lock screen, without buttons (`lock_view.dart`, `LockScreen.kt`). With
+  another app in front, the notification shows the main numbers (`run_notification.dart`,
+  `RunNotification.kt`).
+- **Recovery**: the run is saved every 10 s. If the system closes the app, at restart you can resume,
+  save or delete it.
+- **Map**: from 1 December 2026 CARTO requires an API key (free for personal use up to 5 million
+  tiles a month: <https://carto.com/basemaps/apikey>). Enter it in Settings → Map, or at build time
+  with `--dart-define=CARTO_KEY=...`. Without a key the map only shows the track on black. Viewed
+  tiles stay cached (up to 600 MB) for 30 days, the maximum CARTO allows; at start the app deletes
+  older ones, and all of them if the key is removed.
+- **Icon**: sources in `assets/icon/` (from `design/icons/12-piede-salto.svg`), regenerated with
+  `dart run flutter_launcher_icons`. The Android foreground is enlarged because the generator adds a
+  16% margin.
 
-## Statistiche
+## Statistics
 
-- **Riepilogo**: settimana (da lunedì) e mese in corso, km delle ultime 12 settimane.
-- **Record**: miglior tempo su 1, 5, 10 km, mezza e maratona, anche dentro una corsa più
-  lunga (finestra scorrevole sul tempo in movimento, tabella `efforts` calcolata in modo
-  pigro). Per le corse senza traccia si usano i parziali per km. Avviso vocale in corsa.
-- **Dislivello**: quota GPS (MSL su Android 14+) smussata su ±40 m, conteggio con isteresi
-  di 3 m.
-- **Fascia cardio**: profilo Bluetooth standard Heart Rate (0x180D/0x2A37), quindi Polar,
-  Coospo, Garmin, Wahoo… (`flutter_blue_plus` 1.34, BSD: la 2.x va in conflitto con
-  `wakelock_plus` per `dbus`). Collegata con l'app in primo piano o durante la corsa, si
-  ricollega da sola. Battito salvato nei punti (`points.hr`), zone da % della FC massima,
-  esportato nel GPX con l'estensione Garmin.
-- **Cadenza**: passi al minuto sugli ultimi ~10 s dal sensore di passi del telefono
-  (`TYPE_STEP_DETECTOR`, `StepStream.kt`; permesso "Attività fisica"). Attivo solo durante la
-  corsa, salvata nei punti (`points.cad`). Senza permesso la corsa si registra comunque.
-  Solo Android per ora.
+- **Summary**: current week (from Monday) and month, km over the last 12 weeks.
+- **Records**: best time over 1, 5, 10 km, half and full marathon, also inside a longer run (sliding
+  window over moving time, `efforts` table computed lazily). Runs without a track use the km splits.
+  Voice prompt during the run.
+- **Elevation**: GPS altitude (MSL on Android 14+) smoothed over ±40 m, counted with 3 m hysteresis.
+- **Heart rate strap**: standard Bluetooth Heart Rate profile (0x180D/0x2A37), so Polar, Coospo,
+  Garmin, Wahoo… (`flutter_blue_plus` 1.34, BSD: 2.x conflicts with `wakelock_plus` over `dbus`).
+  Connected with the app in the foreground or during a run, it reconnects by itself. Heart rate is
+  saved in the points (`points.hr`), zones are % of max HR, and it is exported to GPX with the Garmin
+  extension.
+- **Cadence**: steps per minute over the last ~10 s from the phone's step sensor
+  (`TYPE_STEP_DETECTOR`, `StepStream.kt`; "Physical activity" permission). Active only during a run,
+  saved in the points (`points.cad`). Without the permission the run is still recorded. Android only
+  for now.
 
-## Pronto per le aggiunte future
+## Ready for future additions
 
-- **Sync NocoDB**: `data/sync/sync_service.dart` (interfaccia). Lo schema ha già `uuid`,
-  `updated_at`, `synced_at`, `remote_id`; il repository ha `listUnsynced()` / `markSynced()`.
-  Basta aggiungere `flutter_secure_storage` per URL e token, più un'implementazione REST.
-- **Mappa PMTiles offline**: implementare `MapTileSource` (`services/map/map_tile_source.dart`)
-  e sostituirla in `mapTileSourceProvider`.
-- **Percorsi simili**: ogni corsa salva partenza, arrivo e riquadro geografico (indici per
-  filtrare i candidati prima di confrontare le tracce).
+- **Offline PMTiles map**: implement `MapTileSource` (`services/map/map_tile_source.dart`) and
+  replace it in `mapTileSourceProvider`.
+- **Similar routes**: every run stores start, finish and bounding box (indexed to filter candidates
+  before comparing tracks).
 
-## Note
+## Notes
 
-- `compileSdk = 37` (richiesto da permission_handler 13); il target resta quello di Flutter.
-- `geolocator` è fermo alla 14.0.1: la 14.2.0 va in conflitto con `wakelock_plus` (dbus, solo Linux).
-- iOS è configurato (Info.plist, testi dei permessi IT/EN, background `location` e `audio`),
-  ma va compilato su un Mac con Xcode.
-- Mappa: © OpenStreetMap contributors © CARTO.
+- `compileSdk = 37` (required by permission_handler 13); the target stays Flutter's own.
+- `geolocator` is held at 14.0.1: 14.2.0 conflicts with `wakelock_plus` (dbus, Linux only).
+- iOS is configured (Info.plist, IT/EN permission texts, `location` and `audio` background modes) but
+  must be built on a Mac with Xcode.
+- Map: © OpenStreetMap contributors © CARTO.
 
-## Sincronizzazione con NocoDB
+## Syncing with NocoDB
 
-Impostazioni → SINCRONIZZAZIONE: indirizzo del proprio NocoDB, token API
-(Account → Tokens), base e nome della tabella delle corse (predefinito
-"Orma corse"). Orma crea le tabelle se mancano, o aggiunge solo le colonne
-mancanti:
+In Settings, sync section: the address of your own NocoDB, an API token (Account → Tokens), the base
+and the name of the runs table (default "Orma corse"). Orma creates missing tables, or adds only the
+missing columns. Table names are in Italian:
 
-| Tabella | Una riga per | Collegamento |
+| Table | One row per | Link |
 |---|---|---|
-| Orma corse | corsa (riepilogo, ritmo, battito e zone, cadenza, dislivello, sforzo, nota, scarpe, polilinea) | `uuid` |
-| Orma punti | punto GPS (tempo, posizione, quota, velocità, battito, cadenza, precisione, tratto) | `run_uuid` |
-| Orma parziali | km (tempo, ritmo, battito medio, dislivello) | `run_uuid` |
-| Orma scarpe | paio (km totali, soglia, ritirate) | `shoe_id` |
+| Orma corse | run (summary, pace, heart rate and zones, cadence, elevation, effort, note, shoes, polyline) | `uuid` |
+| Orma punti | GPS point (time, position, altitude, speed, heart rate, cadence, accuracy, segment) | `run_uuid` |
+| Orma parziali | km split (time, pace, average heart rate, elevation) | `run_uuid` |
+| Orma scarpe | pair of shoes (total km, threshold, retired) | `shoe_id` |
 
-Le corse sono riconosciute dall'`uuid`: modificare una corsa aggiorna la
-riga, reinstallare l'app non crea doppioni. Punti e parziali si inviano una
-volta (a blocchi di 100, il massimo di NocoDB) e si rifanno da capo solo se
-su NocoDB sono incompleti. Al primo collegamento, e quando l'app inizia a
-inviare dati nuovi, si ricontrolla tutto lo storico. Il telefono invia soltanto,
-il PC scarica soltanto. Eliminare una corsa sul telefono la elimina anche da
-NocoDB, con punti e parziali.
-Il token è salvato nel portachiavi del sistema (flutter_secure_storage).
+Runs are recognised by `uuid`: editing a run updates its row, and reinstalling the app creates no
+duplicates. Points and splits are sent once (in blocks of 100, NocoDB's maximum) and redone from
+scratch only if incomplete on NocoDB. On the first connection, and when the app starts sending new
+data, the whole history is checked again. The phone only sends, the PC only downloads. Deleting a run
+on the phone also deletes it from NocoDB, with its points and splits. The phone keeps the token in
+the system keychain (flutter_secure_storage).
 
-Prova contro un NocoDB vero (es. `docker run -p 18080:8080 nocodb/nocodb`):
+To test against a real NocoDB (for example `docker run -p 18080:8080 nocodb/nocodb`):
 
 ```sh
 ORMA_NOCODB_URL=http://localhost:18080 ORMA_NOCODB_TOKEN=… flutter test test/services/sync
 ```
 
-## Sito
+## Website
 
-HTML e CSS semplici in `site/` (italiano, e inglese in `site/en/`), senza risorse esterne. A ogni
-push su `main` che tocca il sito o l'app, `.github/workflows/site.yml` compila la demo e pubblica
-tutto su GitHub Pages. Per vederlo in locale: `python3 -m http.server -d site`.
+Plain HTML and CSS in `site/` (Italian, with English in `site/en/`), no external resources. Every push
+to `main` that touches the site or the app makes `.github/workflows/site.yml` build the demo and
+publish everything on GitHub Pages. To view it locally: `python3 -m http.server -d site`.
 
-La **demo** (`/demo`) è la versione per PC compilata per il browser (`lib/main_demo.dart`, pagina in
-`web/`), con corse e strade in `web/data/`. Non usa rete, file o memoria del browser.
+The **demo** (`/demo`) is the PC version compiled for the browser (`lib/main_demo.dart`, page in
+`web/`), with runs and streets in `web/data/`. It uses no network, files or browser storage.
 
 ```sh
 flutter build web --release -t lib/main_demo.dart --no-web-resources-cdn -o site/demo
 ```
 
-Le schermate usano percorsi e dati inventati, su strade disegnate dai dati di OpenStreetMap:
-non metterci corse vere né mappe CARTO. Se cambia ciò che l'app salva o invia, aggiorna la
-pagina sulla privacy in entrambe le lingue.
+Screenshots use invented routes and data on streets drawn from OpenStreetMap data: never put real
+runs or CARTO maps there. If what the app stores or sends changes, update the privacy page in both
+languages.
 
-## Licenza
+## License
 
-Codice sotto licenza [MIT](LICENSE). Mappe, carattere e librerie hanno le proprie licenze:
-vedi [THIRD_PARTY.md](THIRD_PARTY.md).
+Code under the [MIT](LICENSE) license. Maps, typeface and libraries have their own licences: see
+[THIRD_PARTY.md](THIRD_PARTY.md).
