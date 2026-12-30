@@ -30,12 +30,21 @@ Elenco a sinistra, corsa a destra, con mappa, grafici e parziali collegati tra l
 
 - **Mouse** su mappa o grafici: dati del punto (ritmo, battito, cadenza, quota, ora).
 - **Trascinare** su un grafico, o clic su un parziale: numeri di quel tratto. Esc lo toglie.
-- **Traccia sfumata** per ritmo, battito, cadenza o quota (più chiaro = più alto).
+- **Rotellina** sui grafici: ingrandisce attorno al mouse; **Maiusc + rotellina**, o due dita in
+  orizzontale sul touchpad, scorre. *Tutto* o Esc tornano alla corsa intera.
+- **Grigi o colori**: a colori, dall'azzurro (basso, lento) al viola (alto, forte), con la stessa
+  scala su mappa e grafici.
+- **Traccia sfumata** per ritmo, battito, cadenza o quota (in grigi: più chiaro = più alto).
 - **Lunghezza del passo** (da un piede all'altro): distanza diviso passi, quindi solo per le corse
   con la cadenza.
 - **Prima e seconda metà**, esclusi i primi 2 minuti: dice se rallenti e se dipende dal passo o
   dalla cadenza, ma solo quando distanza e velocità GPS concordano.
 - **Frecce** su/giù per cambiare corsa; **Ctrl+clic** (o tasto destro) per confrontarne fino a 4.
+
+Nel **confronto** mappa, grafici sovrapposti e numeri stanno insieme: il mouse su un grafico o
+vicino a una traccia mostra dov'era ogni corsa a quella distanza (o a quel tempo), e trascinando
+si hanno le medie di ciascuna nel tratto. A colori ogni corsa ha il suo; in grigi si distinguono
+per tono e tratteggio.
 
 Le corse arrivano in due modi:
 
