@@ -141,18 +141,6 @@ class MapButtons extends StatelessWidget {
   }
 }
 
-/// Fonte delle mappe, in basso a sinistra.
-class MapAttribution extends StatelessWidget {
-  const MapAttribution(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: Text(text, style: OrmaText.label.copyWith(fontSize: 10, letterSpacing: 0.3, color: OrmaColors.grey)),
-      );
-}
-
 /// Mappa sopra, grafici sotto, numeri a destra; in una finestra piccola
 /// tutto in colonna, a scorrimento.
 class ExplorerLayout extends StatelessWidget {

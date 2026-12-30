@@ -9,7 +9,9 @@ import '../../core/format/formatters.dart';
 import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../shared/widgets/map_attribution.dart';
 import '../../shared/widgets/orma_map.dart';
+import '../../shared/widgets/still_paint.dart';
 import 'desktop_controls.dart';
 import 'explorer_state.dart';
 import 'palette.dart';
@@ -101,7 +103,7 @@ class _ExplorerMapState extends ConsumerState<ExplorerMap> {
             top: 12,
             child: MapButtons(onZoom: _zoom, onFit: () => _controller.fitCamera(_fit(widget.focus.section.value))),
           ),
-          Positioned(left: 6, bottom: 4, child: MapAttribution(source.attribution)),
+          Positioned(left: 6, bottom: 0, child: MapAttribution(source.attribution)),
         ],
       ),
     );
@@ -129,13 +131,16 @@ class _TrackLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.expand(
-        child: CustomPaint(painter: _TrackPainter(MapCamera.of(context), data, latLng, shade, palette, focus)),
+        child: StillPaint(
+          painter: _TrackPainter(MapCamera.of(context), data, latLng, shade, palette, focus),
+          repaint: focus.changesTrack,
+        ),
       );
 }
 
 class _TrackPainter extends CustomPainter {
   _TrackPainter(this.camera, this.data, this.latLng, this.shade, this.palette, this.focus)
-      : super(repaint: Listenable.merge([focus.section, focus.peek]));
+      : super(repaint: focus.changesTrack);
 
   final MapCamera camera;
   final TrackData data;

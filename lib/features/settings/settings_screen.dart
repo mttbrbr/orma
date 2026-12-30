@@ -16,6 +16,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/location/location_source.dart';
 import '../../services/recording/run_recorder.dart';
 import '../../services/voice/voice_coach.dart';
+import '../../shared/widgets/map_attribution.dart';
 import '../shoes/shoes_screen.dart';
 import '../sync/nocodb_screen.dart';
 import 'backup_actions.dart';
@@ -249,10 +250,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           _Label(l.about),
           Text(l.aboutText, style: OrmaText.body.copyWith(color: OrmaColors.grey)),
           const SizedBox(height: 8),
-          Text(
-            l.mapAttribution,
-            style: OrmaText.label.copyWith(color: OrmaColors.grey, fontSize: 12, letterSpacing: 0.5),
-          ),
+          MapAttribution(l.mapAttribution, fontSize: 12),
         ],
       ),
     );

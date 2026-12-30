@@ -1,6 +1,8 @@
 import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'tile_cache.dart';
+
 /// Sorgente dello sfondo della mappa.
 ///
 /// Oggi: tile raster CARTO con cache su disco. In futuro si può
@@ -24,15 +26,15 @@ abstract interface class MapTileSource {
 /// "API KEY REQUIRED": in quel caso non carichiamo nulla e resta il nero
 /// con la traccia.
 ///
-/// Le tile già viste restano su disco: `overrideFreshAge` lungo fa sì che
-/// senza rete vengano comunque usate (flutter_map scarta le tile scadute
-/// se il server non risponde).
+/// Le tile già viste restano su disco per 30 giorni, il massimo ammesso da
+/// CARTO, e in quel tempo si usano anche senza rete. [TileCache] cancella
+/// all'avvio quelle più vecchie.
 class CartoDarkTileSource implements MapTileSource {
   CartoDarkTileSource({required this.apiKey, String? cacheDirectory})
       : _caching = BuiltInMapCachingProvider.getOrCreateInstance(
           cacheDirectory: cacheDirectory,
           maxCacheSize: 600 * 1024 * 1024,
-          overrideFreshAge: const Duration(days: 365),
+          overrideFreshAge: TileCache.maxAge,
         );
 
   final String apiKey;

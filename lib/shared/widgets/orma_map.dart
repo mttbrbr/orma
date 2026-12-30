@@ -10,6 +10,7 @@ import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/map/map_tile_source.dart';
 import '../route_geometry.dart';
+import 'map_attribution.dart';
 
 /// Directory della cache delle tile (impostata in `main`).
 final tileCacheDirProvider = Provider<String?>((ref) => null);
@@ -140,17 +141,8 @@ class _OrmaMapState extends ConsumerState<OrmaMap> {
         ),
         Positioned(
           left: 6,
-          bottom: 4,
-          child: IgnorePointer(
-            child: Text(
-              source.attribution,
-              style: OrmaText.label.copyWith(
-                fontSize: 10,
-                letterSpacing: 0.3,
-                color: OrmaColors.grey,
-              ),
-            ),
-          ),
+          bottom: 0,
+          child: MapAttribution(source.attribution, hold: widget.follow),
         ),
         if (widget.follow)
           Positioned(

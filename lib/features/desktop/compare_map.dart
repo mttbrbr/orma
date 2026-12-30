@@ -11,6 +11,7 @@ import '../../core/theme/orma_text.dart';
 import '../../data/models/run.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../shared/route_geometry.dart';
+import '../../shared/widgets/map_attribution.dart';
 import '../../shared/widgets/orma_map.dart';
 import '../compare/compare_table.dart';
 import 'chart_link.dart';
@@ -212,7 +213,7 @@ class _CompareMapState extends ConsumerState<CompareMap> {
               },
             ),
           ),
-          Positioned(left: 6, bottom: 4, child: MapAttribution(source.attribution)),
+          Positioned(left: 6, bottom: 0, child: MapAttribution(source.attribution)),
         ],
       ),
     );

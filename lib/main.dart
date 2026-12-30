@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'data/db/orma_database.dart';
 import 'data/providers.dart';
+import 'data/settings/settings_repository.dart';
+import 'services/map/tile_cache.dart';
 import 'shared/widgets/orma_map.dart';
 
 Future<void> main() async {
@@ -33,13 +35,17 @@ Future<void> main() async {
   // "API KEY REQUIRED": si scarta quella cache una volta sola.
   final oldTiles = Directory(p.join(support.path, 'tiles'));
   if (oldTiles.existsSync()) await oldTiles.delete(recursive: true);
+  final tiles = p.join(support.path, 'tiles_v2');
+  final cartoKey = SettingsRepository(prefs).load().cartoKey;
+  await TileCache.clean(tiles, hasKey: cartoKey.trim().isNotEmpty);
   runApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         databaseProvider.overrideWithValue(db),
-        // Cartella non svuotata dal sistema: le zone viste restano offline.
-        tileCacheDirProvider.overrideWithValue(p.join(support.path, 'tiles_v2')),
+        // Cartella non svuotata dal sistema: le zone viste di recente
+        // restano disponibili senza rete.
+        tileCacheDirProvider.overrideWithValue(tiles),
       ],
       child: const OrmaApp(),
     ),

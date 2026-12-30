@@ -21,6 +21,9 @@ class ExplorerFocus {
   /// Tratto evidenziato di passaggio (mouse su un parziale).
   final peek = ValueNotifier<TrackRange?>(null);
 
+  /// Ciò che cambia l'aspetto della traccia sulla mappa.
+  late final Listenable changesTrack = Listenable.merge([section, peek]);
+
   /// Parte dell'asse ingrandita nei grafici (null = tutta la corsa).
   final window = ValueNotifier<XWindow?>(null);
 
