@@ -10,6 +10,7 @@ import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/cadence/step_source.dart';
 import '../../services/heart_rate/heart_rate_monitor.dart';
+import '../../services/home/lock_bridge.dart';
 import '../../services/recording/run_recorder.dart';
 import '../../shared/route_geometry.dart';
 import '../../shared/widgets/route_painter.dart';
@@ -53,6 +54,8 @@ class _GlanceViewState extends ConsumerState<GlanceView> {
 
   @override
   Widget build(BuildContext context) {
+    // Sopra il blocco lo schermo si spegne da solo, per non restare acceso in tasca.
+    ref.listen(runLockedProvider, (_, locked) => _setWakelock(!locked));
     final s = ref.watch(runRecorderProvider);
     final display = ref.watch(speedDisplayProvider);
     final v = LiveValues(s, display, context);

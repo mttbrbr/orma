@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Palette di Orma: solo bianco, nero e pochi grigi.
 ///
 /// Nessun colore d'accento: lo stato (in corsa / in pausa) si comunica
-/// invertendo fondo e testo.
+/// invertendo fondo e testo. Unica eccezione in corsa: la zona del battito.
 abstract final class OrmaColors {
   static const black = Color(0xFF000000);
   static const white = Color(0xFFFFFFFF);
@@ -16,6 +16,16 @@ abstract final class OrmaColors {
 
   /// Grigio medio usato per la seconda traccia nel confronto giri.
   static const greyMid = Color(0xFF9A9A9A);
+
+  /// Fondo del battito nelle zone 1–5, con testo nero (stessi colori della
+  /// scala sul PC).
+  static const hrZones = [
+    Color(0xFF00B4FF), // azzurro
+    Color(0xFF00E676), // verde
+    Color(0xFFFFEA00), // giallo
+    Color(0xFFFF9100), // arancio
+    Color(0xFFFF1744), // rosso
+  ];
 }
 
 /// Coppia di colori fondo/primo piano, invertibile.

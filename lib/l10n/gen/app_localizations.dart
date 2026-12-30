@@ -1939,6 +1939,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'{count, plural, =1{1 corsa di questo PC non è più su NocoDB} other{{count} corse di questo PC non sono più su NocoDB}}: di solito perché eliminate sul telefono. Le togli anche da qui?'**
   String nocoGoneBody(int count);
+
+  /// No description provided for @lockPhone.
+  ///
+  /// In it, this message translates to:
+  /// **'TELEFONO BLOCCATO'**
+  String get lockPhone;
 }
 
 class _AppLocalizationsDelegate

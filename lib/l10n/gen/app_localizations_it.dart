@@ -1169,4 +1169,7 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0: di solito perché eliminate sul telefono. Le togli anche da qui?';
   }
+
+  @override
+  String get lockPhone => 'TELEFONO BLOCCATO';
 }

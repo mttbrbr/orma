@@ -100,18 +100,22 @@ List<List<num>> runDays(List<Run> runs, DateTime now) {
 /// Giorni dal 1/1/1970 della data (in UTC per evitare l'ora legale).
 int epochDay(DateTime local) => DateTime.utc(local.year, local.month, local.day).millisecondsSinceEpoch ~/ 86400000;
 
-/// Tiene aggiornato il widget a ogni cambio delle corse o della lingua.
-final homeWidgetSyncProvider = Provider<void>((ref) {
-  final bridge = ref.watch(homeBridgeProvider);
-  final language = ref.watch(settingsProvider.select((s) => s.language));
-  final locale = switch (language) {
+/// Lingua scelta, per i testi mostrati fuori dall'app (widget e notifica).
+final appLocaleProvider = Provider<Locale>(
+  (ref) => switch (ref.watch(settingsProvider.select((s) => s.language))) {
     AppLanguage.it => const Locale('it'),
     AppLanguage.en => const Locale('en'),
     AppLanguage.system => basicLocaleListResolution(
         WidgetsBinding.instance.platformDispatcher.locales,
         AppLocalizations.supportedLocales,
       ),
-  };
+  },
+);
+
+/// Tiene aggiornato il widget a ogni cambio delle corse o della lingua.
+final homeWidgetSyncProvider = Provider<void>((ref) {
+  final bridge = ref.watch(homeBridgeProvider);
+  final locale = ref.watch(appLocaleProvider);
   final l = lookupAppLocalizations(locale);
   ref.listen(runListProvider, (_, next) {
     final runs = next.value;

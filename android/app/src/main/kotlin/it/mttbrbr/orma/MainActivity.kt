@@ -8,6 +8,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
+    private var lock: LockScreen? = null
 
     /** Azione arrivata con l'avvio (scorciatoia), letta una volta da Dart. */
     private var pendingAction: String? = null
@@ -16,6 +17,8 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, StepStream.CHANNEL)
             .setStreamHandler(StepStream(applicationContext))
+        lock?.dispose()
+        lock = LockScreen(this, flutterEngine.dartExecutor.binaryMessenger)
         pendingAction = actionOf(intent)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).also {
             it.setMethodCallHandler { call, result ->
@@ -35,6 +38,22 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        lock?.refresh()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        lock?.refresh()
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        lock?.dispose()
+        lock = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     override fun onNewIntent(intent: Intent) {

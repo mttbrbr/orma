@@ -594,5 +594,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "lockPhone": "PHONE LOCKED"
 }

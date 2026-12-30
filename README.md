@@ -118,6 +118,10 @@ design/icon_preview.html     proposte di icona
   I secondi da fermo prima della pausa vengono tolti dal tempo, quelli di ripartenza riaggiunti.
 - **Schermo spento**: Android usa il foreground service di geolocator (notifica + wakelock
   della CPU), iOS i background location updates. Basta il permesso "Mentre usi l'app".
+- **Telefono bloccato**: se durante la corsa c'era Orma aperta, sopra il blocco restano ritmo,
+  distanza, tempo, cadenza e battito colorato secondo la zona, senza pulsanti (`lock_view.dart`,
+  `LockScreen.kt`). Con un'altra app davanti ci sono gli stessi tre numeri nella notifica
+  (`run_notification.dart`, `RunNotification.kt`).
 - **Recupero**: la corsa viene salvata ogni 10 s. Se il sistema chiude l'app, al riavvio si
   può riprendere, salvare o eliminare.
 - **Mappa**: dal 1° dicembre 2026 CARTO richiede una chiave API (gratuita per uso personale,

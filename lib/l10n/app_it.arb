@@ -681,5 +681,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "lockPhone": "TELEFONO BLOCCATO"
 }

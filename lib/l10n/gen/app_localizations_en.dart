@@ -1168,4 +1168,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0, usually because deleted on the phone. Remove here too?';
   }
+
+  @override
+  String get lockPhone => 'PHONE LOCKED';
 }
