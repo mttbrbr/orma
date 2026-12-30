@@ -10,13 +10,13 @@ import '../../data/models/run.dart';
 import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/sync/nocodb_controller.dart';
-import '../compare/compare_screen.dart';
 import '../export/export_actions.dart';
 import '../history/history_screen.dart';
 import '../history/history_summary.dart';
 import '../records/records_screen.dart';
 import '../settings/settings_screen.dart';
 import '../sync/nocodb_screen.dart';
+import 'compare_explorer.dart';
 import 'desktop_backup.dart';
 import 'run_explorer.dart';
 
@@ -203,7 +203,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
               const VerticalDivider(width: 1, color: OrmaColors.greyDark),
               Expanded(
                 child: chosen.length > 1
-                    ? CompareScreen(runIds: chosen)
+                    ? CompareExplorer(runIds: chosen)
                     : RunExplorer(
                         runId: chosen.single,
                         onOpen: _open,
