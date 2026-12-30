@@ -1038,7 +1038,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get zoomOut => 'Riduci';
 
   @override
-  String get chartsHint => 'TRASCINA SUI GRAFICI PER ANALIZZARE UN TRATTO';
+  String get chartsHint =>
+      'TRASCINA: TRATTO · ROTELLINA: ZOOM · MAIUSC + ROTELLINA: SCORRI';
+
+  @override
+  String get paletteGreys => 'GRIGI';
+
+  @override
+  String get paletteColors => 'COLORI';
+
+  @override
+  String get showAll => 'TUTTO';
 
   @override
   String get compareHint => 'CTRL + CLIC PER CONFRONTARE';

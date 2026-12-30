@@ -1,6 +1,3 @@
-import 'dart:math' as math;
-
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,8 +17,11 @@ import '../history/run_detail_screen.dart' show SplitTable;
 import '../history/run_journal.dart';
 import '../history/same_route_section.dart';
 import '../records/records_screen.dart' show RecordBadges;
+import 'chart_link.dart';
+import 'desktop_controls.dart';
 import 'explorer_map.dart';
 import 'explorer_state.dart';
+import 'palette.dart';
 import 'track_charts.dart';
 import 'track_data.dart';
 
@@ -62,31 +62,20 @@ class _Explorer extends ConsumerStatefulWidget {
   ConsumerState<_Explorer> createState() => _ExplorerState();
 }
 
-class _ExplorerState extends ConsumerState<_Explorer> {
+class _ExplorerState extends ConsumerState<_Explorer> with EscapeKey {
   final _focus = ExplorerFocus();
   late final _data = TrackData(widget.run.points ?? const []);
+  late final _link = RunLink(_data, _focus);
 
   bool get _hasTrack => _data.length > 1;
 
   @override
-  void initState() {
-    super.initState();
-    HardwareKeyboard.instance.addHandler(_onKey);
-  }
+  bool escape() => _focus.escape();
 
   @override
   void dispose() {
-    HardwareKeyboard.instance.removeHandler(_onKey);
     _focus.dispose();
     super.dispose();
-  }
-
-  /// Esc toglie la selezione del tratto.
-  bool _onKey(KeyEvent e) {
-    if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.escape) return false;
-    if (_focus.section.value == null) return false;
-    _focus.section.value = null;
-    return true;
   }
 
   /// Tratto coperto da un parziale.
@@ -101,59 +90,35 @@ class _ExplorerState extends ConsumerState<_Explorer> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final axis = ref.watch(explorerViewProvider.select((v) => v.axis));
+    final colors = ref.watch(paletteProvider) == DesktopPalette.rainbow;
+    // Lo zoom è in metri o in tempo: cambiando asse non vale più.
+    ref.listen(explorerViewProvider.select((v) => v.axis), (_, _) => _focus.window.value = null);
     final charts = _data.metrics.length;
-
-    final map = _hasTrack
-        ? ExplorerMap(data: _data, focus: _focus)
-        : Center(child: Text(l.noRoute, style: OrmaText.body.copyWith(color: OrmaColors.grey)));
-    final plots = TrackCharts(data: _data, focus: _focus, axis: axis);
-    final panel = _Panel(
-      run: widget.run,
-      data: _data,
-      focus: _focus,
-      splitRange: _splitRange,
-      onOpen: widget.onOpen,
-      onCompare: widget.onCompare,
-    );
 
     return Column(
       children: [
         _Header(run: widget.run, showAxis: charts > 0),
         const Divider(),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final wanted = charts * 104.0 + TrackCharts.axisHeight;
-              if (box.maxWidth < 760 || box.maxHeight < 520) {
-                // Finestra piccola: tutto in colonna, a scorrimento.
-                return ListView(
-                  children: [
-                    SizedBox(height: 340, child: map),
-                    if (charts > 0) SizedBox(height: wanted, child: plots),
-                    panel,
-                  ],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Expanded(child: map),
-                        if (charts > 0) ...[
-                          const Divider(),
-                          SizedBox(height: math.min(wanted, box.maxHeight * 0.55), child: plots),
-                          const _Hint(),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const VerticalDivider(width: 1, color: OrmaColors.greyDark),
-                  SizedBox(width: 320, child: SingleChildScrollView(child: panel)),
-                ],
-              );
-            },
+          child: ExplorerLayout(
+            map: _hasTrack
+                ? ExplorerMap(data: _data, focus: _focus)
+                : Center(child: Text(l.noRoute, style: OrmaText.body.copyWith(color: OrmaColors.grey))),
+            plots: TrackCharts(
+              series: [(data: _data, mark: singleMark)],
+              link: _link,
+              axis: axis,
+              byValue: colors,
+            ),
+            charts: charts,
+            panel: _Panel(
+              run: widget.run,
+              data: _data,
+              focus: _focus,
+              splitRange: _splitRange,
+              onOpen: widget.onOpen,
+              onCompare: widget.onCompare,
+            ),
           ),
         ),
       ],
@@ -161,34 +126,16 @@ class _ExplorerState extends ConsumerState<_Explorer> {
   }
 }
 
-class _Hint extends StatelessWidget {
-  const _Hint();
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(TrackCharts.gutter, 2, 12, 8),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            AppLocalizations.of(context).chartsHint,
-            style: OrmaText.label.copyWith(fontSize: 11, color: const Color(0xFF6A6A6A)),
-          ),
-        ),
-      );
-}
-
 /// Data e ora della corsa, asse dei grafici, esportazione.
-class _Header extends ConsumerWidget {
+class _Header extends StatelessWidget {
   const _Header({required this.run, required this.showAxis});
 
   final Run run;
   final bool showAxis;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
+  Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final axis = ref.watch(explorerViewProvider.select((v) => v.axis));
     return SizedBox(
       height: 56,
       child: Padding(
@@ -202,16 +149,9 @@ class _Header extends ConsumerWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (showAxis)
-              for (final (a, label) in [(TrackAxis.distance, l.distance), (TrackAxis.time, l.time)])
-                TextButton(
-                  onPressed: () => ref.read(explorerViewProvider.notifier).setAxis(a),
-                  style: TextButton.styleFrom(
-                    foregroundColor: a == axis ? OrmaColors.white : OrmaColors.grey,
-                    textStyle: OrmaText.label.copyWith(fontSize: 13),
-                  ),
-                  child: Text(label),
-                ),
+            if (showAxis) const AxisToggle(),
+            const SizedBox(width: 4),
+            const PaletteToggle(),
             const SizedBox(width: 4),
             ExportMenu(run: run),
           ],

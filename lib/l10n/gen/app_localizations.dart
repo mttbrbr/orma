@@ -1733,8 +1733,26 @@ abstract class AppLocalizations {
   /// No description provided for @chartsHint.
   ///
   /// In it, this message translates to:
-  /// **'TRASCINA SUI GRAFICI PER ANALIZZARE UN TRATTO'**
+  /// **'TRASCINA: TRATTO · ROTELLINA: ZOOM · MAIUSC + ROTELLINA: SCORRI'**
   String get chartsHint;
+
+  /// No description provided for @paletteGreys.
+  ///
+  /// In it, this message translates to:
+  /// **'GRIGI'**
+  String get paletteGreys;
+
+  /// No description provided for @paletteColors.
+  ///
+  /// In it, this message translates to:
+  /// **'COLORI'**
+  String get paletteColors;
+
+  /// No description provided for @showAll.
+  ///
+  /// In it, this message translates to:
+  /// **'TUTTO'**
+  String get showAll;
 
   /// No description provided for @compareHint.
   ///

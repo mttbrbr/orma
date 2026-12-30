@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/format/formatters.dart';
 import '../../core/geo/geo_math.dart';
+import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'chart_window.dart';
+import 'palette.dart';
 import 'track_data.dart';
 
 /// Cosa si sta guardando, condiviso tra mappa, grafici e parziali: chi
@@ -18,7 +21,23 @@ class ExplorerFocus {
   /// Tratto evidenziato di passaggio (mouse su un parziale).
   final peek = ValueNotifier<TrackRange?>(null);
 
+  /// Parte dell'asse ingrandita nei grafici (null = tutta la corsa).
+  final window = ValueNotifier<XWindow?>(null);
+
+  /// Esc: prima toglie il tratto, poi lo zoom. Falso se non c'era niente.
+  bool escape() {
+    if (section.value != null) {
+      section.value = null;
+    } else if (window.value != null) {
+      window.value = null;
+    } else {
+      return false;
+    }
+    return true;
+  }
+
   void dispose() {
+    window.dispose();
     hover.dispose();
     section.dispose();
     peek.dispose();
@@ -38,6 +57,22 @@ class ExplorerViewController extends Notifier<ExplorerView> {
   void setShade(TrackMetric? m) => state = (shade: m, axis: state.axis);
 
   void setAxis(TrackAxis a) => state = (shade: state.shade, axis: a);
+}
+
+/// Grigi o arcobaleno, ricordato tra un avvio e l'altro.
+final paletteProvider = NotifierProvider<PaletteController, DesktopPalette>(PaletteController.new);
+
+class PaletteController extends Notifier<DesktopPalette> {
+  static const key = 'desktop_palette';
+
+  @override
+  DesktopPalette build() =>
+      DesktopPalette.values.asNameMap()[ref.watch(sharedPreferencesProvider).getString(key)] ?? DesktopPalette.greys;
+
+  void set(DesktopPalette p) {
+    state = p;
+    ref.read(sharedPreferencesProvider).setString(key, p.name);
+  }
 }
 
 extension TrackMetricText on TrackMetric {

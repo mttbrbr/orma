@@ -10,7 +10,9 @@ import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../shared/widgets/orma_map.dart';
+import 'desktop_controls.dart';
 import 'explorer_state.dart';
+import 'palette.dart';
 import 'track_data.dart';
 
 /// Mappa da esplorare col mouse: vicino alla traccia mostra i dati del punto.
@@ -53,10 +55,10 @@ class _ExplorerMapState extends ConsumerState<ExplorerMap> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
     final source = ref.watch(mapTileSourceProvider);
     final view = ref.watch(explorerViewProvider);
     final shade = view.shade != null && widget.data.has(view.shade!) ? view.shade : null;
+    final palette = ref.watch(paletteProvider);
 
     return MouseRegion(
       onExit: (_) => widget.focus.hover.value = null,
@@ -78,7 +80,13 @@ class _ExplorerMapState extends ConsumerState<ExplorerMap> {
             ),
             children: [
               source.buildLayer(context),
-              _TrackLayer(data: widget.data, latLng: _latLng, shade: shade, focus: widget.focus),
+              _TrackLayer(
+                data: widget.data,
+                latLng: _latLng,
+                shade: shade,
+                palette: palette,
+                focus: widget.focus,
+              ),
               _HoverLayer(data: widget.data, latLng: _latLng, focus: widget.focus),
             ],
           ),
@@ -86,33 +94,14 @@ class _ExplorerMapState extends ConsumerState<ExplorerMap> {
             left: 12,
             top: 12,
             right: 60,
-            child: _ShadePicker(data: widget.data, shade: shade),
+            child: _ShadePicker(data: widget.data, shade: shade, palette: palette),
           ),
           Positioned(
             right: 12,
             top: 12,
-            child: Column(
-              children: [
-                _MapButton(icon: Icons.add_rounded, tooltip: l.zoomIn, onTap: () => _zoom(0.7)),
-                _MapButton(icon: Icons.remove_rounded, tooltip: l.zoomOut, onTap: () => _zoom(-0.7)),
-                _MapButton(
-                  icon: Icons.fit_screen_outlined,
-                  tooltip: l.fitMap,
-                  onTap: () => _controller.fitCamera(_fit(widget.focus.section.value)),
-                ),
-              ],
-            ),
+            child: MapButtons(onZoom: _zoom, onFit: () => _controller.fitCamera(_fit(widget.focus.section.value))),
           ),
-          Positioned(
-            left: 6,
-            bottom: 4,
-            child: IgnorePointer(
-              child: Text(
-                source.attribution,
-                style: OrmaText.label.copyWith(fontSize: 10, letterSpacing: 0.3, color: OrmaColors.grey),
-              ),
-            ),
-          ),
+          Positioned(left: 6, bottom: 4, child: MapAttribution(source.attribution)),
         ],
       ),
     );
@@ -124,32 +113,44 @@ const _dark = Color(0xFF505050);
 
 /// Traccia con intensità in base alla grandezza scelta, km e tratti.
 class _TrackLayer extends StatelessWidget {
-  const _TrackLayer({required this.data, required this.latLng, required this.shade, required this.focus});
+  const _TrackLayer({
+    required this.data,
+    required this.latLng,
+    required this.shade,
+    required this.palette,
+    required this.focus,
+  });
 
   final TrackData data;
   final List<LatLng> latLng;
   final TrackMetric? shade;
+  final DesktopPalette palette;
   final ExplorerFocus focus;
 
   @override
   Widget build(BuildContext context) => SizedBox.expand(
-        child: CustomPaint(painter: _TrackPainter(MapCamera.of(context), data, latLng, shade, focus)),
+        child: CustomPaint(painter: _TrackPainter(MapCamera.of(context), data, latLng, shade, palette, focus)),
       );
 }
 
 class _TrackPainter extends CustomPainter {
-  _TrackPainter(this.camera, this.data, this.latLng, this.shade, this.focus)
+  _TrackPainter(this.camera, this.data, this.latLng, this.shade, this.palette, this.focus)
       : super(repaint: Listenable.merge([focus.section, focus.peek]));
 
   final MapCamera camera;
   final TrackData data;
   final List<LatLng> latLng;
   final TrackMetric? shade;
+  final DesktopPalette palette;
   final ExplorerFocus focus;
 
-  static const _levels = 12;
+  bool get _colors => palette == DesktopPalette.rainbow && shade != null;
 
-  /// Livello di intensità di ogni punto, da 0 (scuro) a [_levels] (bianco).
+  /// A colori servono più livelli per sfumare senza gradini.
+  int get _levels => _colors ? 48 : 12;
+
+  /// Livello di intensità di ogni punto, da 0 (basso) a [_levels] (alto).
+  /// A colori -1 dove il valore manca: non è un valore basso.
   List<int> _shades() {
     final m = shade;
     if (m == null) return List.filled(data.length, _levels);
@@ -158,7 +159,7 @@ class _TrackPainter extends CustomPainter {
     return [
       for (var i = 0; i < data.length; i++)
         switch (data.value(m, i)) {
-          null => 0,
+          null => _colors ? -1 : 0,
           _ when span <= 0 => _levels,
           final v => (((v - lo) / span).clamp(0.0, 1.0) * _levels).round(),
         },
@@ -198,16 +199,20 @@ class _TrackPainter extends CustomPainter {
       }
     }
 
-    Color grey(int level) => Color.lerp(_dark, OrmaColors.white, level / _levels)!;
+    Color tone(int level) => !_colors
+        ? Color.lerp(_dark, OrmaColors.white, level / _levels)!
+        : level < 0
+            ? _dark
+            : rainbowColor(level / _levels);
     final last = data.length - 1;
     // Bordo nero: stacca la traccia dalle strade.
     draw(0, last, (_) => OrmaColors.black, 8);
     if (range == null) {
-      draw(0, last, grey, 4);
+      draw(0, last, tone, 4);
     } else {
       draw(0, last, (_) => OrmaColors.greyDark, 3);
       draw(range.$1, range.$2, (_) => OrmaColors.black, 10);
-      draw(range.$1, range.$2, grey, 6);
+      draw(range.$1, range.$2, tone, 6);
     }
 
     _marks(canvas, at);
@@ -242,7 +247,7 @@ class _TrackPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TrackPainter old) => old.camera != camera || old.data != data || old.shade != shade;
+  bool shouldRepaint(_TrackPainter old) => old.camera != camera || old.data != data || old.shade != shade || old.palette != palette;
 }
 
 /// Segno sul punto letto e riquadro con i suoi dati.
@@ -404,10 +409,11 @@ class PointCard extends StatelessWidget {
 
 /// Scelta della grandezza che dà l'intensità alla traccia, con la scala.
 class _ShadePicker extends ConsumerWidget {
-  const _ShadePicker({required this.data, required this.shade});
+  const _ShadePicker({required this.data, required this.shade, required this.palette});
 
   final TrackData data;
   final TrackMetric? shade;
+  final DesktopPalette palette;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -419,12 +425,12 @@ class _ShadePicker extends ConsumerWidget {
         Wrap(
           children: [
             for (final m in [null, ...data.metrics])
-              _Chip(label: m?.label(l) ?? l.plainTrack, active: m == shade, onTap: () => set(m)),
+              SquareChip(label: m?.label(l) ?? l.plainTrack, active: m == shade, onTap: () => set(m)),
           ],
         ),
         if (shade case final m?) ...[
           const SizedBox(height: 6),
-          IgnorePointer(child: _Legend(metric: m, range: data.range(m, tail: 0.05))),
+          IgnorePointer(child: _Legend(metric: m, range: data.range(m, tail: 0.05), palette: palette)),
         ],
       ],
     );
@@ -432,10 +438,11 @@ class _ShadePicker extends ConsumerWidget {
 }
 
 class _Legend extends StatelessWidget {
-  const _Legend({required this.metric, required this.range});
+  const _Legend({required this.metric, required this.range, required this.palette});
 
   final TrackMetric metric;
   final (double, double) range;
+  final DesktopPalette palette;
 
   @override
   Widget build(BuildContext context) {
@@ -451,63 +458,15 @@ class _Legend extends StatelessWidget {
             width: 90,
             height: 5,
             margin: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: const BoxDecoration(gradient: LinearGradient(colors: [_dark, OrmaColors.white])),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: palette == DesktopPalette.rainbow ? rainbowStops : const [_dark, OrmaColors.white],
+              ),
+            ),
           ),
           Text(metric.format(range.$2), style: style),
         ],
       ),
     );
   }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.active, required this.onTap});
-
-  final String label;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-            decoration: BoxDecoration(
-              color: active ? OrmaColors.white : OrmaColors.black,
-              border: Border.all(color: OrmaColors.white),
-            ),
-            child: Text(
-              label,
-              style: OrmaText.label.copyWith(fontSize: 12, color: active ? OrmaColors.black : OrmaColors.white),
-            ),
-          ),
-        ),
-      );
-}
-
-class _MapButton extends StatelessWidget {
-  const _MapButton({required this.icon, required this.tooltip, required this.onTap});
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-        message: tooltip,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            onTap: onTap,
-            child: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(color: OrmaColors.black, border: Border.all(color: OrmaColors.white)),
-              child: Icon(icon, size: 20, color: OrmaColors.white),
-            ),
-          ),
-        ),
-      );
 }

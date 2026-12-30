@@ -1037,7 +1037,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zoomOut => 'Zoom out';
 
   @override
-  String get chartsHint => 'DRAG ON THE CHARTS TO ANALYSE A SECTION';
+  String get chartsHint =>
+      'DRAG: SECTION · WHEEL: ZOOM · SHIFT + WHEEL: SCROLL';
+
+  @override
+  String get paletteGreys => 'GREYS';
+
+  @override
+  String get paletteColors => 'COLOURS';
+
+  @override
+  String get showAll => 'ALL';
 
   @override
   String get compareHint => 'CTRL + CLICK TO COMPARE';
