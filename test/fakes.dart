@@ -60,9 +60,46 @@ class FakeRunRepository implements RunRepository {
 
   @override
   Future<void> deleteRun(String id) async {
-    runs.remove(id);
+    if (runs.remove(id)?.inProgress == false) deleted.add(id);
     points.remove(id);
     _changes.add(null);
+  }
+
+  final deleted = <String>{};
+
+  @override
+  Future<List<String>> listDeleted() async => [for (final id in deleted) if (!runs.containsKey(id)) id];
+
+  @override
+  Future<void> forgetDeleted(String id) async => deleted.remove(id);
+
+  @override
+  Future<void> importRun(Run run) async {
+    points[run.id] = List.of(run.points ?? const []);
+    runs[run.id] = run.copyWith(points: const []);
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> setRemoteId(String id, String? remoteId) async {
+    final r = runs[id]!;
+    runs[id] = Run(
+      id: r.id,
+      startedAt: r.startedAt,
+      endedAt: r.endedAt,
+      movingMs: r.movingMs,
+      elapsedMs: r.elapsedMs,
+      distanceM: r.distanceM,
+      maxSpeed: r.maxSpeed,
+      splits: r.splits,
+      bounds: r.bounds,
+      updatedAt: r.updatedAt,
+      laps: r.laps,
+      note: r.note,
+      rpe: r.rpe,
+      shoeId: r.shoeId,
+      remoteId: remoteId,
+    );
   }
 
   /// Corse cambiate dopo l'ultima sincronizzazione.

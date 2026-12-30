@@ -33,6 +33,19 @@ abstract interface class RunRepository {
   /// Segna una corsa come sincronizzata.
   Future<void> markSynced(String id, {required String remoteId, required DateTime at});
 
+  /// Corse eliminate qui e forse ancora presenti su NocoDB.
+  Future<List<String>> listDeleted();
+
+  /// Eliminazione propagata: non serve più ricordarla.
+  Future<void> forgetDeleted(String id);
+
+  /// Scrive una corsa scaricata con tutti i suoi punti, sostituendo quella
+  /// con lo stesso id (tutto o niente).
+  Future<void> importRun(Run run);
+
+  /// Ricorda (o dimentica, con null) la riga di NocoDB di una corsa.
+  Future<void> setRemoteId(String id, String? remoteId);
+
   /// Altre corse fatte sullo stesso percorso di [runId], dalla più recente.
   Future<List<Run>> similarRuns(String runId);
 

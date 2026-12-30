@@ -151,6 +151,33 @@ class NocoDbClient {
     }
   }
 
+  /// Tutte le righe che soddisfano [where], con i soli [fields] se indicati.
+  Future<List<Map<String, Object?>>> listRecords(
+    String tableId, {
+    String? where,
+    String? sort,
+    List<String>? fields,
+  }) async {
+    final rows = <Map<String, Object?>>[];
+    while (true) {
+      final data = await _call(
+        'GET',
+        '/api/v2/tables/$tableId/records',
+        query: {
+          'where': ?where,
+          'sort': ?sort,
+          'fields': ?fields?.join(','),
+          'limit': '1000',
+          'offset': '${rows.length}',
+        },
+      );
+      final page = _list(data);
+      rows.addAll(page);
+      final info = data is Map ? data['pageInfo'] : null;
+      if (page.isEmpty || (info is Map && info['isLastPage'] == true)) return rows;
+    }
+  }
+
   Future<void> deleteRecords(String tableId, List<Object> ids) async {
     for (var i = 0; i < ids.length; i += 100) {
       await _call(

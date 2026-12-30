@@ -66,6 +66,11 @@ abstract final class OrmaBackup {
           WHERE in_progress = 0 AND id NOT IN (SELECT id FROM main.runs)''');
         final added = await _count(txn, 'temp.new_ids');
         await _copyRuns(txn);
+        // Da rimandare a NocoDB: nel frattempo potrebbero essere state
+        // eliminate anche da lì.
+        await txn.execute(
+          'UPDATE main.runs SET synced_at = NULL WHERE id IN (SELECT id FROM temp.new_ids)',
+        );
         // Le scarpe del backup che mancano (servono alle corse importate).
         await _copyShoes(txn, 'IGNORE');
         return added;

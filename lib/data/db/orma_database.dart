@@ -9,7 +9,7 @@ import 'package:sqflite/sqflite.dart';
 /// blocco `if (from < N)` in [_migrate]. Non modificare mai le migrazioni
 /// già rilasciate.
 abstract final class OrmaDatabase {
-  static const version = 6;
+  static const version = 7;
   static const fileName = 'orma.db';
 
   static Future<Database> open({DatabaseFactory? factory, String? path}) async {
@@ -125,6 +125,10 @@ abstract final class OrmaDatabase {
     if (from < 6) {
       // Cadenza (passi al minuto), punto per punto.
       batch.execute('ALTER TABLE points ADD COLUMN cad INTEGER');
+    }
+    if (from < 7) {
+      // Corse eliminate, da eliminare anche su NocoDB alla prossima sync.
+      batch.execute('CREATE TABLE deletions (run_id TEXT PRIMARY KEY, deleted_at INTEGER NOT NULL)');
     }
     await batch.commit(noResult: true);
   }

@@ -14,6 +14,7 @@ import 'nocodb_client.dart';
 class SyncReport {
   int created = 0;
   int updated = 0;
+  int deleted = 0;
 
   /// Punti GPS inviati.
   int points = 0;
@@ -27,7 +28,7 @@ typedef NocoColumn = (String title, String uidt);
 /// collegate dall'uuid della corsa (`uuid` nelle corse, `run_uuid` nelle
 /// altre): corse, punti GPS, parziali per km, scarpe.
 ///
-/// Solo dal telefono verso NocoDB. Rimandare una corsa aggiorna la sua
+/// Solo dal telefono verso NocoDB, eliminazioni comprese. Rimandare una corsa aggiorna la sua
 /// riga senza duplicarla; punti e parziali si inviano una volta sola e si
 /// rifanno da capo solo se su NocoDB risultano incompleti.
 class NocoDbSync {
@@ -156,6 +157,7 @@ class NocoDbSync {
   /// la prima volta e dopo un aggiornamento che aggiunge dati).
   Future<SyncReport> run({bool all = false, DateTime Function() now = DateTime.now}) async {
     final report = SyncReport();
+    await _pushDeletions(report);
     final pending = all ? (await _repo.listRuns()).where((r) => !r.inProgress).toList() : await _repo.listUnsynced();
     if (pending.isEmpty) return report;
 
@@ -190,6 +192,29 @@ class NocoDbSync {
       await _repo.markSynced(run.id, remoteId: '$id', at: now());
     }
     return report;
+  }
+
+  /// Elimina da NocoDB le corse eliminate nell'app, con punti e parziali.
+  Future<void> _pushDeletions(SyncReport report) async {
+    final deleted = await _repo.listDeleted();
+    if (deleted.isEmpty) return;
+    // Prima la riga della corsa: se ci si interrompe, chi legge non trova
+    // una corsa a metà. Al giro dopo si riprende da capo.
+    final tables = [
+      (await _client.findTable(baseId, tableTitle), 'uuid'),
+      (await _client.findTable(baseId, pointsTable), 'run_uuid'),
+      (await _client.findTable(baseId, splitsTable), 'run_uuid'),
+    ];
+    for (final id in deleted) {
+      for (final (i, (table, field)) in tables.indexed) {
+        if (table == null) continue;
+        final rows = await _client.listIds(table, field, id);
+        if (rows.isEmpty) continue;
+        await _client.deleteRecords(table, rows);
+        if (i == 0) report.deleted++;
+      }
+      await _repo.forgetDeleted(id);
+    }
   }
 
   /// Invia le righe figlie di una corsa se su NocoDB non ci sono tutte;

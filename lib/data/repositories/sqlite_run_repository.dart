@@ -99,9 +99,47 @@ class SqliteRunRepository implements RunRepository {
 
   @override
   Future<void> deleteRun(String id) async {
-    await _db.delete('runs', where: 'id = ?', whereArgs: [id]);
+    await _db.transaction((txn) async {
+      // Una registrazione scartata non è mai arrivata su NocoDB.
+      await txn.rawInsert(
+        'INSERT OR REPLACE INTO deletions (run_id, deleted_at) '
+        'SELECT id, ? FROM runs WHERE id = ? AND in_progress = 0',
+        [DateTime.now().millisecondsSinceEpoch, id],
+      );
+      await txn.delete('runs', where: 'id = ?', whereArgs: [id]);
+    });
     _notify();
   }
+
+  @override
+  Future<List<String>> listDeleted() async {
+    // Una corsa ripristinata da un backup non è più eliminata.
+    final rows = await _db.rawQuery(
+      'SELECT run_id FROM deletions WHERE run_id NOT IN (SELECT id FROM runs) ORDER BY deleted_at',
+    );
+    return [for (final r in rows) r['run_id']! as String];
+  }
+
+  @override
+  Future<void> forgetDeleted(String id) => _db.delete('deletions', where: 'run_id = ?', whereArgs: [id]);
+
+  @override
+  Future<void> importRun(Run run) async {
+    await _db.transaction((txn) async {
+      await txn.delete('runs', where: 'id = ?', whereArgs: [run.id]);
+      await txn.insert('runs', _runToRow(run));
+      final batch = txn.batch();
+      for (final (i, p) in (run.points ?? const <TrackPoint>[]).indexed) {
+        batch.insert('points', p.toMap(run.id, i));
+      }
+      await batch.commit(noResult: true);
+    });
+    _notify();
+  }
+
+  @override
+  Future<void> setRemoteId(String id, String? remoteId) =>
+      _db.update('runs', {'remote_id': remoteId}, where: 'id = ?', whereArgs: [id]);
 
   @override
   Future<List<Run>> listUnsynced() async {
