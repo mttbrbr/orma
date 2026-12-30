@@ -1,0 +1,5 @@
+# File di makepkg
+/orma/
+/src/
+/pkg/
+*.pkg.tar.*

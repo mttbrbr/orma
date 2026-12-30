@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Orma
+Comment=Consulta le tue corse
+Comment[en]=Review your runs
+Exec=orma
+Icon=it.mttbrbr.orma
+Terminal=false
+Categories=Sports;Utility;
+Keywords=corsa;running;gps;
+StartupWMClass=it.mttbrbr.orma

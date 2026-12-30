@@ -1,0 +1,38 @@
+# Orma per PC (sola lettura). Compila l'ultimo commit di questo repo:
+#   cd packaging/arch && BUILDDIR=/tmp/makepkg makepkg -si
+# Serve Flutter nel PATH (non è tra le dipendenze: di solito non è un pacchetto).
+pkgname=orma
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Consulta sul PC le corse registrate con Orma"
+arch=('x86_64')
+url="https://github.com/mttbrbr/orma"
+license=('LicenseRef-none')
+depends=('gtk3' 'libsecret' 'sqlite' 'glibc' 'libstdc++' 'libgcc' 'hicolor-icon-theme')
+optdepends=('xdg-desktop-portal: finestre per aprire e salvare i file')
+makedepends=('git' 'clang' 'cmake' 'ninja' 'pkgconf')
+# Il codice Dart compilato (libapp.so) non va toccato da strip.
+options=('!strip' '!debug' '!lto' '!buildflags')
+source=("orma::git+file://$(git -C "${startdir:-.}" rev-parse --show-toplevel)"
+        'it.mttbrbr.orma.desktop')
+sha256sums=('SKIP' 'SKIP')
+
+pkgver() {
+  cd orma
+  printf '%s.r%s.g%s' "$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd orma
+  flutter build linux --release -t lib/main_desktop.dart
+}
+
+package() {
+  install -d "$pkgdir/usr/lib/orma" "$pkgdir/usr/bin"
+  cp -r orma/build/linux/x64/release/bundle/. "$pkgdir/usr/lib/orma/"
+  ln -s /usr/lib/orma/orma "$pkgdir/usr/bin/orma"
+  install -Dm644 it.mttbrbr.orma.desktop -t "$pkgdir/usr/share/applications"
+  install -Dm644 orma/design/icons/12-piede-salto.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/it.mttbrbr.orma.svg"
+}
