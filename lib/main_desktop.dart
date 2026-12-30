@@ -9,6 +9,8 @@ import 'app.dart';
 import 'data/db/orma_database.dart';
 import 'data/providers.dart';
 import 'features/desktop/desktop_home.dart';
+import 'services/sync/file_token_store.dart';
+import 'services/sync/nocodb_controller.dart';
 import 'shared/widgets/orma_map.dart';
 
 /// Orma per PC: consulta una copia delle corse del telefono, in sola lettura.
@@ -27,6 +29,7 @@ Future<void> main(List<String> args) async {
         viewerModeProvider.overrideWithValue(true),
         sharedPreferencesProvider.overrideWithValue(prefs),
         databaseProvider.overrideWithValue(db),
+        tokenStoreProvider.overrideWithValue(FileTokenStore(p.join(support.path, 'nocodb_token'))),
         tileCacheDirProvider.overrideWithValue(p.join(support.path, 'tiles_v2')),
       ],
       child: OrmaApp(home: DesktopHome(backupPath: args.firstOrNull)),

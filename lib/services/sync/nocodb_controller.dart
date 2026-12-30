@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/providers.dart';
 import 'nocodb_client.dart';
+import 'nocodb_pull.dart';
 import 'nocodb_sync.dart';
 
 /// Dove scrivere su NocoDB (il token è a parte, protetto).
@@ -68,6 +69,8 @@ class NocoDbState {
     this.syncing = false,
     this.lastSync,
     this.error,
+    this.progress,
+    this.pulled,
   });
 
   final NocoDbConfig config;
@@ -77,18 +80,29 @@ class NocoDbState {
   /// Ultimo errore (null se l'ultima sincronizzazione è andata).
   final NocoDbErrorKind? error;
 
+  /// Corse scaricate finora e da scaricare (solo PC, durante il download).
+  final (int, int)? progress;
+
+  /// Esito dell'ultimo download (solo PC).
+  final PullReport? pulled;
+
   NocoDbState copyWith({
     NocoDbConfig? config,
     bool? syncing,
     DateTime? lastSync,
     NocoDbErrorKind? error,
     bool clearError = false,
+    (int, int)? progress,
+    PullReport? pulled,
   }) =>
       NocoDbState(
         config: config ?? this.config,
         syncing: syncing ?? this.syncing,
         lastSync: lastSync ?? this.lastSync,
         error: clearError ? null : (error ?? this.error),
+        // Vale solo mentre si scarica.
+        progress: progress,
+        pulled: pulled ?? this.pulled,
       );
 }
 
@@ -113,6 +127,9 @@ class NocoDbController extends Notifier<NocoDbState> {
   Timer? _timer;
   Future<SyncReport?>? _running;
 
+  /// Sul PC si scarica soltanto; sul telefono si invia soltanto.
+  bool get _viewer => ref.read(viewerModeProvider);
+
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
   @override
@@ -131,10 +148,14 @@ class NocoDbController extends Notifier<NocoDbState> {
       lastSync: last == null ? null : DateTime.fromMillisecondsSinceEpoch(last),
     );
     // Ogni cambio delle corse (nuova corsa, nota, scarpe…) → invio.
-    ref.listen(runListProvider, (_, _) => _schedule());
-    // All'avvio: invia quel che è rimasto indietro (state è pronto dopo build).
+    final viewer = ref.watch(viewerModeProvider);
+    if (!viewer) ref.listen(runListProvider, (_, _) => _schedule());
+    // All'avvio: invia quel che è rimasto indietro, o scarica le novità
+    // (state è pronto dopo build).
     scheduleMicrotask(() {
-      if (ref.mounted) _schedule();
+      if (!ref.mounted) return;
+      if (!viewer) return _schedule();
+      if (state.config.configured && state.config.auto) unawaited(syncNow());
     });
     return s;
   }
@@ -177,7 +198,7 @@ class NocoDbController extends Notifier<NocoDbState> {
   Future<void> setAuto(bool auto) async {
     await _prefs.setBool(_kAuto, auto);
     state = state.copyWith(config: state.config.copyWith(auto: auto));
-    _schedule();
+    if (!_viewer) _schedule();
   }
 
   /// Scollega: le corse restano sul telefono e su NocoDB.
@@ -190,7 +211,7 @@ class NocoDbController extends Notifier<NocoDbState> {
     state = NocoDbState(config: NocoDbConfig(auto: state.config.auto));
   }
 
-  /// Invia le corse non ancora sincronizzate. Una sola alla volta.
+  /// Invia le corse non ancora sincronizzate, o sul PC le scarica. Una sola alla volta.
   Future<SyncReport?> syncNow() => _running ??= _sync().whenComplete(() => _running = null);
 
   Future<SyncReport?> _sync() async {
@@ -201,9 +222,11 @@ class NocoDbController extends Notifier<NocoDbState> {
     try {
       final token = await ref.read(tokenStoreProvider).read();
       if (token == null || token.isEmpty) throw const NocoDbException(NocoDbErrorKind.unauthorized);
+      final client = ref.read(nocoDbClientFactoryProvider)(config.url, token);
+      if (_viewer) return await _pull(config, client);
       final sync = NocoDbSync(
         ref.read(runRepositoryProvider),
-        ref.read(nocoDbClientFactoryProvider)(config.url, token),
+        client,
         baseId: config.baseId,
         tableTitle: config.table,
         maxHr: ref.read(settingsProvider).maxHr,
@@ -222,5 +245,23 @@ class NocoDbController extends Notifier<NocoDbState> {
       if (ref.mounted) state = state.copyWith(syncing: false, error: NocoDbErrorKind.server);
       return null;
     }
+  }
+
+  Future<SyncReport?> _pull(NocoDbConfig config, NocoDbClient client) async {
+    final pull = NocoDbPull(
+      ref.read(runRepositoryProvider),
+      client,
+      baseId: config.baseId,
+      tableTitle: config.table,
+    );
+    final report = await pull.run(
+      onProgress: (done, total) {
+        if (ref.mounted) state = state.copyWith(progress: (done, total));
+      },
+    );
+    final now = DateTime.now();
+    await _prefs.setInt(_kLast, now.millisecondsSinceEpoch);
+    if (ref.mounted) state = state.copyWith(syncing: false, lastSync: now, clearError: true, pulled: report);
+    return null;
   }
 }

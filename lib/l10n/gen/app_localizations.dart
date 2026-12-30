@@ -1637,7 +1637,7 @@ abstract class AppLocalizations {
   /// No description provided for @desktopWelcomeHint.
   ///
   /// In it, this message translates to:
-  /// **'Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.'**
+  /// **'Collega il NocoDB su cui il telefono invia le corse. In alternativa apri un backup: sul telefono Impostazioni → Dati → Salva backup, poi copia il file qui.'**
   String get desktopWelcomeHint;
 
   /// No description provided for @updateAdded.
@@ -1837,6 +1837,90 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'passo più lungo e più passi al minuto'**
   String get stepAndCadenceHigher;
+
+  /// No description provided for @nocoPcHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica le corse dal tuo NocoDB.'**
+  String get nocoPcHint;
+
+  /// No description provided for @nocoPcIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Collega lo stesso NocoDB del telefono: Orma scarica corse, tracce e scarpe. Da qui legge soltanto, su NocoDB non cambia niente.'**
+  String get nocoPcIntro;
+
+  /// No description provided for @nocoPcTokenHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Da NocoDB: Impostazioni account → Token → Crea token. Resta in un file che solo il tuo utente può leggere.'**
+  String get nocoPcTokenHint;
+
+  /// No description provided for @nocoPcTableHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Tabella delle corse, la stessa impostata sul telefono.'**
+  String get nocoPcTableHint;
+
+  /// No description provided for @nocoPcSave.
+  ///
+  /// In it, this message translates to:
+  /// **'COLLEGA E SCARICA'**
+  String get nocoPcSave;
+
+  /// No description provided for @nocoPcSyncNow.
+  ///
+  /// In it, this message translates to:
+  /// **'SCARICA ORA'**
+  String get nocoPcSyncNow;
+
+  /// No description provided for @nocoPcAutoHint.
+  ///
+  /// In it, this message translates to:
+  /// **'A ogni avvio dell\'app.'**
+  String get nocoPcAutoHint;
+
+  /// No description provided for @nocoPcDisconnectHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scollegando, il token viene cancellato da questo PC. Le corse già scaricate restano.'**
+  String get nocoPcDisconnectHint;
+
+  /// No description provided for @nocoPcProgress.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico la corsa {n} di {total}…'**
+  String nocoPcProgress(int n, int total);
+
+  /// No description provided for @nocoPcConnect.
+  ///
+  /// In it, this message translates to:
+  /// **'COLLEGA NOCODB'**
+  String get nocoPcConnect;
+
+  /// No description provided for @nocoPcRefresh.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiorna da NocoDB (F5)'**
+  String get nocoPcRefresh;
+
+  /// No description provided for @nocoPcIncomplete.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 corsa ancora in arrivo dal telefono} other{{count} corse ancora in arrivo dal telefono}}'**
+  String nocoPcIncomplete(int count);
+
+  /// No description provided for @nocoGoneTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'CORSE NON PIÙ SU NOCODB'**
+  String get nocoGoneTitle;
+
+  /// No description provided for @nocoGoneBody.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 corsa di questo PC non è più su NocoDB} other{{count} corse di questo PC non sono più su NocoDB}}: di solito perché eliminate sul telefono. Le togli anche da qui?'**
+  String nocoGoneBody(int count);
 }
 
 class _AppLocalizationsDelegate

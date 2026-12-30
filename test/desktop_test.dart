@@ -18,10 +18,13 @@ import 'package:orma/features/desktop/run_explorer.dart';
 import 'package:orma/features/desktop/track_charts.dart';
 import 'package:orma/features/history/history_screen.dart';
 import 'package:orma/features/history/run_journal.dart';
+import 'package:orma/services/sync/nocodb_client.dart';
+import 'package:orma/services/sync/nocodb_controller.dart';
 import 'package:orma/shared/widgets/orma_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
+import 'services/sync/nocodb_sync_test.dart' show FakeNoco, MemoryTokenStore;
 
 /// Giro ad anello di 2 km in 10 minuti, con battito, cadenza e quota.
 Future<void> _add(FakeRunRepository repo, int day, {String? note, int? rpe, bool track = true}) async {
@@ -67,13 +70,17 @@ Future<void> _pump(
   WidgetTester tester,
   FakeRunRepository repo, {
   String? backupPath,
+  FakeNoco? noco,
   Size size = const Size(1280, 820),
 }) async {
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'language': 'it'});
+  SharedPreferences.setMockInitialValues({
+    'language': 'it',
+    if (noco != null) ...{'nocodb_url': 'https://x', 'nocodb_base_id': 'b1'},
+  });
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
@@ -82,6 +89,11 @@ Future<void> _pump(
         sharedPreferencesProvider.overrideWithValue(prefs),
         runRepositoryProvider.overrideWithValue(repo),
         mapTileSourceProvider.overrideWithValue(FakeTileSource()),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()..token = 't'),
+        if (noco != null)
+          nocoDbClientFactoryProvider.overrideWithValue(
+            (url, token) => NocoDbClient(url, token, transport: noco.call),
+          ),
       ],
       child: OrmaApp(home: DesktopHome(backupPath: backupPath)),
     ),
@@ -226,7 +238,7 @@ void main() {
     expect(find.byType(HistoryScreen), findsOneWidget);
   });
 
-  testWidgets('impostazioni: solo lingua, mappa e FC massima', (tester) async {
+  testWidgets('impostazioni: solo lingua, mappa, FC massima e NocoDB', (tester) async {
     await _pump(tester, FakeRunRepository());
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
@@ -234,6 +246,51 @@ void main() {
     expect(find.byType(TextField), findsNWidgets(2));
     expect(find.byType(Switch), findsNothing);
     expect(find.text('SALVA BACKUP'), findsNothing);
+    expect(find.text('Scarica le corse dal tuo NocoDB.'), findsOneWidget);
+  });
+
+  testWidgets('NocoDB: si collega dalla schermata iniziale', (tester) async {
+    await _pump(tester, FakeRunRepository());
+    expect(find.byIcon(Icons.sync_rounded), findsNothing);
+    await tester.tap(find.text('COLLEGA NOCODB'));
+    await tester.pumpAndSettle();
+    expect(find.text('Indirizzo di NocoDB'), findsOneWidget);
+  });
+
+  testWidgets('NocoDB: corsa eliminata sul telefono, si toglie solo se confermato', (tester) async {
+    final noco = FakeNoco();
+    noco.titles['t1'] = 'Orma corse';
+    noco.tables['t1'] = [
+      {
+        'Id': 2,
+        'uuid': 'r2',
+        'started_at': '2026-12-02 07:00:00+00:00',
+        'distance_km': 2,
+        'moving_s': 600,
+        'points_count': 0,
+      },
+    ];
+    final repo = FakeRunRepository();
+    await _add(repo, 1);
+    await repo.setRemoteId('r1', '1');
+
+    await _pump(tester, repo, noco: noco);
+    expect(find.text('1 corsa nuova'), findsOneWidget);
+    expect(find.text('CORSE NON PIÙ SU NOCODB'), findsOneWidget);
+    await tester.tap(find.text('TIENI'));
+    await tester.pumpAndSettle();
+    expect(repo.runs.keys, ['r1', 'r2']);
+    // Già risposto: aggiornando non lo richiede.
+    await tester.tap(find.byIcon(Icons.sync_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('TIENI'), findsNothing);
+
+    await repo.setRemoteId('r1', '1');
+    await tester.sendKeyEvent(LogicalKeyboardKey.f5);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('TOGLI DAL PC'));
+    await tester.pumpAndSettle();
+    expect(repo.runs.keys, ['r2']);
   });
 
   testWidgets('corse assenti dal backup: si tolgono solo se confermato', (tester) async {

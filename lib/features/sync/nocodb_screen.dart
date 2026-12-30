@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/format/formatters.dart';
 import '../../core/theme/orma_colors.dart';
 import '../../core/theme/orma_text.dart';
+import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/sync/nocodb_client.dart';
 import '../../services/sync/nocodb_controller.dart';
@@ -15,6 +16,11 @@ String nocoErrorText(AppLocalizations l, NocoDbErrorKind k) => switch (k) {
       NocoDbErrorKind.unauthorized => l.nocoUnauthorized,
       NocoDbErrorKind.notFound => l.nocoNotFound,
       NocoDbErrorKind.server => l.nocoServerError,
+    };
+
+String nocoProgressText(AppLocalizations l, NocoDbState s) => switch (s.progress) {
+      (final done, final total) => l.nocoPcProgress(done + 1, total),
+      null => l.nocoSyncing,
     };
 
 /// Riga delle impostazioni: stato della sincronizzazione.
@@ -27,7 +33,7 @@ class NocoDbSettingsRow extends ConsumerWidget {
     final s = ref.watch(nocoDbProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final text = !s.config.configured
-        ? l.nocoHint
+        ? (ref.watch(viewerModeProvider) ? l.nocoPcHint : l.nocoHint)
         : s.error != null
             ? nocoErrorText(l, s.error!)
             : s.lastSync == null
@@ -67,12 +73,22 @@ class NocoDbScreen extends ConsumerStatefulWidget {
 class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
   late final _url = TextEditingController(text: ref.read(nocoDbProvider).config.url);
   final _token = TextEditingController();
-  late final _table = TextEditingController(text: ref.read(nocoDbProvider).config.table);
+  late final TextEditingController _table;
   List<NocoBase>? _bases;
   NocoBase? _base;
   bool _busy = false;
   String? _error;
+  /// Sul PC si scarica, sul telefono si invia: cambiano i testi.
+  late final bool _pc = ref.read(viewerModeProvider);
   late bool _editing = !ref.read(nocoDbProvider).config.configured;
+
+  @override
+  void initState() {
+    super.initState();
+    // Creato subito: il campo compare solo dopo la verifica, ma dispose lo
+    // chiude comunque.
+    _table = TextEditingController(text: ref.read(nocoDbProvider).config.table);
+  }
 
   @override
   void dispose() {
@@ -136,7 +152,7 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          Text(l.nocoIntro, style: grey),
+          Text(_pc ? l.nocoPcIntro : l.nocoIntro, style: grey),
           const SizedBox(height: 20),
           if (!_editing && s.config.configured) ..._status(l, s, grey) else ..._form(l, grey),
         ],
@@ -157,7 +173,7 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
       const SizedBox(height: 12),
       Text(
         s.syncing
-            ? l.nocoSyncing
+            ? nocoProgressText(l, s)
             : s.error != null
                 ? nocoErrorText(l, s.error!)
                 : s.lastSync == null
@@ -170,14 +186,14 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
         alignment: Alignment.centerLeft,
         child: TextButton(
           onPressed: s.syncing ? null : () => unawaited(ref.read(nocoDbProvider.notifier).syncNow()),
-          child: Text(l.nocoSyncNow),
+          child: Text(_pc ? l.nocoPcSyncNow : l.nocoSyncNow),
         ),
       ),
       const Divider(height: 32),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: Text(l.nocoAuto, style: OrmaText.label.copyWith(fontSize: 18)),
-        subtitle: Text(l.nocoAutoHint, style: grey),
+        subtitle: Text(_pc ? l.nocoPcAutoHint : l.nocoAutoHint, style: grey),
         value: s.config.auto,
         onChanged: (v) => unawaited(ref.read(nocoDbProvider.notifier).setAuto(v)),
       ),
@@ -199,7 +215,7 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
         ],
       ),
       const SizedBox(height: 8),
-      Text(l.nocoDisconnectHint, style: grey),
+      Text(_pc ? l.nocoPcDisconnectHint : l.nocoDisconnectHint, style: grey),
     ];
   }
 
@@ -225,7 +241,7 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
           onChanged: (_) => setState(() => _bases = null),
         ),
         const SizedBox(height: 6),
-        Text(l.nocoTokenHint, style: grey),
+        Text(_pc ? l.nocoPcTokenHint : l.nocoTokenHint, style: grey),
         const SizedBox(height: 12),
         Align(
           alignment: Alignment.centerLeft,
@@ -254,13 +270,13 @@ class _NocoDbScreenState extends ConsumerState<NocoDbScreen> {
           const SizedBox(height: 8),
           TextField(controller: _table, decoration: _deco(l.nocoTable)),
           const SizedBox(height: 6),
-          Text(l.nocoTableHint, style: grey),
+          Text(_pc ? l.nocoPcTableHint : l.nocoTableHint, style: grey),
           const SizedBox(height: 16),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: _base == null ? null : _save,
-              child: Text(l.nocoSave),
+              child: Text(_pc ? l.nocoPcSave : l.nocoSave),
             ),
           ),
         ],

@@ -17,11 +17,8 @@ class OrmaApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(settingsProvider.select((s) => s.language));
-    if (!ref.watch(viewerModeProvider)) {
-      ref
-        ..watch(homeWidgetSyncProvider)
-        ..watch(nocoDbProvider.select((s) => s.config.configured));
-    }
+    if (!ref.watch(viewerModeProvider)) ref.watch(homeWidgetSyncProvider);
+    ref.watch(nocoDbProvider.select((s) => s.config.configured));
     return MaterialApp(
       locale: switch (language) {
         AppLanguage.system => null,

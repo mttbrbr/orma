@@ -572,7 +572,7 @@
   "nocoInsecure": "Indirizzo http: il token viaggia in chiaro. Va bene solo sulla rete di casa.",
   "openBackup": "APRI BACKUP",
   "desktopWelcome": "Nessuna corsa su questo PC.",
-  "desktopWelcomeHint": "Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.",
+  "desktopWelcomeHint": "Collega il NocoDB su cui il telefono invia le corse. In alternativa apri un backup: sul telefono Impostazioni → Dati → Salva backup, poi copia il file qui.",
   "updateAdded": "{count, plural, =1{1 corsa nuova} other{{count} corse nuove}}",
   "@updateAdded": {
     "placeholders": {
@@ -640,5 +640,43 @@
   "cadenceLower": "meno passi al minuto",
   "cadenceHigher": "più passi al minuto",
   "stepAndCadenceLower": "passo più corto e meno passi al minuto",
-  "stepAndCadenceHigher": "passo più lungo e più passi al minuto"
+  "stepAndCadenceHigher": "passo più lungo e più passi al minuto",
+  "nocoPcHint": "Scarica le corse dal tuo NocoDB.",
+  "nocoPcIntro": "Collega lo stesso NocoDB del telefono: Orma scarica corse, tracce e scarpe. Da qui legge soltanto, su NocoDB non cambia niente.",
+  "nocoPcTokenHint": "Da NocoDB: Impostazioni account → Token → Crea token. Resta in un file che solo il tuo utente può leggere.",
+  "nocoPcTableHint": "Tabella delle corse, la stessa impostata sul telefono.",
+  "nocoPcSave": "COLLEGA E SCARICA",
+  "nocoPcSyncNow": "SCARICA ORA",
+  "nocoPcAutoHint": "A ogni avvio dell'app.",
+  "nocoPcDisconnectHint": "Scollegando, il token viene cancellato da questo PC. Le corse già scaricate restano.",
+  "nocoPcProgress": "Scarico la corsa {n} di {total}…",
+  "@nocoPcProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nocoPcConnect": "COLLEGA NOCODB",
+  "nocoPcRefresh": "Aggiorna da NocoDB (F5)",
+  "nocoPcIncomplete": "{count, plural, =1{1 corsa ancora in arrivo dal telefono} other{{count} corse ancora in arrivo dal telefono}}",
+  "@nocoPcIncomplete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nocoGoneTitle": "CORSE NON PIÙ SU NOCODB",
+  "nocoGoneBody": "{count, plural, =1{1 corsa di questo PC non è più su NocoDB} other{{count} corse di questo PC non sono più su NocoDB}}: di solito perché eliminate sul telefono. Le togli anche da qui?",
+  "@nocoGoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

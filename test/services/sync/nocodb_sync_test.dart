@@ -56,10 +56,17 @@ class FakeNoco {
       if (rows == null) return (404, {'msg': 'no table'});
       switch (method) {
         case 'GET':
-          final m = RegExp(r'^\((\w+),eq,(.*)\)$').firstMatch(uri.queryParameters['where']!)!;
+          final m = RegExp(r'^\((\w+),eq,(.*)\)$').firstMatch(uri.queryParameters['where'] ?? '');
+          final sort = uri.queryParameters['sort'];
+          final fields = uri.queryParameters['fields']?.split(',');
           final limit = int.parse(uri.queryParameters['limit'] ?? '25').clamp(1, 100);
           final offset = int.parse(uri.queryParameters['offset'] ?? '0');
-          final all = [for (final r in rows) if (r[m.group(1)] == m.group(2)) {'Id': r['Id']}];
+          final all = [
+            for (final r in rows)
+              if (m == null || r[m.group(1)] == m.group(2))
+                {for (final e in r.entries) if (fields == null || fields.contains(e.key)) e.key: e.value},
+          ];
+          if (sort != null) all.sort((a, b) => (a[sort]! as num).compareTo(b[sort]! as num));
           final page = all.skip(offset).take(limit).toList();
           return (200, {'list': page, 'pageInfo': {'isLastPage': offset + page.length >= all.length}});
         case 'POST':

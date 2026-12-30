@@ -9,12 +9,14 @@ import '../../core/theme/orma_text.dart';
 import '../../data/models/run.dart';
 import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/sync/nocodb_controller.dart';
 import '../compare/compare_screen.dart';
 import '../export/export_actions.dart';
 import '../history/history_screen.dart';
 import '../history/history_summary.dart';
 import '../records/records_screen.dart';
 import '../settings/settings_screen.dart';
+import '../sync/nocodb_screen.dart';
 import 'desktop_backup.dart';
 import 'run_explorer.dart';
 
@@ -92,11 +94,32 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
         MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
       ),
     );
+    ref.listen(nocoDbProvider.select((s) => s.pulled), (_, r) {
+      if (r != null) unawaited(DesktopBackup.showPull(context, ref, r));
+    });
+    final noco = ref.watch(nocoDbProvider);
+    void refresh() => unawaited(ref.read(nocoDbProvider.notifier).syncNow());
+    final sync = !noco.config.configured
+        ? null
+        : IconButton(
+            tooltip: noco.syncing
+                ? nocoProgressText(l, noco)
+                : noco.error != null
+                    ? nocoErrorText(l, noco.error!)
+                    : l.nocoPcRefresh,
+            icon: noco.syncing
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: OrmaColors.white),
+                  )
+                : Icon(noco.error != null ? Icons.sync_problem_rounded : Icons.sync_rounded),
+            onPressed: noco.syncing ? null : refresh,
+          );
     final runs = ref.watch(runListProvider).value;
 
     if (runs != null && runs.isEmpty) {
       return Scaffold(
-        appBar: AppBar(actions: [settings]),
+        appBar: AppBar(actions: [?sync, settings]),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 460),
@@ -111,9 +134,31 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
                   style: OrmaText.body.copyWith(color: OrmaColors.grey),
                 ),
                 const SizedBox(height: 24),
-                TextButton(
-                  onPressed: () => DesktopBackup.pick(context, ref),
-                  child: Text(l.openBackup),
+                if (noco.syncing || noco.error != null) ...[
+                  Text(
+                    noco.syncing ? nocoProgressText(l, noco) : nocoErrorText(l, noco.error!),
+                    textAlign: TextAlign.center,
+                    style: OrmaText.body,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    if (!noco.config.configured)
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const NocoDbScreen()),
+                        ),
+                        child: Text(l.nocoPcConnect),
+                      ),
+                    TextButton(
+                      onPressed: () => DesktopBackup.pick(context, ref),
+                      child: Text(l.openBackup),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -127,7 +172,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
       onPressed: () => DesktopBackup.pick(context, ref),
     );
     if (runs == null || MediaQuery.sizeOf(context).width < DesktopHome.minWidth) {
-      return HistoryScreen(actions: [backup, settings]);
+      return HistoryScreen(actions: [?sync, backup, settings]);
     }
 
     var chosen = [for (final id in _chosen) if (runs.any((r) => r.id == id)) id];
@@ -135,6 +180,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
 
     return CallbackShortcuts(
       bindings: {
+        if (noco.config.configured) const SingleActivator(LogicalKeyboardKey.f5): refresh,
         const SingleActivator(LogicalKeyboardKey.arrowUp): () => _step(runs, chosen.last, -1),
         const SingleActivator(LogicalKeyboardKey.arrowDown): () => _step(runs, chosen.last, 1),
       },
@@ -151,7 +197,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
                   chosen: chosen,
                   onOpen: _open,
                   onToggle: (id) => _toggle(chosen, id),
-                  actions: [backup, settings],
+                  actions: [?sync, backup, settings],
                 ),
               ),
               const VerticalDivider(width: 1, color: OrmaColors.greyDark),

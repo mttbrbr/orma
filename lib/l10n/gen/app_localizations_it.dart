@@ -966,7 +966,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get desktopWelcomeHint =>
-      'Sul telefono: Impostazioni → Dati → Salva backup. Copia il file sul PC e aprilo qui. Quando vuoi aggiornare, apri un backup più recente.';
+      'Collega il NocoDB su cui il telefono invia le corse. In alternativa apri un backup: sul telefono Impostazioni → Dati → Salva backup, poi copia il file qui.';
 
   @override
   String updateAdded(int count) {
@@ -1095,4 +1095,68 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stepAndCadenceHigher => 'passo più lungo e più passi al minuto';
+
+  @override
+  String get nocoPcHint => 'Scarica le corse dal tuo NocoDB.';
+
+  @override
+  String get nocoPcIntro =>
+      'Collega lo stesso NocoDB del telefono: Orma scarica corse, tracce e scarpe. Da qui legge soltanto, su NocoDB non cambia niente.';
+
+  @override
+  String get nocoPcTokenHint =>
+      'Da NocoDB: Impostazioni account → Token → Crea token. Resta in un file che solo il tuo utente può leggere.';
+
+  @override
+  String get nocoPcTableHint =>
+      'Tabella delle corse, la stessa impostata sul telefono.';
+
+  @override
+  String get nocoPcSave => 'COLLEGA E SCARICA';
+
+  @override
+  String get nocoPcSyncNow => 'SCARICA ORA';
+
+  @override
+  String get nocoPcAutoHint => 'A ogni avvio dell\'app.';
+
+  @override
+  String get nocoPcDisconnectHint =>
+      'Scollegando, il token viene cancellato da questo PC. Le corse già scaricate restano.';
+
+  @override
+  String nocoPcProgress(int n, int total) {
+    return 'Scarico la corsa $n di $total…';
+  }
+
+  @override
+  String get nocoPcConnect => 'COLLEGA NOCODB';
+
+  @override
+  String get nocoPcRefresh => 'Aggiorna da NocoDB (F5)';
+
+  @override
+  String nocoPcIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corse ancora in arrivo dal telefono',
+      one: '1 corsa ancora in arrivo dal telefono',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nocoGoneTitle => 'CORSE NON PIÙ SU NOCODB';
+
+  @override
+  String nocoGoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corse di questo PC non sono più su NocoDB',
+      one: '1 corsa di questo PC non è più su NocoDB',
+    );
+    return '$_temp0: di solito perché eliminate sul telefono. Le togli anche da qui?';
+  }
 }

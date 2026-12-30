@@ -965,7 +965,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get desktopWelcomeHint =>
-      'On the phone: Settings → Data → Save backup. Copy the file to the PC and open it here. To update, open a newer backup.';
+      'Connect the NocoDB your phone sends runs to. Or open a backup: on the phone Settings → Data → Save backup, then copy the file here.';
 
   @override
   String updateAdded(int count) {
@@ -1094,4 +1094,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepAndCadenceHigher => 'longer steps and more per minute';
+
+  @override
+  String get nocoPcHint => 'Download runs from your NocoDB.';
+
+  @override
+  String get nocoPcIntro =>
+      'Connect the same NocoDB as your phone: Orma downloads runs, tracks and shoes. It only reads from here and changes nothing on NocoDB.';
+
+  @override
+  String get nocoPcTokenHint =>
+      'In NocoDB: Account settings → Tokens → Create token. It is kept in a file only your user can read.';
+
+  @override
+  String get nocoPcTableHint =>
+      'The runs table, the same one set on the phone.';
+
+  @override
+  String get nocoPcSave => 'CONNECT AND DOWNLOAD';
+
+  @override
+  String get nocoPcSyncNow => 'DOWNLOAD NOW';
+
+  @override
+  String get nocoPcAutoHint => 'Every time the app starts.';
+
+  @override
+  String get nocoPcDisconnectHint =>
+      'Disconnecting deletes the token from this PC. Runs already downloaded stay.';
+
+  @override
+  String nocoPcProgress(int n, int total) {
+    return 'Downloading run $n of $total…';
+  }
+
+  @override
+  String get nocoPcConnect => 'CONNECT NOCODB';
+
+  @override
+  String get nocoPcRefresh => 'Refresh from NocoDB (F5)';
+
+  @override
+  String nocoPcIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count runs still arriving from the phone',
+      one: '1 run still arriving from the phone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nocoGoneTitle => 'RUNS NO LONGER ON NOCODB';
+
+  @override
+  String nocoGoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count runs on this PC are no longer on NocoDB',
+      one: '1 run on this PC is no longer on NocoDB',
+    );
+    return '$_temp0, usually because deleted on the phone. Remove here too?';
+  }
 }

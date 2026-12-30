@@ -485,7 +485,7 @@
   "nocoInsecure": "http address: the token travels unencrypted. Only fine on your home network.",
   "openBackup": "OPEN BACKUP",
   "desktopWelcome": "No runs on this PC.",
-  "desktopWelcomeHint": "On the phone: Settings → Data → Save backup. Copy the file to the PC and open it here. To update, open a newer backup.",
+  "desktopWelcomeHint": "Connect the NocoDB your phone sends runs to. Or open a backup: on the phone Settings → Data → Save backup, then copy the file here.",
   "updateAdded": "{count, plural, =1{1 new run} other{{count} new runs}}",
   "@updateAdded": {
     "placeholders": {
@@ -553,5 +553,43 @@
   "cadenceLower": "fewer steps per minute",
   "cadenceHigher": "more steps per minute",
   "stepAndCadenceLower": "shorter steps and fewer per minute",
-  "stepAndCadenceHigher": "longer steps and more per minute"
+  "stepAndCadenceHigher": "longer steps and more per minute",
+  "nocoPcHint": "Download runs from your NocoDB.",
+  "nocoPcIntro": "Connect the same NocoDB as your phone: Orma downloads runs, tracks and shoes. It only reads from here and changes nothing on NocoDB.",
+  "nocoPcTokenHint": "In NocoDB: Account settings → Tokens → Create token. It is kept in a file only your user can read.",
+  "nocoPcTableHint": "The runs table, the same one set on the phone.",
+  "nocoPcSave": "CONNECT AND DOWNLOAD",
+  "nocoPcSyncNow": "DOWNLOAD NOW",
+  "nocoPcAutoHint": "Every time the app starts.",
+  "nocoPcDisconnectHint": "Disconnecting deletes the token from this PC. Runs already downloaded stay.",
+  "nocoPcProgress": "Downloading run {n} of {total}…",
+  "@nocoPcProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nocoPcConnect": "CONNECT NOCODB",
+  "nocoPcRefresh": "Refresh from NocoDB (F5)",
+  "nocoPcIncomplete": "{count, plural, =1{1 run still arriving from the phone} other{{count} runs still arriving from the phone}}",
+  "@nocoPcIncomplete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nocoGoneTitle": "RUNS NO LONGER ON NOCODB",
+  "nocoGoneBody": "{count, plural, =1{1 run on this PC is no longer on NocoDB} other{{count} runs on this PC are no longer on NocoDB}}, usually because deleted on the phone. Remove here too?",
+  "@nocoGoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

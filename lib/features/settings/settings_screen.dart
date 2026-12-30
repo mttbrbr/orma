@@ -91,7 +91,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider);
-    // Sul PC restano solo lingua, mappa e FC massima (per le zone).
+    // Sul PC restano solo lingua, mappa, FC massima (per le zone) e NocoDB.
     final viewer = ref.watch(viewerModeProvider);
 
     return Scaffold(
@@ -213,9 +213,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
             const _Gap(),
             _Label(l.shoes),
             const ShoesSettingsRow(),
-            const _Gap(),
-            _Label(l.nocoSection),
-            const NocoDbSettingsRow(),
+          ],
+          const _Gap(),
+          _Label(l.nocoSection),
+          const NocoDbSettingsRow(),
+          if (!viewer) ...[
             const _Gap(),
             _Label(l.dataSection),
             Text(l.backupHint, style: OrmaText.body.copyWith(fontSize: 15, color: OrmaColors.grey)),
