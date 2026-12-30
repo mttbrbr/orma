@@ -7,7 +7,7 @@ pkgrel=1
 pkgdesc="Consulta sul PC le corse registrate con Orma"
 arch=('x86_64')
 url="https://github.com/mttbrbr/orma"
-license=('LicenseRef-none')
+license=('MIT')
 depends=('gtk3' 'libsecret' 'sqlite' 'glibc' 'libstdc++' 'libgcc' 'hicolor-icon-theme')
 optdepends=('xdg-desktop-portal: finestre per aprire e salvare i file')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'pkgconf')
@@ -35,4 +35,5 @@ package() {
   install -Dm644 it.mttbrbr.orma.desktop -t "$pkgdir/usr/share/applications"
   install -Dm644 orma/design/icons/12-piede-salto.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/it.mttbrbr.orma.svg"
+  install -Dm644 orma/LICENSE -t "$pkgdir/usr/share/licenses/orma"
 }
